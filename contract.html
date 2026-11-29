@@ -45,14 +45,14 @@
       <label><span data-en="Authorised representative">اسم الممثل المفوض بالتوقيع</span><input name="cRep" maxlength="120"></label>
       <label><span data-en="Capacity / title">صفته</span><input name="cRepTitle" maxlength="80"></label>
       <label><span data-en="Representative QID / passport no.">رقم البطاقة الشخصية أو الجواز للممثل</span><input name="cQid" dir="ltr" maxlength="40"></label>
-      <label><span data-en="Mobile">الجوال</span><input name="cPhone" dir="ltr" inputmode="tel" maxlength="20" placeholder="+974 XXXX XXXX"></label>
-      <label><span data-en="Email">البريد الإلكتروني</span><input name="cEmail" dir="ltr" type="email" maxlength="120"></label>
+      <label><span data-en="Mobile">الجوال</span><input name="cPhone" dir="ltr" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="+974 XXXX XXXX"></label>
+      <label><span data-en="Email">البريد الإلكتروني</span><input name="cEmail" dir="ltr" type="email" autocomplete="email" maxlength="120"></label>
     </fieldset>
 
     <fieldset><legend data-en="Contact person and item requirements">المسؤول عن التواصل ومتطلبات الأصناف</legend>
       <label><span data-en="Contact person name">اسم المسؤول عن التواصل</span><input name="kName" maxlength="120"></label>
-      <label><span data-en="Contact person mobile">جوال المسؤول عن التواصل</span><input name="kPhone" dir="ltr" inputmode="tel" maxlength="20" placeholder="+974 XXXX XXXX"></label>
-      <label><span data-en="Contact person email">بريد المسؤول عن التواصل</span><input name="kEmail" dir="ltr" type="email" maxlength="120"></label>
+      <label><span data-en="Contact person mobile">جوال المسؤول عن التواصل</span><input name="kPhone" dir="ltr" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="+974 XXXX XXXX"></label>
+      <label><span data-en="Contact person email">بريد المسؤول عن التواصل</span><input name="kEmail" dir="ltr" type="email" autocomplete="email" maxlength="120"></label>
       <label><span data-en="Phone of the person in charge of the autobook or work card">هاتف المسؤول عن الأوتوب أو بطاقة العمل</span><input name="rOtob" dir="ltr" inputmode="tel" maxlength="20" placeholder="+974 XXXX XXXX"></label>
       <label><span data-en="Markup percentage for all items (%)">نسبة الزيادة لكل الأصناف (%)</span><input name="rMarkup" type="number" min="0" max="1000" step="any" inputmode="decimal"></label>
       <label><span data-en="Items Excel file">ملف الأصناف Excel</span><select name="rExcel"><option value="" data-en="Choose">اختر</option><option value="client" data-en="Provided by the client">يسلّمه العميل</option><option value="prep" data-en="Prepared by Basira (+ QAR 300)">تُعدّه بصيرة (+ 300 ر.ق)</option></select></label>
