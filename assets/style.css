@@ -724,3 +724,9 @@ footer .wrap.logins{display:flex;flex-direction:row;flex-wrap:wrap;justify-conte
 .svc-filter [data-status]{flex-basis:100%;margin:0}.svc-filter .svc-none{flex-basis:100%;margin:6px 0 0;padding:12px;border:1px dashed rgba(47,133,90,.5);border-radius:12px}
 .svc-sort{display:flex;align-items:center;gap:6px;font-size:.95rem}.svc-sort select{font:inherit;min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid rgba(127,127,127,.4);background:transparent;color:inherit}.svc-sort select option{color:#1f2a33}
 .svc-filter .svc-sort{display:flex!important;flex-direction:row!important;align-items:center;grid-template-columns:none}.svc-filter .svc-sort span{white-space:nowrap}
+
+.locbox{display:grid;grid-template-columns:1fr 1.4fr;gap:14px;align-items:stretch;margin:6px 0 18px}
+.loctxt{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.loctxt b{font-size:18px}.locsub{color:var(--mute);font-size:14px}
+.locmap{width:100%;min-height:280px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+@media(max-width:720px){.locbox{grid-template-columns:1fr}.locmap{min-height:240px}}
