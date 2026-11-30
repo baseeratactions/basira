@@ -736,3 +736,9 @@ footer .wrap.logins{display:flex;flex-direction:row;flex-wrap:wrap;justify-conte
   .svcp .svc-list li a{text-decoration:none;color:#1f2a33}
   .svcp .svc-list [hidden],.svcp .svc-group[hidden]{display:none!important}
 }
+
+.locbox{display:grid;grid-template-columns:1fr 1.4fr;gap:14px;align-items:stretch;margin:6px 0 18px}
+.loctxt{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.loctxt b{font-size:18px}.locsub{color:var(--mute);font-size:14px}
+.locmap{width:100%;min-height:280px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+@media(max-width:720px){.locbox{grid-template-columns:1fr}.locmap{min-height:240px}}
