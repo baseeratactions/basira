@@ -55,7 +55,7 @@
   <form id="signF" class="panel" hidden novalidate>
     <h2 class="full">1. بيانات المسؤول</h2>
     <label>الاسم الكامل<input id="sName" autocomplete="name" required></label>
-    <label>رقم الجوال<input id="sPhone" inputmode="tel" dir="ltr" placeholder="5XXXXXXX" required></label>
+    <label>رقم الجوال<input id="sPhone" inputmode="tel" autocomplete="tel-national" dir="ltr" placeholder="5XXXXXXX" required></label>
     <label class="full">البريد الإلكتروني (اختياري، لإرسال التأكيدات)<input id="sMail" type="email" inputmode="email" autocomplete="email" dir="ltr"></label>
     <h2 class="full">2. بيانات الشركة (اتركها فارغة إن كنت فرداً)</h2>
     <label class="full">اسم الشركة كما في السجل التجاري<input id="sCo" autocomplete="organization"></label>
@@ -120,7 +120,7 @@
       <label>اسم الشركة أو الاسم<input name="name" required></label>
       <label>النوع<select name="type"><option value="منشأة">منشأة</option><option value="فرد">فرد</option></select></label>
       <label>رقم الجوال<input name="phone" dir="ltr" readonly><span class="mute sm">لتغيير الرقم راسلنا على واتساب</span></label>
-      <label>البريد الإلكتروني<input name="email" type="email" dir="ltr"></label>
+      <label>البريد الإلكتروني<input name="email" type="email" autocomplete="email" dir="ltr"></label>
       <label>رقم السجل التجاري<input name="cr" dir="ltr"></label>
       <label>رقم بطاقة المنشأة<input name="estCard" dir="ltr"></label>
       <label>الرقم الضريبي<input name="taxNo" dir="ltr"></label>

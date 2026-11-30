@@ -8,6 +8,8 @@
 <meta name="description" content="عقد تقديم خدمات بين بصيرة للمعاملات والعميل، بالعربية والإنجليزية، يُستكمل ويُطبع للتوقيع والختم.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#2f855a">
+<link rel="manifest" href="site.webmanifest">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Ccircle cx='40' cy='40' r='36' fill='%230e5e4a'/%3E%3Cpath d='M14 40 Q40 16 66 40 Q40 64 14 40Z' fill='none' stroke='white' stroke-width='5'/%3E%3Ccircle cx='40' cy='40' r='10' fill='%23c9a24d'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -43,14 +45,14 @@
       <label><span data-en="Authorised representative">اسم الممثل المفوض بالتوقيع</span><input name="cRep" maxlength="120"></label>
       <label><span data-en="Capacity / title">صفته</span><input name="cRepTitle" maxlength="80"></label>
       <label><span data-en="Representative QID / passport no.">رقم البطاقة الشخصية أو الجواز للممثل</span><input name="cQid" dir="ltr" maxlength="40"></label>
-      <label><span data-en="Mobile">الجوال</span><input name="cPhone" dir="ltr" inputmode="tel" maxlength="20" placeholder="+974 XXXX XXXX"></label>
-      <label><span data-en="Email">البريد الإلكتروني</span><input name="cEmail" dir="ltr" type="email" maxlength="120"></label>
+      <label><span data-en="Mobile">الجوال</span><input name="cPhone" dir="ltr" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="+974 XXXX XXXX"></label>
+      <label><span data-en="Email">البريد الإلكتروني</span><input name="cEmail" dir="ltr" type="email" autocomplete="email" maxlength="120"></label>
     </fieldset>
 
     <fieldset><legend data-en="Contact person and item requirements">المسؤول عن التواصل ومتطلبات الأصناف</legend>
       <label><span data-en="Contact person name">اسم المسؤول عن التواصل</span><input name="kName" maxlength="120"></label>
-      <label><span data-en="Contact person mobile">جوال المسؤول عن التواصل</span><input name="kPhone" dir="ltr" inputmode="tel" maxlength="20" placeholder="+974 XXXX XXXX"></label>
-      <label><span data-en="Contact person email">بريد المسؤول عن التواصل</span><input name="kEmail" dir="ltr" type="email" maxlength="120"></label>
+      <label><span data-en="Contact person mobile">جوال المسؤول عن التواصل</span><input name="kPhone" dir="ltr" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="+974 XXXX XXXX"></label>
+      <label><span data-en="Contact person email">بريد المسؤول عن التواصل</span><input name="kEmail" dir="ltr" type="email" autocomplete="email" maxlength="120"></label>
       <label><span data-en="Phone of the person in charge of the autobook or work card">هاتف المسؤول عن الأوتوب أو بطاقة العمل</span><input name="rOtob" dir="ltr" inputmode="tel" maxlength="20" placeholder="+974 XXXX XXXX"></label>
       <label><span data-en="Markup percentage for all items (%)">نسبة الزيادة لكل الأصناف (%)</span><input name="rMarkup" type="number" min="0" max="1000" step="any" inputmode="decimal"></label>
       <label><span data-en="Items Excel file">ملف الأصناف Excel</span><select name="rExcel"><option value="" data-en="Choose">اختر</option><option value="client" data-en="Provided by the client">يسلّمه العميل</option><option value="prep" data-en="Prepared by Basira (+ QAR 300)">تُعدّه بصيرة (+ 300 ر.ق)</option></select></label>

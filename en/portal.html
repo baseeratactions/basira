@@ -55,7 +55,7 @@
   <form id="signF" class="panel" hidden novalidate>
     <h2 class="full">1. Contact person</h2>
     <label>Full name<input id="sName" autocomplete="name" required></label>
-    <label>Mobile number<input id="sPhone" inputmode="tel" dir="ltr" placeholder="5XXXXXXX" required></label>
+    <label>Mobile number<input id="sPhone" inputmode="tel" autocomplete="tel-national" dir="ltr" placeholder="5XXXXXXX" required></label>
     <label class="full">Email (optional, for confirmations)<input id="sMail" type="email" inputmode="email" autocomplete="email" dir="ltr"></label>
     <h2 class="full">2. Company details (leave empty if you are an individual)</h2>
     <label class="full">Company name as on the commercial registration<input id="sCo" autocomplete="organization"></label>
@@ -120,7 +120,7 @@
       <label>Company or personal name<input name="name" required></label>
       <label>Type<select name="type"><option value="منشأة">Establishment</option><option value="فرد">Individual</option></select></label>
       <label>Mobile number<input name="phone" dir="ltr" readonly><span class="mute sm">To change the number, message us on WhatsApp</span></label>
-      <label>Email<input name="email" type="email" dir="ltr"></label>
+      <label>Email<input name="email" type="email" autocomplete="email" dir="ltr"></label>
       <label>Commercial registration no.<input name="cr" dir="ltr"></label>
       <label>Establishment card no.<input name="estCard" dir="ltr"></label>
       <label>Tax number<input name="taxNo" dir="ltr"></label>
