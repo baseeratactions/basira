@@ -192,7 +192,7 @@
     <label class="full">الخدمة المطلوبة ووصف مختصر لاحتياجك<textarea id="fSvc" placeholder="اختر من القائمة أعلاه أو من حاسبة التكلفة، ويمكنك الكتابة"></textarea><span class="err" id="eSvc"></span></label>
     <p class="full fstep"><span aria-hidden="true">2</span>بيانات التواصل</p>
     <label>الاسم أو اسم المنشأة<input id="fName" required autocomplete="name"><span class="err" id="eName"></span></label>
-    <label>رقم الجوال<input id="fPhone" inputmode="tel" required placeholder="مثال: 5XXX XXXX"><span class="err" id="ePhone"></span></label>
+    <label>رقم الجوال<input id="fPhone" inputmode="tel" autocomplete="tel-national" required placeholder="مثال: 5XXX XXXX"><span class="err" id="ePhone"></span></label>
     <label>البريد الإلكتروني (اختياري، لنرسل لك التأكيد)<input id="fMail" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com" dir="ltr"><span class="err" id="eMail"></span></label>
     <label>وسيلة التواصل المفضلة<select id="fVia"><option>واتساب</option><option>اتصال هاتفي</option><option>البريد الإلكتروني</option></select></label>
     <div class="full when"><span class="wlab">موعد التواصل المفضل (اختياري)</span><input id="fDay" type="date" aria-label="اليوم المفضل للتواصل"><select id="fSlot" aria-label="الفترة المفضلة للتواصل"><option value="">أي وقت</option><option>صباحاً (8 – 12)</option><option>ظهراً (12 – 4)</option><option>مساءً (4 – 8)</option></select></div>
@@ -312,7 +312,7 @@
 <dialog id="reg" aria-labelledby="regT"><form class="dlg regf" id="regF" novalidate>
   <div class="reghead"><svg width="40" height="40" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="37" fill="none" stroke="#c9a24d" stroke-width="5"/><path d="M12 40 Q40 14 68 40 Q40 66 12 40Z" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="40" cy="40" r="10" fill="#c9a24d"/></svg><div><h3 id="regT">أهلاً بك في بصيرة للمعاملات</h3><p class="mute sm"><span id="regLead">يمكنك تسجيل بياناتك مرة واحدة ليُجهَّز عرض السعر باسمك تلقائياً، أو التصفح أولاً والتسجيل لاحقاً عند طلب عرض السعر.</span></p></div></div>
   <label>الاسم<input id="rName" required autocomplete="name"><span class="err" id="erName"></span></label>
-  <label>رقم الجوال<input id="rPhone" inputmode="tel" required placeholder="5XXX XXXX" dir="ltr"><span class="err" id="erPhone"></span></label>
+  <label>رقم الجوال<input id="rPhone" inputmode="tel" autocomplete="tel-national" required placeholder="5XXX XXXX" dir="ltr"><span class="err" id="erPhone"></span></label>
   <label>البريد الإلكتروني (اختياري)<input id="rMail" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com" dir="ltr"><span class="err" id="erMail"></span></label>
   <label>اسم الشركة (اختياري)<input id="rCo" autocomplete="organization"></label>
   <input id="rHp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">

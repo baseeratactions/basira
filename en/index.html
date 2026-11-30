@@ -192,7 +192,7 @@
     <label class="full">The service you need and a short description<textarea id="fSvc" placeholder="Choose from the list above or the calculator, or type"></textarea><span class="err" id="eSvc"></span></label>
     <p class="full fstep"><span aria-hidden="true">2</span>Your contact details</p>
     <label>Name or company name<input id="fName" required autocomplete="name"><span class="err" id="eName"></span></label>
-    <label>Mobile number<input id="fPhone" inputmode="tel" required placeholder="e.g. 5XXX XXXX"><span class="err" id="ePhone"></span></label>
+    <label>Mobile number<input id="fPhone" inputmode="tel" autocomplete="tel-national" required placeholder="e.g. 5XXX XXXX"><span class="err" id="ePhone"></span></label>
     <label>Email (optional, for your confirmation)<input id="fMail" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com"><span class="err" id="eMail"></span></label>
     <label>Preferred contact<select id="fVia"><option>WhatsApp</option><option>Phone call</option><option>Email</option></select></label>
     <div class="full when"><span class="wlab">Preferred time for us to contact you (optional)</span><input id="fDay" type="date" aria-label="Preferred day"><select id="fSlot" aria-label="Preferred time of day"><option value="">Any time</option><option>Morning (8 – 12)</option><option>Midday (12 – 4)</option><option>Evening (4 – 8)</option></select></div>
@@ -312,7 +312,7 @@
 <dialog id="reg" aria-labelledby="regT"><form class="dlg regf" id="regF" novalidate>
   <div class="reghead"><svg width="40" height="40" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="37" fill="none" stroke="#c9a24d" stroke-width="5"/><path d="M12 40 Q40 14 68 40 Q40 66 12 40Z" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="40" cy="40" r="10" fill="#c9a24d"/></svg><div><h3 id="regT">Welcome to Basira for Transactions</h3><p class="mute sm"><span id="regLead">You can register your details once so your quote is prepared in your name automatically, or browse first and register later when you ask for a quote.</span></p></div></div>
   <label>Name<input id="rName" required autocomplete="name"><span class="err" id="erName"></span></label>
-  <label>Mobile number<input id="rPhone" inputmode="tel" required placeholder="5XXX XXXX" dir="ltr"><span class="err" id="erPhone"></span></label>
+  <label>Mobile number<input id="rPhone" inputmode="tel" autocomplete="tel-national" required placeholder="5XXX XXXX" dir="ltr"><span class="err" id="erPhone"></span></label>
   <label>Email (optional)<input id="rMail" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com"><span class="err" id="erMail"></span></label>
   <label>Company name (optional)<input id="rCo" autocomplete="organization"></label>
   <input id="rHp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
