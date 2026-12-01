@@ -239,9 +239,9 @@ function show(v,trail){const home=v==='home';here=location.hash;
   $('home').hidden=!home;$('tiles').hidden=!home;
   VIEWS.forEach(k=>secs[k].hidden=k!==v);
   crumbs(home?[]:trail||[[T.sec[v],'#'+v]]);
-  document.title=(home?'':T.sec[v]+' | ')+TITLE;
+  document.title=home?HOME_TITLE:T.sec[v]+' | '+TITLE;
   window.scrollTo({top:0,behavior:'instant'});view=v}
-const TITLE=document.title.split(' | ')[0];
+const HOME_TITLE=document.title,TITLE=HOME_TITLE.split(' | ')[0];
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const h=a.getAttribute('href');
   if(/^#svc=/.test(h)){e.preventDefault();openSvc(h.slice(5));return}
   if(h===location.hash){e.preventDefault();route(h)}});
