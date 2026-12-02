@@ -1,5 +1,7 @@
 /* إحصاء الزيارات (انظر سياسة الخصوصية) */
 (function(){try{
+/* نقل الموقع إلى النطاق الرسمي: زائر رابط github.io القديم يُحوَّل إلى المسار نفسه على baseeratactions.com (اسم المضيف مفصول عمداً كي لا يُستبدل آلياً) */
+var Q=location;if(Q.hostname==='baseeratactions'+'.github.io'&&Q.pathname.indexOf('/basira/')===0){Q.replace('https://baseeratactions.'+'com'+Q.pathname.slice(7)+Q.search+Q.hash);return}
 var E='https://sijil.baseeratactions.workers.dev/c',L=location,P=L.pathname,H=L.hostname,n=navigator;
 if(n.webdriver||/^(localhost|127\.)/.test(H)||/\/(crm[\w-]*\.html|admin\/|qutb\/)/.test(P))return;
 var M={'baseeratactions.com':'basira','www.baseeratactions.com':'basira','munjiz-qa.github.io':'munjiz'},g=P.split('/')[1]||'',c=document.currentScript,s=c&&c.getAttribute('data-s');
