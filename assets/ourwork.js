@@ -6,6 +6,8 @@
   var chips=[].slice.call(document.querySelectorAll('.ow-chip'));
   var live=document.getElementById('owLive');
   if(grid&&chips.length){
+    // الفلتر يظهر فقط حين يعمل السكربت؛ بدونه تبقى كل الأعمال ظاهرة بلا أزرار لا تفعل شيئاً
+    chips[0].parentNode.hidden=false;
     var cards=[].slice.call(grid.querySelectorAll('.ow-card'));
     var EN=document.documentElement.lang==='en';
     var apply=function(k){
@@ -16,7 +18,7 @@
       });
       grid.classList.toggle('flat',k!=='all');
       chips.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-k')===k?'true':'false')});
-      if(live)live.textContent=EN?(n+' kinds of work shown'):('عدد الأعمال المعروضة: '+n);
+      if(live)live.textContent=EN?(n+(n===1?' kind of work shown':' kinds of work shown')):('عدد الأعمال المعروضة: '+n);
     };
     chips.forEach(function(b){b.addEventListener('click',function(){apply(b.getAttribute('data-k'))})});
     // رابط مباشر إلى بطاقة بعينها (#reg ...) يعرضها حتى لو كانت مخفية بالتصفية

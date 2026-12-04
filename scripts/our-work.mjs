@@ -20,14 +20,23 @@ const V = 'v=20261204a';
 const tplAr = fs.readFileSync(path.join(REPO, 'standards.html'), 'utf8');
 const tplEn = fs.readFileSync(path.join(REPO, 'en/standards.html'), 'utf8');
 const pick = (t, re, what) => { const m = t.match(re); if (!m) throw new Error('لم أجد ' + what + ' في قالب المعايير'); return m[0]; };
-const CSP = pick(tplAr, /<meta http-equiv="Content-Security-Policy"[^>]*>/, 'سياسة الأمان');
+const CSP0 = pick(tplAr, /<meta http-equiv="Content-Security-Policy"[^>]*>/, 'سياسة الأمان');
+// في الموقع الحي لا يوجد sv.js فلا حاجة لمضيف الـ Worker في connect-src
+const CSP = LIVE ? CSP0.replace(' https://sijil.baseeratactions.workers.dev', '') : CSP0;
 const ICON = pick(tplAr, /<link rel="icon"[^>]*>/, 'الأيقونة');
 const BASMALA = pick(tplAr, /<div class="basmala"[\s\S]*?<\/div>/, 'البسملة');
 const ver = (t, name) => { const m = t.match(new RegExp('assets/' + name + '\\?(v=[0-9A-Za-z]+)')); return m ? m[1] : 'v=1'; };
 const VER = { style: ver(tplAr, 'style\\.css'), theme: ver(tplAr, 'theme\\.js'), lang: ver(tplAr, 'lang\\.js'), who: ver(tplAr, 'who\\.js'),
   config: ver(tplAr, 'config\\.js'), sitetext: ver(tplAr, 'sitetext\\.js'), track: ver(tplAr, 'track\\.js') };
-const FOOT_AR = pick(tplAr, /<footer>[\s\S]*?<\/footer>/, 'تذييل عربي');
-const FOOT_EN = pick(tplEn, /<footer>[\s\S]*?<\/footer>/, 'تذييل إنجليزي');
+// في الموقع الحي يأتي رابط البريد بعد واتساب (قبل فيسبوك)؛ نطابق ترتيبه كي لا يتغير الشريط بين الصفحات
+const liveFoot = (f) => {
+  const m = f.match(/<a href="mailto:[^>]*>[^<]*<\/a>/); const fb = '<a href="https://www.facebook.com';
+  if (!m || f.split(fb).length !== 2) throw new Error('شكل التذييل غير متوقع');
+  return f.replace(m[0], '').replace(fb, m[0] + fb);
+};
+const FOOT_AR0 = pick(tplAr, /<footer>[\s\S]*?<\/footer>/, 'تذييل عربي');
+const FOOT_EN0 = pick(tplEn, /<footer>[\s\S]*?<\/footer>/, 'تذييل إنجليزي');
+const FOOT_AR = LIVE ? liveFoot(FOOT_AR0) : FOOT_AR0, FOOT_EN = LIVE ? liveFoot(FOOT_EN0) : FOOT_EN0;
 const BRAND = (t) => pick(t, /<a class="brand"[\s\S]*?<\/a>/, 'الشعار');
 const BRAND_AR = BRAND(tplAr), BRAND_EN = BRAND(tplEn);
 
@@ -110,7 +119,7 @@ const WORKS = [
       more: ['restaurants.html', 'خدمات المطاعم والمقاهي ›'] },
     en: { tag: 'For restaurants and cafés', h: 'Registering menus and items with the Ministry',
       p: 'We register restaurant and café items in the Ministry of Commerce and Industry system, from reviewing the list to completing the request with the Ministry.',
-      li: ['Reviewing and organising the item list before upload', 'Entering the items and their details as the Ministry requires', 'Following the request with the Ministry and telling you at each stage', 'Updating the details when an item is added or changed'],
+      li: ['Reviewing and organising the item list before upload', 'Entering the items and their details as the Ministry requires', 'Following up the request with the Ministry and keeping you informed at each stage', 'Updating the details when an item is added or changed'],
       more: ['restaurants.html', 'Services for restaurants and cafés ›'] } },
   { id: 'file', n: '02', size: 'md', kind: 'food', ico: 'file',
     ar: { tag: 'للمطاعم والمقاهي', h: 'إعداد ملفات الأصناف (Excel)',
@@ -136,10 +145,10 @@ const WORKS = [
   { id: 'cr', n: '05', size: '', kind: 'company', ico: 'cr',
     ar: { tag: 'للشركات والمنشآت', h: 'خدمات السجل التجاري',
       p: 'نتابع معاملات السجل التجاري لدى وزارة التجارة والصناعة، للمنشآت الجديدة والقائمة.',
-      li: ['حجز الاسم التجاري وإصدار السجل', 'تعديل بيانات السجل: النشاط والعنوان والمفوضين', 'تجديد السجل والرخصة التجارية', 'فتح فرع جديد للمنشأة'],
+      li: ['حجز الاسم التجاري وإصدار السجل', 'تعديل بيانات السجل: النشاط والعنوان والمفوضين بالتوقيع', 'تجديد السجل والرخصة التجارية', 'فتح فرع جديد للمنشأة'],
       more: ['services/', 'تصفّح دليل الخدمات ›'] },
     en: { tag: 'For companies and businesses', h: 'Commercial registration services',
-      p: 'We follow commercial registration matters with the Ministry of Commerce and Industry, for new and existing businesses.',
+      p: 'We handle commercial registration matters with the Ministry of Commerce and Industry, for new and existing businesses.',
       li: ['Reserving the trade name and issuing the registration', 'Amending registration details: activity, address, authorised signatories', 'Renewing the registration and the trade licence', 'Opening a new branch'],
       more: ['services/', 'Browse the services directory ›'] } },
   { id: 'mgmt', n: '06', size: 'half', kind: 'food company', ico: 'mgmt',
@@ -148,8 +157,8 @@ const WORKS = [
       li: ['متابعة مواعيد التجديد والتنبيه بها قبل وقتها', 'تقديم الطلبات الدورية ومتابعتها', 'تقرير دوري بما أُنجز وما هو قادم', 'مسؤول متابعة واحد يعرف منشأتك'],
       more: ['management.html', 'اعرف المزيد عن الإدارة والإشراف ›'] },
     en: { tag: 'For companies and restaurants', h: 'Management and supervision contracts',
-      p: 'Under a management and supervision contract we follow the business’s government transactions on a regular basis, so you can focus on your work.',
-      li: ['Tracking renewal dates and reminding you ahead of time', 'Submitting and following routine requests', 'A periodic report on what is done and what is next', 'One follow-up officer who knows your business'],
+      p: 'Under a management and supervision contract, we take care of your business’s government transactions on an ongoing basis, so you can focus on your work.',
+      li: ['Tracking renewal dates and reminding you ahead of time', 'Submitting and following up routine requests', 'A periodic report on what is done and what is next', 'One account manager who knows your business'],
       more: ['management.html', 'Learn more about management and supervision ›'] } },
   { id: 'part', n: '07', size: 'half', kind: 'partner', ico: 'part',
     ar: { tag: 'شراكات', h: 'الشراكة مع مقدمي الخدمات',
@@ -158,70 +167,68 @@ const WORKS = [
       more: [`https://wa.me/${WA}?text=${encodeURIComponent('السلام عليكم، أقدّم خدمة تكمل خدماتكم وأرغب في بحث التعاون.')}`, 'هل تقدّم خدمة تكمل عملنا؟ تواصل معنا ›'] },
     en: { tag: 'Partnerships', h: 'Partnerships with service providers',
       p: 'We work with licensed service providers in fields that complement ours, under written partnership agreements, so the client has one point of contact who sees the request through.',
-      li: ['A written agreement defining each party’s role', 'Work shared according to each party’s specialty', 'Communication with the client stays through Basira'],
-      more: [`https://wa.me/${WA}?text=${encodeURIComponent('Hello, I provide a service that complements yours and would like to discuss working together.')}`, 'Offer a service that complements ours? Get in touch ›'] } },
+      li: ['A written agreement defining each party’s role', 'Work divided according to each party’s speciality', 'Communication with the client stays through Basira'],
+      more: [`https://wa.me/${WA}?text=${encodeURIComponent('Hello, I provide a service that complements yours and would like to discuss working together.')}`, 'Do you offer a complementary service? Get in touch ›'] } },
 ];
 
 const STEPS = {
   ar: [['نستمع ونحدد المطلوب', 'نفهم عملك ونحدد ما يلزم من مستندات وبيانات.'],
     ['نجهّز الملفات', 'نرتّب البيانات والمستندات ونُعدّ الملفات المطلوبة.'],
-    ['نراجع قبل التسليم', 'نطابق كل صنف واسم ووصف، ونتأكد من اكتمال الملف.'],
+    ['نراجع قبل التسليم', 'نطابق كل بيان ومستند مع أصله، ونتأكد من اكتمال الملف.'],
     ['نقدّم ونتابع', 'نرفع الطلب لدى الجهة المختصة ونبلغك بكل مرحلة.'],
-    ['نسلّم ونبقى بجانبك', 'نسلّمك النتيجة والملفات، ونتولى أي تحديث لاحق.']],
+    ['نسلّم ونبقى بجانبك', 'نسلّمك النتيجة والملفات، ونتولى ما يستجد من تحديثات بالاتفاق معك.']],
   en: [['We listen and define the need', 'We understand your business and set out the documents and details required.'],
     ['We prepare the files', 'We organise the data and documents and prepare the files needed.'],
-    ['We review before delivery', 'We match every item, name and description, and make sure the file is complete.'],
+    ['We review before delivery', 'We check every detail and document against its source, and make sure the file is complete.'],
     ['We submit and follow up', 'We file the request with the competent authority and tell you at each stage.'],
-    ['We hand over and stay with you', 'We give you the result and the files, and handle any later update.']],
+    ['We hand over and stay with you', 'We hand over the result and the files, and can handle later updates as agreed with you.']],
 };
 const PRINC = {
-  ar: [['acc', 'الدقة', 'نراجع كل ناتج قبل تسليمه: الأسماء والأوصاف والبيانات، واحداً واحداً.'],
+  ar: [['acc', 'الدقة', 'نراجع كل ما نُعدّه قبل تسليمه: الأسماء والأوصاف والبيانات، واحداً واحداً.'],
     ['lock', 'الخصوصية', 'بيانات كل عميل أمانة عندنا، فلا نذكر اسمه ولا نعرض بياناته.'],
-    ['eye', 'الوضوح', 'نتفق معك على التفاصيل أولاً، والرسوم الحكومية منفصلة بإيصالها الرسمي.'],
-    ['frame', 'احترام هويتك', 'نعمل على تصميمك الأصلي ولا نُغيّر هويتك.']],
+    ['eye', 'الوضوح', 'نوضّح لك نطاق العمل والمتطلبات والمراحل قبل أن نبدأ، فتعرف ما ينتظرك في كل خطوة.'],
+    ['frame', 'احترام هويتك', 'نعمل على تصميمك الأصلي ونحافظ على هوية منشأتك.']],
   en: [['acc', 'Accuracy', 'We check every deliverable before handing it over: names, descriptions and details, one by one.'],
     ['lock', 'Privacy', 'Every client’s information is held in trust, so we never name a client or show their data.'],
-    ['eye', 'Clarity', 'We agree the details with you first, and government fees are kept separate with their official receipt.'],
-    ['frame', 'Respect for your identity', 'We work on your original design and never change your identity.']],
+    ['eye', 'Clarity', 'We set out the scope, requirements and stages before we begin, so you know what to expect at every step.'],
+    ['frame', 'Respect for your brand identity', 'We work from your original design and keep your brand identity intact.']],
 };
 
 const T = {
   ar: {
-    lang: 'ar', dir: 'rtl', file: 'our-work.html', other: 'en/our-work.html', pre: '', ogimg: 'assets/og.png',
+    lang: 'ar', dir: 'rtl', file: 'our-work.html', other: 'en/our-work.html', pre: '', ogimg: 'assets/og-our-work.png',
     title: 'أعمالنا | بصيرة للمعاملات',
-    desc: 'أنواع الأعمال التي تتولاها بصيرة للمعاملات لأصحاب الأعمال: تسجيل المنيوهات والأصناف، ملفات الأصناف، منيوهات ثنائية اللغة، العروض المكتوبة والعقود، السجل التجاري، الإدارة والإشراف، والشراكات.',
+    desc: 'أنواع الأعمال التي نتولاها لأصحاب المنشآت: تسجيل أصناف المنيو، ملفات الأصناف، منيوهات ثنائية اللغة، العقود، السجل التجاري، الإدارة والشراكات.',
     wa: 'السلام عليكم، اطلعت على قسم أعمالكم وأرغب في الاستفسار عن خدمة.',
     nav: [['index.html', 'الرئيسية'], ['services/', 'الخدمات'], ['our-work.html', 'أعمالنا', 'page'], ['portal.html', 'حسابي', 'acct'], ['en/our-work.html', 'English', 'lang']],
-    crumbs: ['الرئيسية', 'أعمالنا'], badge: 'أعمالنا',
+    crumbs: ['الرئيسية', 'أعمالنا'],
     h1: 'أعمالنا', h1sub: 'ما نُنجزه لأصحاب المنشآت والشركات',
-    lead: 'نعرض هنا أنواع الأعمال التي نتولاها، من تسجيل المنيوهات والأصناف إلى العقود والشراكات. نكتفي بوصف نوع العمل، فخصوصية عملائنا أمانة عندنا: لا نذكر اسماً ولا نعرض بياناً يخص أحداً منهم.',
+    lead: 'نعرض هنا أنواع الأعمال التي نتولاها، من تسجيل المنيوهات والأصناف إلى العقود والشراكات، ونكتفي بوصف نوع العمل حفاظاً على خصوصية عملائنا.',
     cta1: 'تحدّث معنا على واتساب', cta2: 'اطلب خدمة',
     worksH: 'الأعمال التي نتولاها', filt: 'تصفية الأعمال',
     chips: [['all', 'الكل'], ['food', 'المطاعم والمقاهي'], ['company', 'الشركات'], ['partner', 'الشراكات']],
-    note: 'نصف هنا نوع العمل فقط. لا تُعرض في هذا القسم أسماء العملاء ولا شعاراتهم ولا منيواتهم ولا أي أرقام تخصهم، احتراماً لخصوصيتهم.',
     howH: 'كيف نعمل', howLead: 'خطوات ثابتة في كل عمل، حتى تعرف أين وصل طلبك في كل وقت.',
-    prH: 'ما يميّز عملنا',
-    finH: 'لديك عمل مشابه؟', finP: 'أخبرنا بما تحتاجه، ونتفق معك على التفاصيل أولاً.', cta3: 'تصفّح الخدمات',
-    live: 'عدد الأعمال المعروضة: ', skip: 'تخطَّ إلى المحتوى الرئيسي',
+    prH: 'مبادئنا في العمل',
+    finH: 'هل لديك عمل تريد أن نتولاه؟', finP: 'أخبرنا بما تحتاجه، ونتفق معك على التفاصيل أولاً.', cta3: 'تصفّح الخدمات',
+    skip: 'تخطَّ إلى المحتوى الرئيسي',
     itemList: 'أعمال بصيرة للمعاملات',
   },
   en: {
-    lang: 'en', dir: 'ltr', file: 'en/our-work.html', other: 'our-work.html', pre: '../', ogimg: 'assets/og-en.png',
+    lang: 'en', dir: 'ltr', file: 'en/our-work.html', other: 'our-work.html', pre: '../', ogimg: 'assets/og-our-work-en.png',
     title: 'Our work | Basira for Transactions',
-    desc: 'The kinds of work Basira for Transactions takes on for business owners: menu and item registration, item files, bilingual menus, written proposals and contracts, commercial registration, management and supervision, and partnerships.',
-    wa: 'Hello, I read the Our work section and would like to ask about a service.',
+    desc: 'The kinds of work Basira takes on for business owners: menu item registration, item files, bilingual menus, contracts, commercial registration, partnerships.',
+    wa: 'Hello, I read the “Our work” page on your website and would like to ask about a service.',
     nav: [['index.html', 'Home'], ['services/', 'Services'], ['our-work.html', 'Our work', 'page'], ['portal.html', 'My account', 'acct'], ['../our-work.html', 'العربية', 'lang']],
-    crumbs: ['Home', 'Our work'], badge: 'Our work',
+    crumbs: ['Home', 'Our work'],
     h1: 'Our work', h1sub: 'What we do for business owners and companies',
-    lead: 'Here are the kinds of work we take on, from registering menus and items to contracts and partnerships. We describe the type of work only, because our clients’ privacy is a trust: we do not name any client or show anyone’s data.',
+    lead: 'Here are the kinds of work we take on, from registering menus and items to contracts and partnerships. We describe the type of work only, to protect our clients’ privacy.',
     cta1: 'Talk to us on WhatsApp', cta2: 'Request a service',
     worksH: 'The work we take on', filt: 'Filter the work',
     chips: [['all', 'All'], ['food', 'Restaurants and cafés'], ['company', 'Companies'], ['partner', 'Partnerships']],
-    note: 'We describe the type of work only. This section never shows client names, logos, menus or any figures that belong to a client, out of respect for their privacy.',
     howH: 'How we work', howLead: 'The same steps on every job, so you always know where your request stands.',
-    prH: 'What marks our work',
-    finH: 'Have similar work?', finP: 'Tell us what you need and we will agree the details with you first.', cta3: 'Browse services',
-    live: 'Kinds of work shown: ', skip: 'Skip to main content',
+    prH: 'Our working principles',
+    finH: 'Have work you would like us to take on?', finP: 'Tell us what you need and we will agree the details with you first.', cta3: 'Browse services',
+    skip: 'Skip to main content',
     itemList: 'Basira for Transactions: our work',
   },
 };
@@ -305,7 +312,6 @@ ${BASMALA}
 
 <section class="ow-hero" aria-labelledby="owTitle">
   <div>
-    <span class="ow-badge"><i aria-hidden="true"></i>${esc(t.badge)}</span>
     <h1 id="owTitle">${esc(t.h1)}<span class="ow-h1sub">${esc(t.h1sub)}</span></h1>
     <p class="lead">${esc(t.lead)}</p>
     <div class="ow-cta"><a class="btn pri wa" href="https://wa.me/${WA}?text=${encodeURIComponent(t.wa)}" target="_blank" rel="noopener">${esc(t.cta1)}</a><a class="btn ghost" href="${req}">${esc(t.cta2)}</a></div>
@@ -315,13 +321,12 @@ ${BASMALA}
 
 <section aria-labelledby="owWork">
   <div class="ow-bar2"><h2 id="owWork">${esc(t.worksH)}</h2>
-    <div class="ow-chips" role="group" aria-label="${esc(t.filt)}">${t.chips.map(([k, x], i) => `<button type="button" class="ow-chip" data-k="${k}" aria-pressed="${i === 0 ? 'true' : 'false'}">${esc(x)}</button>`).join('')}</div>
+    <div class="ow-chips" role="group" aria-label="${esc(t.filt)}" hidden>${t.chips.map(([k, x], i) => `<button type="button" class="ow-chip" data-k="${k}" aria-pressed="${i === 0 ? 'true' : 'false'}">${esc(x)}</button>`).join('')}</div>
   </div>
   <div class="ow-grid" id="owGrid">
 ${cards}
   </div>
   <p class="ow-sr" id="owLive" role="status" aria-live="polite"></p>
-  <p class="ow-note">${svg('lock')}<span>${esc(t.note)}</span></p>
 </section>
 
 <section class="ow-sec" aria-labelledby="owHow">
