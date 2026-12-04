@@ -57,8 +57,9 @@
 .bh-follow.compact .bh-chan{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
 .bh-follow.compact .bh-c{flex-direction:row;align-items:center;padding:10px 12px;gap:10px;border-radius:14px}
 .bh-follow.compact .bh-ico{width:36px;height:36px}.bh-follow.compact .bh-ico svg{width:19px;height:19px}
-.bh-follow.compact .bh-c .bh-btn{display:none}
-.bh-follow.compact .bh-c a.bh-cover{position:absolute;inset:0;border-radius:inherit}
+.bh-follow.compact .bh-c .bh-btn:not(.bh-cover){display:none}
+.bh-follow.compact .bh-c a.bh-cover{display:block;position:absolute;inset:0;border-radius:inherit;background:transparent;border:0;padding:0;min-height:0;font-size:0;box-shadow:none;transform:none}
+.bh-follow.compact .bh-c a.bh-cover:focus-visible{outline:3px solid var(--bh-gold-l);outline-offset:-3px}
 .bh-follow.compact .bh-c b{font-size:16px}
 
 /* ---------- «ركن بصيرة» في الرئيسية ---------- */
@@ -172,7 +173,7 @@
 .bh-steps p{font-size:14.5px;color:var(--bh-mute)}
 .bh-steps .bh-acts .bh-btn{min-height:36px;font-size:13.5px;padding:0 12px}
 .bh-lead-box{display:grid;gap:10px;padding:14px 16px;border-radius:14px;background:var(--bh-surface);border:1px dashed var(--bh-acc)}
-.bh-lead-box form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;align-items:end}
+.bh-lead-box form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:10px;align-items:end}
 .bh-lead-box label{display:grid;gap:5px;font-weight:700;font-size:14px}
 .bh-lead-box .full{grid-column:1/-1}
 .bh-agree{display:flex!important;flex-direction:row!important;gap:10px;align-items:flex-start;font-weight:400!important;font-size:14px!important}

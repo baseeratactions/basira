@@ -20,10 +20,9 @@ const track=(n,d)=>{try{window.BTRACK&&window.BTRACK(n,d)}catch(e){}};
 const lsGet=(k,def)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):def}catch(e){return def}};
 const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const P=location.pathname;
-const SKIP=/(^|\/)(portal|login|legal|privacy|contract|crm|admin|card|404)\.html$|\/diwan\//.test(P);
+const SKIP=/(^|\/)(portal|login|legal|privacy|contract|crm|admin|card|404)(\.html)?\/?$|\/diwan(\/|$)/.test(P);
 const SERVICES_PAGE=/\/services\/[^/]*$/.test(P);
 const HOME=/(^|\/)(en\/)?((index|classic)(\.html)?)?$/.test(P)&&!/services\/(index\.html)?$/.test(P);
-const TOOLS_PAGE=/\/tools\.html$/.test(P);
 
 // ---------- أيقونات (رسم بصيرة الخاص، خطوط بسيطة) ----------
 const IC={
@@ -88,10 +87,11 @@ const PHONE_RE=/^(\+?974)?[3567]\d{7}$/;
 function normPhone(v){const d=String(v||'').replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/[۰-۹]/g,c=>c.charCodeAt(0)-1776).replace(/\D/g,'').replace(/^00/,'').replace(/^974(?=\d{8}$)/,'');return PHONE_RE.test(d)?d:''}
 async function lead(kind,o){const K=KINDS[kind]||[kind,kind];
   const text=(t(K[0],K[1])+'\n'+o.text).slice(0,2900);let sent=false,id='';
-  if(CFG.API){try{const r=await fetch(CFG.API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
+  if(CFG.API){const ac=window.AbortController?new AbortController():null,to=ac?setTimeout(()=>ac.abort(),15000):0;
+    try{const r=await fetch(CFG.API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},signal:ac?ac.signal:undefined,
     body:JSON.stringify({action:'request',name:o.name,phone:o.phone,email:'',type:t(K[0],K[1]).slice(0,20),plan:'',contact:t('واتساب','WhatsApp'),when:'',
       services:text,codes:o.codes||[],lang:EN?'en':'ar',page:location.href,hp:o.hp||''})});
-    const j=await r.json();sent=!!(j&&j.ok);id=(j&&j.id)||''}catch(e){}}
+    const j=await r.json();sent=!!(j&&j.ok);id=(j&&j.id)||''}catch(e){}finally{if(to)clearTimeout(to)}}
   const wa='https://wa.me/'+WA+'?text='+encodeURIComponent(text+'\n'+t('الاسم: ','Name: ')+o.name+'\n'+t('الجوال: ','Mobile: ')+o.phone);
   track('bh_lead',{kind,sent});return {sent,id,wa}}
 // نموذج مختصر (اسم وجوال وموافقة) يُرسم داخل حاوية ويُرسل عبر lead()
@@ -141,7 +141,7 @@ function isDark(){try{if(getComputedStyle(D.documentElement).getPropertyValue('-
 function css(){if(D.getElementById('bhCss')||D.querySelector('link[href*="hooks.css"]'))return;
   const l=D.createElement('link');l.id='bhCss';l.rel='stylesheet';l.href=ROOT+'assets/hooks.css?v=20261204a';D.head.appendChild(l)}
 
-function share(){const url=ROOT||location.origin+'/';const txt=t('أدوات مجانية ونصائح لمتابعة معاملاتك الحكومية في قطر من بصيرة للمعاملات:','Free tools and tips for your government paperwork in Qatar, from Basira for Transactions:');
+function share(){const url=BASE||location.origin+'/';const txt=t('أدوات مجانية ونصائح لمتابعة معاملاتك الحكومية في قطر من بصيرة للمعاملات:','Free tools and tips for your government paperwork in Qatar, from Basira for Transactions:');
   track('bh_share',{});
   if(navigator.share){navigator.share({title:t('بصيرة للمعاملات','Basira for Transactions'),text:txt,url}).catch(()=>{});return}
   window.open('https://wa.me/?text='+encodeURIComponent(txt+' '+url),'_blank','noopener')}
@@ -161,22 +161,30 @@ function mountFollow(){if(D.getElementById('bhFollow')||SKIP||!D.body)return;
     if(e.target.closest('#bhShare'))share()})}
 
 // ---------- ما يخص الزائر العائد (من بيانات جهازه فقط) ----------
+// صيغ العدد الصحيحة: يوم واحد / يومين / 3–10 أيام / 11 فأكثر يوماً، ونقطة واحدة / نقطتين / نقاط / نقطة
+const dAr=n=>n===1?'يوم واحد':n===2?'يومين':n<=10?n+' أيام':n+' يوماً';
+const dEn=n=>n+(n===1?' day':' days');
+const pAr=n=>n===1?'نقطة واحدة':n===2?'نقطتين':n<=10?n+' نقاط':n+' نقطة';
+const pEn=n=>n+(n===1?' point':' points');
 const dayNum=iso=>{const m=String(iso||'').split('-').map(Number);if(m.length<3||m.some(isNaN))return null;const n=new Date();n.setHours(0,0,0,0);return Math.round((new Date(m[0],m[1]-1,m[2])-n)/864e5)};
-function mine(){const out={};
-  const r=lsGet('basira_renewals',[]);out.renew=null;
-  (Array.isArray(r)?r:[]).forEach(x=>{const n=dayNum(x&&x.e);if(n==null)return;if(!out.renew||n<out.renew.n)out.renew={n,d:String(x.d||'').slice(0,40),count:0}});
-  if(out.renew)out.renew.count=r.length;
-  const c=lsGet('basira_chk',{});out.open=Object.keys(c||{}).filter(k=>c[k]&&c[k].n&&(c[k].d||[]).length<c[k].n).length;
-  const rd=lsGet('basira_ready',[]);out.ready=Array.isArray(rd)&&rd.length?rd[rd.length-1]:null;return out}
-function chips(){const m=mine(),o=[];
+function mine(){const out={renew:null,expired:null,open:0,ready:null};
+  const r=lsGet('basira_renewals',[]);
+  (Array.isArray(r)?r:[]).forEach(x=>{const n=dayNum(x&&x.e);if(n==null)return;const d=String(x.d||'').slice(0,40);
+    if(n<0){if(!out.expired)out.expired={n,d,count:0};else if(n>out.expired.n){out.expired.n=n;out.expired.d=d}out.expired.count++}   // الأحدث انتهاءً
+    else if(!out.renew||n<out.renew.n)out.renew={n,d}});
+  const c=lsGet('basira_chk',{});
+  if(c&&typeof c==='object'&&!Array.isArray(c))out.open=Object.keys(c).filter(k=>{const v=c[k];return v&&Number(v.n)>0&&Array.isArray(v.d)&&v.d.length>0&&v.d.length<Number(v.n)}).length;
+  const rd=lsGet('basira_ready',[]);out.ready=Array.isArray(rd)&&rd.length&&rd[rd.length-1]&&typeof rd[rd.length-1]==='object'?rd[rd.length-1]:null;return out}
+function chips(){const m=mine(),o=[],RH=BASE+'renewals.html';
+  if(m.expired){const e=m.expired,nm=esc(e.d),n=-e.n;
+    o.push({c:'bad',h:RH,x:e.count>1?t((e.count===2?'انتهى مستندان لديك':e.count<=10?'انتهت '+e.count+' مستندات':'انتهى '+e.count+' مستنداً')+'، آخرها «'+nm+'» منذ '+dAr(n),e.count+' of your documents have expired, the latest «'+nm+'» '+dEn(n)+' ago'):t('انتهى «'+nm+'» منذ '+dAr(n),'«'+nm+'» expired '+dEn(n)+' ago')})}
   if(m.renew){const n=m.renew.n,nm=esc(m.renew.d);
-    if(n<0)o.push({c:'bad',h:ROOT+'renewals.html',x:t('انتهى «'+nm+'» منذ '+(-n)+' يوماً','«'+nm+'» expired '+(-n)+' days ago')});
-    else if(n===0)o.push({c:'bad',h:ROOT+'renewals.html',x:t('ينتهي «'+nm+'» اليوم','«'+nm+'» expires today')});
-    else if(n<=30)o.push({c:'warn',h:ROOT+'renewals.html',x:t('«'+nm+'» ينتهي بعد '+n+' يوماً','«'+nm+'» expires in '+n+' days')});
-    else o.push({c:'',h:ROOT+'renewals.html',x:t('مستنداتك سارية، وأقربها ينتهي بعد '+n+' يوماً','Your documents are valid. The nearest expires in '+n+' days')})}
+    if(n===0)o.push({c:'bad',h:RH,x:t('ينتهي «'+nm+'» اليوم','«'+nm+'» expires today')});
+    else if(n<=30)o.push({c:'warn',h:RH,x:t('«'+nm+'» ينتهي بعد '+dAr(n),'«'+nm+'» expires in '+dEn(n))});
+    else if(!m.expired)o.push({c:'',h:RH,x:t('مستنداتك سارية، وأقربها ينتهي بعد '+dAr(n),'Your documents are valid. The nearest expires in '+dEn(n))})}
   if(m.open){const n=m.open,ar=n===1?'لديك قائمة مستندات لم تكتمل':n===2?'لديك قائمتا مستندات لم تكتملا':'لديك '+n+(n<=10?' قوائم':' قائمة')+' مستندات لم تكتمل';
     o.push({c:'warn',h:BASE+'tools.html#docs',x:t(ar,'You have '+n+(n===1?' unfinished document checklist':' unfinished document checklists'))})}
-  if(m.ready)o.push({c:'',h:BASE+'tools.html#ready',x:t('آخر نتيجة جاهزية لمنشأتك: '+m.ready.p+'%','Your last readiness result: '+m.ready.p+'%')});
+  if(m.ready&&isFinite(Number(m.ready.p))){const rp=Math.max(0,Math.min(100,Math.round(Number(m.ready.p))));o.push({c:'',h:BASE+'tools.html#ready',x:t('آخر نتيجة جاهزية لمنشأتك: '+rp+'%','Your last readiness result: '+rp+'%')})}
   return o}
 
 // ---------- «ركن بصيرة» في الرئيسية ----------
@@ -189,7 +197,7 @@ function teaserHTML(){
     '<h2 id="bhTeaseH">'+esc(t('أدوات مجانية تختصر عليك الطريق','Free tools that shorten the way'))+'</h2>'+
     '<p>'+esc(t('جهّز مستنداتك، وراقب مواعيد التجديد، واعرف أين يحتاج ملفك إلى متابعة. كل ذلك على جهازك، بلا تسجيل ولا مقابل.','Get your documents ready, watch your renewal dates and see where your file needs attention. All on your device, with no sign-up and no charge.'))+'</p></div>'+retHtml+
     '<div class="bh-cards">'+card('list',BASE+'tools.html#docs',t('قائمة مستنداتي','My document checklist'),t('اختر المعاملة، وضع علامة على ما جهّزته، وأكمل لاحقاً.','Pick the transaction, tick what you have ready and finish later.'))+
-    card('bell',BASE+'renewals.html',t('منبّه التجديدات','Renewals reminder'),t('سجّل تاريخ انتهاء مستنداتك ويصلك تنبيه قبل الموعد في تقويمك.','Record your expiry dates and get a calendar alert before they arrive.'))+
+    card('bell',BASE+'renewals.html',t('منبّه التجديدات','Renewals reminder'),t('سجّل تاريخ انتهاء مستنداتك، ثم أضف ملف التذكير إلى تقويم جوالك فينبّهك قبل الموعد.','Record your expiry dates, then add the reminder file to your phone calendar so it alerts you ahead of time.'))+
     card('gauge',BASE+'tools.html#ready',t('اختبار جاهزية منشأتك','Business readiness check'),t('عشرة أسئلة قصيرة تكشف ما يحتاج متابعة في ملفك.','Ten short questions that show what needs attention in your file.'))+'</div>'+
     '<div class="bh-tip"><span class="bh-spark">'+IC.spark+'</span><div><b>'+esc(t('فائدة اليوم','Today’s tip'))+'</b><p>'+esc(t(tip[0],tip[1]))+'</p></div></div>'+
     '<a class="bh-all" href="'+BASE+'tools.html" data-bh-t="tools" data-bh-k="home">'+esc(t('كل الأدوات المجانية ›','All free tools ›'))+'</a></div>'}
@@ -208,6 +216,6 @@ function run(){css();
   // الرسم بعد وصول ملف التنسيق حتى لا يظهر المحتوى بلا تنسيق لحظة
   const l=D.querySelector('link[href*="hooks.css"]');let done=false;const go=()=>{if(done)return;done=true;mountTeaser();mountFollow()};
   if(!l||l.sheet)go();else{l.addEventListener('load',go);l.addEventListener('error',go);setTimeout(go,1500)}}
-window.BH={EN,t,esc,track,lsGet,lsSet,ROOT,BASE,WA,SOC,IC,qr,TIPS,tipOfDay,lead,leadBox,thanks,share,shareText,dayNum,mine,chips,PHONE_RE,normPhone};
+window.BH={EN,t,esc,track,lsGet,lsSet,ROOT,BASE,WA,SOC,IC,qr,TIPS,tipOfDay,lead,leadBox,thanks,share,shareText,dayNum,mine,chips,PHONE_RE,normPhone,dAr,dEn,pAr,pEn};
 if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',run);else run();
 })();
