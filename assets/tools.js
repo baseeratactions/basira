@@ -12,7 +12,7 @@ const PRICEY=/(أتعاب|اتعاب|السعر المذكور|رسوم المك
 const bad=x=>FEE.test(x)||PRICEY.test(x);
 const noQual=x=>String(x||'').replace(/\s*[\(（][^)）]*(لكل |per |each)[^)）]*[\)）]/gi,'').trim();   // «(لكل صنف، تشمل 5 منافذ)» وحدة تسعيرية لا تظهر في القائمة
 const docFix=x=>x.replace(/^بيانات الدخول إلى منصة ضريبة أو تفويض بها$/,'تفويض رسمي للوصول إلى منصة ضريبة (دون مشاركة كلمة المرور)').replace(/^Dhareeba access details or delegated access$/,'Formal delegation of access to Dhareeba (never share your password)');
-const norm=s=>String(s||'').toLowerCase().replace(/[ً-ْـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/licen[sc]e/g,'licence').replace(/residen(?:ce|cy)/g,'residence').replace(/centre/g,'center').replace(/\s+/g,' ').trim();
+const norm=s=>String(s||'').toLowerCase().replace(/[ً-ْـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/licen[sc]/g,'licenc').replace(/residen(?:ce|cy)/g,'residence').replace(/centre/g,'center').replace(/\s+/g,' ').trim();
 const L=EN?'en':'ar';
 const num=n=>String(n);
 const today=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime()};
@@ -38,8 +38,11 @@ const saveStore=o=>{const k=Object.keys(o).sort((a,b)=>((o[b]&&o[b].t)||0)-((o[a
 let cur='',own=0;
 const mot=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
 // طباعة أداة واحدة فقط؛ تُزال علامة الطباعة بعد afterprint، وبمؤقت احتياطي إن لم يصل الحدث (بعض المتصفحات المدمجة)
-const printTool=id=>{const tool=$(id);if(!tool)return;tool.classList.add('bh-pr');D.body.classList.add('bh-printing');let tm;const off=()=>{clearTimeout(tm);D.body.classList.remove('bh-printing');tool.classList.remove('bh-pr');removeEventListener('afterprint',off)};addEventListener('afterprint',off);tm=setTimeout(off,120000);setTimeout(()=>{try{print()}catch(e){off()}},50)};
+const printTool=id=>{const tool=$(id);if(!tool)return;D.querySelectorAll('.bh-tool.bh-pr').forEach(x=>x.classList.remove('bh-pr'));tool.dataset.brand=t('بصيرة للمعاملات · baseeratactions.com','Basira for Transactions · baseeratactions.com');tool.classList.add('bh-pr');D.body.classList.add('bh-printing');let tm;const off=()=>{clearTimeout(tm);D.body.classList.remove('bh-printing');tool.classList.remove('bh-pr');removeEventListener('afterprint',off)};addEventListener('afterprint',off);tm=setTimeout(off,120000);setTimeout(()=>{try{print()}catch(e){off()}},50)};
 const docsAr=n=>n===1?'مستند واحد':n===2?'مستندين':n<=10?n+' مستندات':n+' مستنداً';
+// قوائم محفوظة لخدمة تغيّر عدد مستنداتها (أو فارغة) تُحذف حتى لا تنتقل العلامات إلى مستند آخر
+function migrate(){const o=store();let ch=0;Object.keys(o).forEach(k=>{const s=byCode(k),r=o[k];if(!s)return;if(!r||!Array.isArray(r.d)||!r.d.length||(r.n!=null&&Number(r.n)!==s.docs.length)){delete o[k];ch=1}});if(ch)lsSet('basira_chk',o)}
+const clearHash=()=>{if(/^#docs=/.test(location.hash)){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}};
 const setHash=c=>{if(location.hash!=='#docs='+c){try{history.replaceState(null,'','#docs='+c)}catch(e){own=1;location.hash='docs='+c}}};   // اختيار الزائر لا يضيف خطوة في سجل المتصفح
 function fillG(){const g=$('docsG');if(!g)return;const seen=[];SVL.forEach(s=>{if(!seen.some(x=>x.g===s.g))seen.push({g:s.g,n:s.gname})});
   g.innerHTML='<option value="">'+esc(t('كل الجهات','All authorities'))+'</option>'+seen.map(x=>'<option value="'+esc(x.g)+'">'+esc(x.n)+'</option>').join('')}
@@ -81,7 +84,7 @@ function showDocs(code,quiet){const out=$('docsOut');if(!out)return;const s=byCo
   card.addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(!a)return;const act=a.dataset.a;
     if(act==='copy'){const tx=listText(s,ticks),lbl=t('انسخ القائمة','Copy the list');
       const fin=ok=>{a.textContent=ok?t('تم النسخ ✓','Copied ✓'):t('تعذّر النسخ، انسخ القائمة يدوياً','Could not copy, please copy it by hand');clearTimeout(a._t);a._t=setTimeout(()=>{a.textContent=lbl},2400)};
-      (navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(tx):Promise.reject()).then(()=>fin(true),()=>{let ok=false;const ta=D.createElement('textarea');ta.value=tx;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;width:1px;height:1px;opacity:0';D.body.appendChild(ta);try{ta.focus({preventScroll:true});ta.select();ta.setSelectionRange(0,tx.length);ok=D.execCommand('copy')}catch(x){}ta.remove();fin(ok)});track('bh_docs_copy',{})}
+      (navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(tx):Promise.reject()).then(()=>fin(true),()=>{let ok=false;const ta=D.createElement('textarea');ta.value=tx;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px';D.body.appendChild(ta);try{ta.focus({preventScroll:true});ta.select();ta.setSelectionRange(0,tx.length);ok=D.execCommand('copy')}catch(x){}ta.remove();try{a.focus({preventScroll:true})}catch(x){}fin(ok)});track('bh_docs_copy',{})}
     else if(act==='share'){B.shareText(listText(s,ticks),'')}
     else if(act==='print'){printTool('docs')}
     else if(act==='reset'){ticks=[];card.querySelectorAll('input[type=checkbox]').forEach(x=>x.checked=false);paint();persist()}
@@ -90,10 +93,10 @@ function showDocs(code,quiet){const out=$('docsOut');if(!out)return;const s=byCo
         text:()=>t('المعاملة: ','Transaction: ')+s.name+' ('+s.c+')\n'+(ticks.length?t('جهّزتُ '+ticks.length+' من '+docsAr(s.docs.length)+'.','Ready: '+ticks.length+' of '+s.docs.length+(s.docs.length===1?' document.':' documents.')):t('أحتاج مساعدتكم في تجهيز المستندات.','I would like help preparing the documents.')),codes:()=>[s.c]})}
   });
   if(!quiet)track('bh_docs_open',{})}
-function initDocs(){if(!$('docs'))return;fillG();fillS();savedBar();showDocs('',true);
-  $('docsG').addEventListener('change',()=>{fillS();showDocs('',true)});
-  $('docsQ').addEventListener('input',()=>{fillS(cur);if(cur&&$('docsS').value!==cur)showDocs('',true)});
-  $('docsS').addEventListener('change',e=>{if(e.target.value)setHash(e.target.value);showDocs(e.target.value)});
+function initDocs(){if(!$('docs'))return;migrate();fillG();fillS();savedBar();showDocs('',true);
+  $('docsG').addEventListener('change',()=>{fillS();showDocs('',true);clearHash()});
+  $('docsQ').addEventListener('input',()=>{fillS(cur);if(cur&&$('docsS').options.length<=1){showDocs('',true);clearHash()}});   // تبقى البطاقة أثناء الكتابة ما دام في البحث نتائج
+  $('docsS').addEventListener('change',e=>{if(e.target.value)setHash(e.target.value);else clearHash();showDocs(e.target.value)});
   $('docsSaved').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;$('docsG').value='';$('docsQ').value='';fillS(b.dataset.open);$('docsS').value=b.dataset.open;setHash(b.dataset.open);showDocs(b.dataset.open)})}
 
 // ================= الأداة 2: اختبار جاهزية المنشأة =================
@@ -123,7 +126,7 @@ function initReady(){const f=$('readyForm');if(!f)return;
   f.addEventListener('submit',e=>{e.preventDefault();const v=vals();if(v.some(x=>x===null)){upd();return}result(v)});
   const h=lsGet('basira_ready',[]);if(Array.isArray(h)&&h.length&&prev.length===Q.length){meter.textContent+=' '+t('(آخر إجاباتك محفوظة على هذا الجهاز، عدّلها إن تغيّر شيء)','(your last answers are saved on this device; change any that moved)')}}
 function result(v){const out=$('readyOut');const ap=v.filter(x=>x!=='n'),na=v.length-ap.length,score=ap.reduce((a,b)=>a+b,0),p=ap.length?Math.round(score/ap.length*100):0;
-  const hist=lsGet('basira_ready',[]);const lh=Array.isArray(hist)&&hist.length?hist[hist.length-1]:null,last=lh&&typeof lh.p==='number'&&isFinite(lh.p)&&typeof lh.t==='number'&&isFinite(lh.t)?{p:lh.p,t:lh.t}:null;
+  const hist=lsGet('basira_ready',[]);const lh=Array.isArray(hist)&&hist.length?hist[hist.length-1]:null,last=lh&&typeof lh.p==='number'&&lh.p>=0&&lh.p<=100&&typeof lh.t==='number'&&lh.t>946684800000&&lh.t<=Date.now()+864e5?{p:lh.p,t:lh.t}:null;
   const nh=(Array.isArray(hist)?hist:[]).concat([{t:Date.now(),p}]).slice(-8);lsSet('basira_ready',nh);lsSet('basira_ready_a',v);
   const band=p>=80?'':p>=50?'mid':'low';
   const H=p>=80?[t('إجاباتك تشير إلى وضع جيد','Your answers point to a good position'),t('حافظ على هذا المستوى، وراقب مواعيد التجديد في «منبّه التجديدات».','Keep it up, and watch your renewal dates in the Renewals reminder.')]
@@ -174,12 +177,15 @@ function share(){const b=$('toolsShare');if(b)b.addEventListener('click',()=>B.s
 function fixLinks(){const a=[...D.querySelectorAll('a[href^="index.html#"]')];if(!a.length||EN)return;
   try{fetch(BASE+'classic.html',{method:'HEAD'}).then(r=>{if(r.ok)a.forEach(x=>x.setAttribute('href',x.getAttribute('href').replace('index.html#','classic.html#')))}).catch(()=>{})}catch(e){}}
 // مسح ما حفظه الزائر في أدوات الركن (قوائم المستندات ونتائج الاختبار) بضغطتين متتاليتين
-function initClear(){const b=$('clearMine'),o=$('clearOut');if(!b)return;let armed=0,tm;const lbl=b.textContent;
-  b.addEventListener('click',()=>{if(!armed){armed=1;b.textContent=t('اضغط مرة أخرى للتأكيد','Press again to confirm');tm=setTimeout(()=>{armed=0;b.textContent=lbl},4000);return}
+function initClear(){const b=$('clearMine'),o=$('clearOut');if(!b)return;let armed=0,at=0,tm,tm2;const lbl=b.textContent;
+  const say=x=>{if(!o)return;o.textContent=x;clearTimeout(tm2);tm2=setTimeout(()=>{o.textContent=''},7000)};
+  b.addEventListener('click',()=>{
+    if(!armed){armed=1;at=Date.now();b.textContent=t('اضغط مرة أخرى للتأكيد','Press again to confirm');say(t('سيُمسح ما حفظته من قوائم ونتائج على هذا الجهاز. اضغط مرة أخرى للتأكيد.','Your saved lists and results on this device will be erased. Press again to confirm.'));tm=setTimeout(()=>{armed=0;b.textContent=lbl},4000);return}
+    if(Date.now()-at<700)return;                       // نقرتان متتاليتان بسرعة لا تُحسبان تأكيداً
     clearTimeout(tm);armed=0;b.textContent=lbl;
     const rr=$('readyReset');if(rr)rr.click();
     ['basira_chk','basira_ready','basira_ready_a','basira_seen'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
     savedBar();if(cur)showDocs(cur,true);
-    if(o)o.textContent=t('تم مسح قوائمك ونتائجك من هذا الجهاز.','Your lists and results were erased from this device.')})}
+    say(t('تم مسح قوائمك ونتائجك من هذا الجهاز. مواعيد التجديد تُدار من صفحة المنبّه.','Your lists and results were erased from this device. Renewal dates are managed on the Renewals page.'))})}
 initDocs();initReady();initTip();initClear();share();route();fixLinks();addEventListener('hashchange',route);
 })();

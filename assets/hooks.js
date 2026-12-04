@@ -166,7 +166,7 @@ const dAr=n=>{const m=n%100;return n===1?'يوم واحد':n===2?'يومين':(m
 const dEn=n=>n+(n===1?' day':' days');
 const pAr=n=>n===1?'نقطة واحدة':n===2?'نقطتين':n<=10?n+' نقاط':n+' نقطة';
 const pEn=n=>n+(n===1?' point':' points');
-const dayNum=iso=>{const m=String(iso||'').split('-').map(Number);if(m.length<3||m.some(x=>!Number.isInteger(x)))return null;const n=new Date();n.setHours(0,0,0,0);if(m[0]<2000||m[0]>n.getFullYear()+50)return null;const d=new Date(m[0],m[1]-1,m[2]);return isNaN(d)?null:Math.round((d-n)/864e5)};
+const dayNum=iso=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(String(iso||'')))return null;const m=String(iso).split('-').map(Number);const n=new Date();n.setHours(0,0,0,0);if(m[0]<n.getFullYear()-10||m[0]>n.getFullYear()+30)return null;const d=new Date(m[0],m[1]-1,m[2]);return d.getMonth()!==m[1]-1||d.getDate()!==m[2]?null:Math.round((d-n)/864e5)};   // تاريخ حقيقي بصيغة YYYY-MM-DD وضمن مدى معقول
 function mine(){const out={renew:null,expired:null,open:0,ready:null};
   const r=lsGet('basira_renewals',[]);
   (Array.isArray(r)?r:[]).forEach(x=>{const n=dayNum(x&&x.e);if(n==null)return;const d=String(x.d||'').slice(0,40);

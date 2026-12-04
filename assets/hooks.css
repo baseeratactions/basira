@@ -183,6 +183,8 @@
 .bh-agree input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--bh-acc)}
 .bh-hp{position:absolute!important;inset-inline-start:-9999px;width:1px;height:1px;opacity:0}
 .bh-out{font-size:15px;min-height:0}.bh-out.ok{color:var(--bh-acc);font-weight:700}.bh-out.bad{color:var(--bh-bad);font-weight:700}
+.bh select{text-overflow:ellipsis}
+#clearOut{display:block;margin-top:6px}#clearOut:empty{display:none}
 .bh-out:empty{position:absolute;width:1px;height:1px;margin:0;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0)}
 .bh-fine{font-size:13.5px;color:var(--bh-mute)}
 .bh-more{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
@@ -198,7 +200,13 @@
 @media print{
   body.bh-printing>*:not(main),body.bh-printing .bh-follow,body.bh-printing .bh-hero,body.bh-printing .bh-more,body.bh-printing .bh-tool:not(.bh-pr),body.bh-printing .bh-acts,body.bh-printing .bh-saved,body.bh-printing .bh-pick,body.bh-printing .bh-thanks,body.bh-printing .bh-lead-box,body.bh-printing .wa-fab,body.bh-printing .pwa-card,body.bh-printing .bh-th p,body.bh-printing section[aria-labelledby=moreH],body.bh-printing .bh-tipbox,body.bh-printing .bh-toolnav{display:none!important}
   body.bh-printing .bh-tool{border:0;box-shadow:none;margin:0;padding:0}
-  body.bh-printing #readyForm,body.bh-printing #readyMeter{display:none!important}
+  body.bh-printing #readyForm,body.bh-printing #readyMeter,body.bh-printing .bh-noprint{display:none!important}
+  body.bh-printing .bh-pr::before{content:attr(data-brand);position:static;display:block;height:auto;inset:auto;background:none;border-radius:0;font-weight:700;font-size:13px;color:#000;margin:0 0 10px}
+  body.bh-printing .bh-pr .bh-th{display:flex!important}
+  body.bh-printing .bh-pr .bh-no{display:none!important}
+  body.bh-printing .bh-done{background:none!important;color:#000!important;border:1px solid #000}
+  body.bh-printing .bh-done b,body.bh-printing .bh-done span{color:#000!important}
+  body.bh-printing .bh-done .bh-ico{display:none!important}
   body.bh-printing .bh-ck input:checked+.bh-box{background:none!important;border-color:#000!important}
   body.bh-printing .bh-ck input:checked+.bh-box svg{color:#000!important;opacity:1!important}
   body.bh-printing .bh-ck input:checked~span:last-child{color:#000!important;text-decoration:none!important}
