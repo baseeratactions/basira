@@ -36,6 +36,7 @@ const byCode=c=>SVL.find(s=>s.c===c);
 const store=()=>{const v=lsGet('basira_chk',{});return v&&typeof v==='object'&&!Array.isArray(v)?v:{}};
 const saveStore=o=>{const k=Object.keys(o).sort((a,b)=>((o[b]&&o[b].t)||0)-((o[a]&&o[a].t)||0));k.slice(14).forEach(x=>delete o[x]);lsSet('basira_chk',o)};
 let cur='',own=0;
+const docsAr=n=>n===1?'مستند واحد':n===2?'مستندين':n<=10?n+' مستندات':n+' مستنداً';
 const setHash=c=>{if(location.hash!=='#docs='+c){own=1;location.hash='docs='+c}};
 function fillG(){const g=$('docsG');if(!g)return;const seen=[];SVL.forEach(s=>{if(!seen.some(x=>x.g===s.g))seen.push({g:s.g,n:s.gname})});
   g.innerHTML='<option value="">'+esc(t('كل الجهات','All authorities'))+'</option>'+seen.map(x=>'<option value="'+esc(x.g)+'">'+esc(x.n)+'</option>').join('')}
@@ -80,7 +81,7 @@ function showDocs(code,quiet){const out=$('docsOut');if(!out)return;const s=byCo
     else if(act==='reset'){ticks=[];card.querySelectorAll('input[type=checkbox]').forEach(x=>x.checked=false);paint();persist()}
     else if(act==='ask'){const box=$('docsLead');if(box.dataset.on){box.innerHTML='';box.className='';delete box.dataset.on;return}box.dataset.on=1;
       B.leadBox(box,{kind:'docs',title:t('نجهّز لك المعاملة','We prepare it for you'),intro:t('اترك اسمك ورقمك، وسنتواصل معك لنؤكد المطلوب. إرسال الطلب لا يترتب عليه أي التزام.','Leave your name and number and we will contact you to confirm what is needed. Sending this request carries no obligation.'),cta:t('أرسل طلبي','Send my request'),
-        text:()=>t('المعاملة: ','Transaction: ')+s.name+' ('+s.c+')\n'+(ticks.length?t('جهّزتُ ','Ready: ')+ticks.length+t(' من ',' of ')+s.docs.length+t(' مستندات.',' documents.'):t('أحتاج مساعدتكم في تجهيز المستندات.','I would like help preparing the documents.')),codes:()=>[s.c]})}
+        text:()=>t('المعاملة: ','Transaction: ')+s.name+' ('+s.c+')\n'+(ticks.length?t('جهّزتُ '+ticks.length+' من '+docsAr(s.docs.length)+'.','Ready: '+ticks.length+' of '+s.docs.length+(s.docs.length===1?' document.':' documents.')):t('أحتاج مساعدتكم في تجهيز المستندات.','I would like help preparing the documents.')),codes:()=>[s.c]})}
   });
   if(!quiet)track('bh_docs_open',{})}
 function initDocs(){if(!$('docs'))return;fillG();fillS();savedBar();showDocs('',true);

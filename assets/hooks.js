@@ -162,7 +162,7 @@ function mountFollow(){if(D.getElementById('bhFollow')||SKIP||!D.body)return;
 
 // ---------- ما يخص الزائر العائد (من بيانات جهازه فقط) ----------
 // صيغ العدد الصحيحة: يوم واحد / يومين / 3–10 أيام / 11 فأكثر يوماً، ونقطة واحدة / نقطتين / نقاط / نقطة
-const dAr=n=>n===1?'يوم واحد':n===2?'يومين':n<=10?n+' أيام':n+' يوماً';
+const dAr=n=>n===1?'يوم واحد':n===2?'يومين':n<=10?n+' أيام':n%100===0?n+' يوم':n+' يوماً';
 const dEn=n=>n+(n===1?' day':' days');
 const pAr=n=>n===1?'نقطة واحدة':n===2?'نقطتين':n<=10?n+' نقاط':n+' نقطة';
 const pEn=n=>n+(n===1?' point':' points');
@@ -177,7 +177,7 @@ function mine(){const out={renew:null,expired:null,open:0,ready:null};
   const rd=lsGet('basira_ready',[]);out.ready=Array.isArray(rd)&&rd.length&&rd[rd.length-1]&&typeof rd[rd.length-1]==='object'?rd[rd.length-1]:null;return out}
 function chips(){const m=mine(),o=[],RH=BASE+'renewals.html';
   if(m.expired){const e=m.expired,nm=esc(e.d),n=-e.n;
-    o.push({c:'bad',h:RH,x:e.count>1?t((e.count===2?'انتهى مستندان لديك':e.count<=10?'انتهت '+e.count+' مستندات':'انتهى '+e.count+' مستنداً')+'، آخرها «'+nm+'» منذ '+dAr(n),e.count+' of your documents have expired, the latest «'+nm+'» '+dEn(n)+' ago'):t('انتهى «'+nm+'» منذ '+dAr(n),'«'+nm+'» expired '+dEn(n)+' ago')})}
+    o.push({c:'bad',h:RH,x:e.count>1?t((e.count===2?'انتهى مستندان لديك':e.count<=10?'انتهت '+e.count+' مستندات':'انتهى '+e.count+' مستنداً')+(e.count===2?'، آخرهما «':'، آخرها «')+nm+'» منذ '+dAr(n),e.count+' of your documents have expired, the latest «'+nm+'» '+dEn(n)+' ago'):t('انتهى «'+nm+'» منذ '+dAr(n),'«'+nm+'» expired '+dEn(n)+' ago')})}
   if(m.renew){const n=m.renew.n,nm=esc(m.renew.d);
     if(n===0)o.push({c:'bad',h:RH,x:t('ينتهي «'+nm+'» اليوم','«'+nm+'» expires today')});
     else if(n<=30)o.push({c:'warn',h:RH,x:t('«'+nm+'» ينتهي بعد '+dAr(n),'«'+nm+'» expires in '+dEn(n))});
