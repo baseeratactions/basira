@@ -28,14 +28,14 @@ const has = (r) => fs.existsSync(path.join(root, r));
 
 // ١) الملفات الجديدة. تُقرأ من المجلد new/ المجاور إن وُجد، وإلا تُنزَّل من نسخة ثابتة (commit) في GitHub،
 //    وفي الحالتين يُتحقق من SHA-256 لكل ملف قبل أي كتابة (أي اختلاف = توقف).
-const COMMIT = 'b98889c8740c8cded4b77981ff1f8dde2fd9c663';
+const COMMIT = '1102019f2e415d037d78d94eb9c0a96e46f29cb3';
 const RAW = `https://raw.githubusercontent.com/baseeratactions/basira/${COMMIT}/`;
 const MANIFEST = {
-  'assets/hooks.css': 'f4809e8c0cef56de472bb6089e51fffbd89f36f0b837805c450fae1555426e6a',
-  'assets/hooks.js': '8330e3c838b78161d441a8fdd374ade17d7afd2d60aa67b9456879fa60bcc738',
-  'assets/tools.js': 'eb524c8cf1d9b05d841f3cc9428cc3657b459ee45920af38a12416b48891c4de',
-  'tools.html': '5da500cf1e5f160de544921af3bda73a84531683793c0a0ff1c0e96dac3fab7b',
-  'en/tools.html': '5456d53a019cdb6f88f39d27dda69d81d907c2461c5bb761e925c1776d8c80cf',
+  'assets/hooks.css': '44ce83d23bab1e95c8c0c86a478e3a2f710a2ec92468adbfc45ff42a6341d0ad',
+  'assets/hooks.js': 'd39d1c804a1538ca2bf59adc2a2f26814fbcaabc436e865ce9c9724efd69d339',
+  'assets/tools.js': '8981f459c0b71ef30c1795119aa389dbf31dc6336971c00592ca31aea29f92c0',
+  'tools.html': 'fb59216b35d8748f38dc7ba11011c76a024596504467daa4ca801061ba3735ff',
+  'en/tools.html': '6e3cd1f169d508b6a9d0465fa09c114cac411a49bb485e099cb5efddf0909d3e',
 };
 const sha256 = (b) => crypto.createHash('sha256').update(b).digest('hex');
 async function getNew(r) {
