@@ -162,12 +162,12 @@ const WORKS = [
       more: ['management.html', 'Learn more about management and supervision ›'] } },
   { id: 'part', n: '07', size: 'half', kind: 'partner', ico: 'part',
     ar: { tag: 'شراكات', h: 'الشراكة مع مقدمي الخدمات',
-      p: 'نتعاون مع مقدمي خدمات مرخّصين في مجالات تكمل عملنا، بعقود شراكة مكتوبة، فيجد العميل من يتولى طلبه كاملاً عبر جهة اتصال واحدة.',
-      li: ['اتفاق مكتوب يحدد دور كل طرف', 'توزيع العمل بحسب تخصص كل جهة', 'بقاء التواصل مع العميل عبر بصيرة'],
+      p: 'نتعاون مع مقدمي خدمات في مجالات تكمل عملنا، فيجد العميل من يتولى طلبه كاملاً عبر جهة اتصال واحدة.',
+      li: ['تحديد دور كل طرف قبل بدء العمل', 'توزيع العمل بحسب تخصص كل جهة', 'بقاء التواصل مع العميل عبر بصيرة'],
       more: [`https://wa.me/${WA}?text=${encodeURIComponent('السلام عليكم، أقدّم خدمة تكمل خدماتكم وأرغب في بحث التعاون.')}`, 'هل تقدّم خدمة تكمل عملنا؟ تواصل معنا ›'] },
     en: { tag: 'Partnerships', h: 'Partnerships with service providers',
-      p: 'We work with licensed service providers in fields that complement ours, under written partnership agreements, so the client has one point of contact who sees the request through.',
-      li: ['A written agreement defining each party’s role', 'Work divided according to each party’s speciality', 'Communication with the client stays through Basira'],
+      p: 'We work with service providers in fields that complement ours, so the client has one point of contact who sees the request through.',
+      li: ['Each party’s role is defined before work begins', 'Work divided according to each party’s speciality', 'Communication with the client stays through Basira'],
       more: [`https://wa.me/${WA}?text=${encodeURIComponent('Hello, I provide a service that complements yours and would like to discuss working together.')}`, 'Do you offer a complementary service? Get in touch ›'] } },
 ];
 
