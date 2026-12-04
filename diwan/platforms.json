@@ -257,6 +257,28 @@
       "site": "https://munjiz-qa.github.io/gharsa/",
       "color": "#2F7A4C",
       "admin": "admin.html"
+    },
+    {
+      "id": "baytak",
+      "repo": "munjiz-qa/munjiz-qa.github.io",
+      "path": "baytak",
+      "name": "بيتك وعزبتك",
+      "kind": "صيانة المنازل والعزب",
+      "site": "https://munjiz-qa.github.io/baytak/",
+      "icon": "icons/icon-192.png",
+      "color": "#16326f",
+      "admin": ""
+    },
+    {
+      "id": "kidstube",
+      "repo": "munjiz-qa/munjiz-qa.github.io",
+      "path": "kidstube",
+      "name": "كيدز تيوب",
+      "kind": "مشاهدة آمنة للأطفال",
+      "site": "https://munjiz-qa.github.io/kidstube/",
+      "icon": "assets/icon-192.png",
+      "color": "#2f2a7a",
+      "admin": "admin.html"
     }
   ]
 }
