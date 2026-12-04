@@ -1,4 +1,4 @@
-// بصيرة — طبقة المحفزات (2026-12-04، الإصدار الخامس والنهائي بعد الفحوص المستقلة) على حزمة baseeratactions.com (مجلد site)
+// بصيرة — طبقة المحفزات (2026-12-04، الإصدار السادس والنهائي بعد الفحوص المستقلة) على حزمة baseeratactions.com (مجلد site)
 // الاستخدام:  node apply.mjs <مجلد-الموقع> [--dry]
 // - يكتب خمسة ملفات (hooks.css / hooks.js / tools.js / tools.html / en/tools.html): يضيفها إن لم تكن موجودة ويحدّثها إن اختلفت، من المجلد new/ المجاور أو من GitHub (commit ثابت) مع التحقق من SHA-256.
 // - يعدّل الملفات القائمة بنصوص دقيقة (إلحاق لا استبدال): who.js، الرئيسية الداكنة index.html، articles.html وen/articles.html، sitemap.xml.
@@ -28,12 +28,12 @@ const has = (r) => fs.existsSync(path.join(root, r));
 
 // ١) الملفات الجديدة. تُقرأ من المجلد new/ المجاور إن وُجد، وإلا تُنزَّل من نسخة ثابتة (commit) في GitHub،
 //    وفي الحالتين يُتحقق من SHA-256 لكل ملف قبل أي كتابة (أي اختلاف = توقف).
-const COMMIT = '1102019f2e415d037d78d94eb9c0a96e46f29cb3';
+const COMMIT = '780d17c6644997d18740554692d35964a14fa253';
 const RAW = `https://raw.githubusercontent.com/baseeratactions/basira/${COMMIT}/`;
 const MANIFEST = {
-  'assets/hooks.css': '44ce83d23bab1e95c8c0c86a478e3a2f710a2ec92468adbfc45ff42a6341d0ad',
-  'assets/hooks.js': 'd39d1c804a1538ca2bf59adc2a2f26814fbcaabc436e865ce9c9724efd69d339',
-  'assets/tools.js': '8981f459c0b71ef30c1795119aa389dbf31dc6336971c00592ca31aea29f92c0',
+  'assets/hooks.css': '70b43aa7c7660427f8e06cb4817df07860d2ac661f6d4fc18f7a31a809489aa4',
+  'assets/hooks.js': '8de954814800808b0f3697e52562a4a52215d556b3ca284c8c5ba0795351d311',
+  'assets/tools.js': '7af31871a39c64fab701a03a5bdbd189a6b917b5d0f9c0d7bd7f828a68e13b35',
   'tools.html': 'fb59216b35d8748f38dc7ba11011c76a024596504467daa4ca801061ba3735ff',
   'en/tools.html': '6e3cd1f169d508b6a9d0465fa09c114cac411a49bb485e099cb5efddf0909d3e',
 };
@@ -49,7 +49,7 @@ async function getNew(r) {
 const DIG = '[\\d\u0660-\u0669]';
 const NAME_AR = new RegExp('\u0623\u062d\u0645\u062f\\s*\u0635\u0644\u0627\u062d');
 const NAME_EN = new RegExp(['Ahm', 'ed\\s+Sal', 'ah'].join(''), 'i');
-const FORBID = [NAME_AR, NAME_EN, /Chief\s+Executive/i, /\bCEO\b/, /\u0627\u0644\u0645\u062f\u064a\u0631 \u0627\u0644\u062a\u0646\u0641\u064a\u0630\u064a/,
+const FORBID = [NAME_AR, NAME_EN, new RegExp(['Chi', 'ef\\s+Exec', 'utive'].join(''), 'i'), new RegExp('\\b' + ['C', 'E', 'O'].join('') + '\\b'), /\u0627\u0644\u0645\u062f\u064a\u0631 \u0627\u0644\u062a\u0646\u0641\u064a\u0630\u064a/,
   new RegExp(DIG + '[\\d\u0660-\u0669,.]*\\s*(?:\u0631\\.?\\s?\u0642|\u0631\u064a\u0627\u0644|(?:qatari\\s+)?riyals?|(?:QAR|QR)(?![A-Za-z]))', 'i'),
   new RegExp('(?:QAR|QR|\u0631\\.?\\s?\u0642)\\s*' + DIG, 'i'),
   new RegExp(DIG + '+\\s*[%\u066a]\\s*(?:\u062e\u0635\u0645|\u0639\u0645\u0648\u0644\u0629|discount|commission)', 'i'),

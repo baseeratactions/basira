@@ -24,11 +24,11 @@ const bump = (k) => (stats[k] = (stats[k] || 0) + 1);
 
 // ١) الملفات الجديدة: تُقرأ من المجلد new/ المجاور إن وُجد، وإلا تُنزَّل من نسخة ثابتة (commit) في GitHub،
 //    وفي الحالتين يُتحقق من SHA-256 لكل ملف قبل أي كتابة (أي اختلاف = توقف دون كتابة).
-const COMMIT = 'a97f8e02f2c90db0b4c0b603330ad2fcc88b1191';
+const COMMIT = 'ac456c62234fcea8df1ab0acce652c3611dcc990';
 const RAW = `https://raw.githubusercontent.com/baseeratactions/basira/${COMMIT}/`;
 const MANIFEST = {
-  "our-work.html": "fad8d09963a21417e11b73a3f5d0ef595a12b57b86562bfccea8c25b1b2836c0",
-  "en/our-work.html": "3baf5c4e54e4f8479ec9d0be982f8890cd0848e36b1b23927d8b6d9780555ce4",
+  "our-work.html": "418a5a239ef9c6531313f62b525550934623365159783ea7a8f28876ced910d0",
+  "en/our-work.html": "802aaa0409b269ad072b9391d7789d76fcd67490dde27f075bcd64d8433029f5",
   "assets/ourwork.css": "1db0e2a82bff0b2a85e9c4557272c8f80e484fedb85e1ece926d90d81cc38556",
   "assets/ourwork.js": "4afd8abab343783d9d407f3613c4ace3eeb5f863e190bffea597e58d61538675",
   "assets/og-our-work.png": "0a11d967912307cd22357b124bca8efc2f6f1fb9c2b0783b2eece7f0e2b8f18e",
@@ -74,11 +74,11 @@ insert('en/index.html', 'en_menu', { marker: '<li><a href="our-work.html">', anc
 
 // الرئيسية الداكنة: رابط في الترويسة، وقسم «أعمالنا» قبل التذييل، ورابط في التذييل
 const CHIPS = [['ow-reg', 'تسجيل المنيوهات والأصناف'], ['ow-file', 'ملفات الأصناف (Excel)'], ['ow-menu', 'منيوهات بالعربية والإنجليزية'], ['ow-docs', 'العروض المكتوبة والعقود'], ['ow-cr', 'خدمات السجل التجاري'], ['ow-mgmt', 'الإدارة والإشراف'], ['ow-part', 'الشراكة مع مقدمي الخدمات']];
-const SECTION = `<section aria-labelledby="work" data-ow="home" style="padding: 44px 16px 56px">
+const SECTION = `<section aria-labelledby="work" data-ow="home" style="padding: 44px 16px 32px">
 <div style="max-width: 1080px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px">
 <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px">
 <h2 id="work" style="margin: 0; font-family: 'Readex Pro','Tajawal',sans-serif; font-size: 30px">أعمالنا</h2>
-<a href="our-work.html" style="color: #7cc4ac; text-decoration: none; font-weight: 700; font-size: 15px">شاهد كل أعمالنا ›</a>
+<a href="our-work.html" style="display: inline-flex; align-items: center; min-height: 44px; color: #7cc4ac; text-decoration: none; font-weight: 700; font-size: 15px">شاهد كل أعمالنا ›</a>
 </div>
 <p style="margin: 0; font-size: 15px; color: #9aa5bf">أنواع الأعمال التي نتولاها لأصحاب المنشآت والشركات. نصف نوع العمل فقط، ونحفظ خصوصية كل عميل.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 10px">
@@ -90,6 +90,14 @@ ${CHIPS.map(([id, t]) => `<a href="our-work.html#${id}" style="display: inline-f
 `;
 insert('index.html', 'home_nav', { marker: 'data-ow="nav"', anchor: '<a href="portal.html" style="color: #e8ecf5; text-decoration: none">حسابي</a>', put: '<a href="our-work.html" data-ow="nav" style="color: #e8ecf5; text-decoration: none">أعمالنا</a>\n' });
 insert('index.html', 'home_section', { marker: 'data-ow="home"', anchor: '<footer style="border-top: 1px solid #26334f; padding: 20px 16px">', put: SECTION });
+// ترقية قسم «أعمالنا» المُدرَج سابقاً في الرئيسية الداكنة: رابط «شاهد كل أعمالنا» بارتفاع لمس 44 بكسل وحشو سفلي أقل (استبدال نصي دقيق، آمن للتكرار)
+{
+  const cur = writes.has('index.html') ? writes.get('index.html').toString('utf8') : rd('index.html');
+  const UP = [['<section aria-labelledby="work" data-ow="home" style="padding: 44px 16px 56px">', '<section aria-labelledby="work" data-ow="home" style="padding: 44px 16px 32px">'], ['<a href="our-work.html" style="color: #7cc4ac; text-decoration: none; font-weight: 700; font-size: 15px">شاهد كل أعمالنا ›</a>', '<a href="our-work.html" style="display: inline-flex; align-items: center; min-height: 44px; color: #7cc4ac; text-decoration: none; font-weight: 700; font-size: 15px">شاهد كل أعمالنا ›</a>']];
+  let out = cur;
+  for (const [o, n] of UP) out = out.split(o).join(n);
+  if (out !== cur) { writes.set('index.html', Buffer.from(out, 'utf8')); bump('home_section_upgraded'); }
+}
 insert('index.html', 'home_footer', { marker: 'data-ow="foot"', anchor: '<a href="legal.html">المستندات القانونية</a>', put: '<a href="our-work.html" data-ow="foot">أعمالنا</a>\n' });
 
 // تسمية رابط «الشركاء والإحالات» في التذييل (assets/grow.js): بلا نسبة عمولة، فالقاعدة ألا تظهر أرقام عمولة أو أسعار في النصوص العامة
@@ -142,6 +150,26 @@ insert('index.html', 'home_footer', { marker: 'data-ow="foot"', anchor: '<a href
     for (const [o, n] of pairs) out = out.split(o).join(n);
     if (BAD.test(out)) problems.push(f + ': بقي نص عمولة بعد الاستبدال الدقيق (الصفحة تختلف عن المتوقع)');
     else { writes.set(f, Buffer.from(out, 'utf8')); bump('partners_fixed'); }
+  }
+}
+
+// زرّا «الشركاء 10%» / «Partners 10%» في شريط المطاعم (classic.html وen/index.html، وأي صفحة html أخرى في المجلد الجذر أو en/ تحمل النص نفسه): حذف النسبة من نص الزر فقط، وبقية الشريط كما هي.
+{
+  const BTN = [['href="partners.html">الشركاء 10%</a>', 'href="partners.html">الشركاء</a>'], ['href="partners.html">Partners 10%</a>', 'href="partners.html">Partners</a>']];
+  const LEFT = /(?:الشركاء|Partners)\s*10\s*%/;
+  const pages = [];
+  for (const dir of ['', 'en']) for (const n of fs.readdirSync(path.join(root, dir))) if (n.endsWith('.html')) pages.push(dir ? dir + '/' + n : n);
+  let fixed = 0;
+  for (const f of pages) {
+    const cur = writes.has(f) ? writes.get(f).toString('utf8') : rd(f);
+    let out = cur;
+    for (const [o, n] of BTN) out = out.split(o).join(n);
+    if (out !== cur) { writes.set(f, Buffer.from(out, 'utf8')); bump('partner_btn_fixed'); fixed++; }
+  }
+  if (!fixed) bump('partner_btn_already');
+  for (const f of ['classic.html', 'en/index.html']) {
+    const cur = writes.has(f) ? writes.get(f).toString('utf8') : rd(f);
+    if (LEFT.test(cur)) problems.push(f + ': بقي زر شركاء بنسبة بعد الاستبدال (النص يختلف عن المتوقع)');
   }
 }
 
