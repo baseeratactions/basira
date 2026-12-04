@@ -22,7 +22,7 @@ const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const P=location.pathname;
 const SKIP=/(^|\/)(portal|login|legal|privacy|contract|crm|admin|card|404)(\.html)?\/?$|\/diwan(\/|$)/.test(P);
 const SERVICES_PAGE=/\/services\/[^/]*$/.test(P);
-const HOME=/(^|\/)(en\/)?((index|classic)(\.html)?)?$/.test(P)&&!/services\/(index\.html)?$/.test(P);
+const HOME=/^\/(?:basira\/)?(?:en(?:\/|$))?(?:(?:index|classic)(?:\.html)?)?$/.test(P);   // الرئيسية فقط: / و/en/ وindex وclassic (وتحت مسار /basira/ في الاستضافة التجريبية)
 
 // ---------- أيقونات (رسم بصيرة الخاص، خطوط بسيطة) ----------
 const IC={
@@ -166,14 +166,14 @@ const dAr=n=>{const m=n%100;return n===1?'يوم واحد':n===2?'يومين':(m
 const dEn=n=>n+(n===1?' day':' days');
 const pAr=n=>n===1?'نقطة واحدة':n===2?'نقطتين':n<=10?n+' نقاط':n+' نقطة';
 const pEn=n=>n+(n===1?' point':' points');
-const dayNum=iso=>{const m=String(iso||'').split('-').map(Number);if(m.length<3||m.some(isNaN))return null;const n=new Date();n.setHours(0,0,0,0);return Math.round((new Date(m[0],m[1]-1,m[2])-n)/864e5)};
+const dayNum=iso=>{const m=String(iso||'').split('-').map(Number);if(m.length<3||m.some(x=>!Number.isInteger(x)))return null;const n=new Date();n.setHours(0,0,0,0);if(m[0]<2000||m[0]>n.getFullYear()+50)return null;const d=new Date(m[0],m[1]-1,m[2]);return isNaN(d)?null:Math.round((d-n)/864e5)};
 function mine(){const out={renew:null,expired:null,open:0,ready:null};
   const r=lsGet('basira_renewals',[]);
   (Array.isArray(r)?r:[]).forEach(x=>{const n=dayNum(x&&x.e);if(n==null)return;const d=String(x.d||'').slice(0,40);
     if(n<0){if(!out.expired)out.expired={n,d,count:0};else if(n>out.expired.n){out.expired.n=n;out.expired.d=d}out.expired.count++}   // الأحدث انتهاءً
     else if(!out.renew||n<out.renew.n)out.renew={n,d}});
   const c=lsGet('basira_chk',{});
-  if(c&&typeof c==='object'&&!Array.isArray(c))out.open=Object.keys(c).filter(k=>{const v=c[k];return v&&Number(v.n)>0&&Array.isArray(v.d)&&v.d.length>0&&v.d.length<Number(v.n)}).length;
+  if(c&&typeof c==='object'&&!Array.isArray(c))out.open=Object.keys(c).filter(k=>{const v=c[k];if(!v||!Array.isArray(v.d)||!(Number(v.n)>0))return false;const dn=new Set(v.d.filter(i=>Number.isInteger(i)&&i>=0)).size;return dn>0&&dn<Number(v.n)}).length;
   const rd=lsGet('basira_ready',[]);out.ready=Array.isArray(rd)&&rd.length&&rd[rd.length-1]&&typeof rd[rd.length-1]==='object'?rd[rd.length-1]:null;return out}
 function chips(){const m=mine(),o=[],RH=BASE+'renewals.html';
   // لا يُعرض نص حرّ من تخزين الزائر هنا (قد يُستورد برابط مصطنع)، فالصياغة عامة والتفاصيل في صفحة المنبّه
@@ -185,14 +185,14 @@ function chips(){const m=mine(),o=[],RH=BASE+'renewals.html';
     else if(!m.expired)o.push({c:'',h:RH,x:t('مستنداتك سارية، وأقربها ينتهي بعد '+dAr(n),'Your documents are valid. The nearest expires in '+dEn(n))})}
   if(m.open){const n=m.open,ar=n===1?'لديك قائمة مستندات لم تكتمل':n===2?'لديك قائمتا مستندات لم تكتملا':'لديك '+n+(n<=10?' قوائم':' قائمة')+' مستندات لم تكتمل';
     o.push({c:'warn',h:BASE+'tools.html#docs',x:t(ar,'You have '+n+(n===1?' unfinished document checklist':' unfinished document checklists'))})}
-  if(m.ready&&isFinite(Number(m.ready.p))){const rp=Math.max(0,Math.min(100,Math.round(Number(m.ready.p))));o.push({c:'',h:BASE+'tools.html#ready',x:t('آخر نتيجة جاهزية لمنشأتك: '+rp+'%','Your last readiness result: '+rp+'%')})}
+  if(m.ready&&typeof m.ready.p==='number'&&isFinite(m.ready.p)){const rp=Math.max(0,Math.min(100,Math.round(m.ready.p)));o.push({c:'',h:BASE+'tools.html#ready',x:t('آخر نتيجة جاهزية لمنشأتك: '+rp+'%','Your last readiness result: '+rp+'%')})}
   return o}
 
 // ---------- «ركن بصيرة» في الرئيسية ----------
 function teaserHTML(){
   const seen=lsGet('basira_seen',0);lsSet('basira_seen',1);
   const cp=chips(),tip=tipOfDay();
-  const retHtml=cp.length?'<div class="bh-ret" aria-label="'+esc(t('من بياناتك على هذا الجهاز','From your data on this device'))+'">'+cp.map(c=>'<a class="bh-chip '+c.c+'" href="'+esc(c.h)+'"><i></i>'+c.x+'</a>').join('')+'</div>':'';
+  const retHtml=cp.length?'<div class="bh-ret" role="group" aria-label="'+esc(t('من بياناتك على هذا الجهاز','From your data on this device'))+'">'+cp.map(c=>'<a class="bh-chip '+c.c+'" href="'+esc(c.h)+'"><i></i>'+c.x+'</a>').join('')+'</div>':'';
   const card=(ic,h,b,s)=>'<a class="bh-tc" href="'+h+'" data-bh-t="tool" data-bh-k="'+esc(b)+'"><span class="bh-ico">'+IC[ic]+'</span><b>'+esc(b)+'</b><span>'+esc(s)+'</span><em>'+esc(t('افتح الأداة ›','Open the tool ›'))+'</em></a>';
   return '<div class="bh-wrap"><div class="bh-thead"><p class="bh-eyebrow">'+esc(seen?t('أهلاً بعودتك إلى ركن بصيرة','Welcome back to the Basira corner'):t('ركن بصيرة','The Basira corner'))+'</p>'+
     '<h2 id="bhTeaseH">'+esc(t('أدوات مجانية تختصر عليك الطريق','Free tools that shorten the way'))+'</h2>'+
@@ -202,7 +202,7 @@ function teaserHTML(){
     card('gauge',BASE+'tools.html#ready',t('اختبار جاهزية منشأتك','Business readiness check'),t('عشرة أسئلة قصيرة تكشف ما يحتاج متابعة في ملفك.','Ten short questions that show what needs attention in your file.'))+'</div>'+
     '<div class="bh-tip"><span class="bh-spark">'+IC.spark+'</span><div><b>'+esc(t('فائدة اليوم','Today’s tip'))+'</b><p>'+esc(t(tip[0],tip[1]))+'</p></div></div>'+
     '<a class="bh-all" href="'+BASE+'tools.html" data-bh-t="tools" data-bh-k="home">'+esc(t('كل الأدوات المجانية ›','All free tools ›'))+'</a></div>'}
-function mountTeaser(){if(!HOME||D.getElementById('bhTease')||!D.body)return;
+function mountTeaser(){if(!HOME||SKIP||D.getElementById('bhTease')||!D.body)return;
   const s=D.createElement('section');s.id='bhTease';s.className='bh bh-tease';s.setAttribute('aria-labelledby','bhTeaseH');if(isDark())s.dataset.bh='dark';s.innerHTML=teaserHTML();
   const spa=D.querySelector('#tiles .wrap');                         // الرئيسية الكاملة: داخل قسم البطاقات فيختفي معه عند فتح قسم آخر
   const dark=D.querySelector('section[aria-labelledby="start"]');   // الرئيسية الداكنة

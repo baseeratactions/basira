@@ -8,11 +8,11 @@ const {EN,t,esc,track,lsGet,lsSet,BASE,ROOT,WA,IC}=B;
 const D=document,$=id=>D.getElementById(id);
 const DT=typeof DATA!=='undefined'?DATA:{G:[],SETUP:[]},DET=window.DETAILS||(typeof DETAILS!=='undefined'?DETAILS:{});
 const FEE=/(\d[\d,.]*\s*(ر\.?\s?ق|ريال|QAR|QR|riyals?)|\b(QAR|QR)\s*\d)/i;
-const PRICEY=/(أتعاب|اتعاب|السعر المذكور|رسوم المكتب|عمولة|price shown|starting rate|fee is per|basira.{0,3}s fee|our fees?\b|office fees?|agent fees|fees are not included)/i;
+const PRICEY=/(أتعاب|اتعاب|السعر المذكور|رسوم المكتب|عمولة|price shown|starting rate|fee is per|basira.{0,3}s fee|our fees?\b|office fees?|agent fees|fees are not included|وحدة التسعير|وحدة تسعير|pricing units?)/i;
 const bad=x=>FEE.test(x)||PRICEY.test(x);
 const noQual=x=>String(x||'').replace(/\s*[\(（][^)）]*(لكل |per |each)[^)）]*[\)）]/gi,'').trim();   // «(لكل صنف، تشمل 5 منافذ)» وحدة تسعيرية لا تظهر في القائمة
 const docFix=x=>x.replace(/^بيانات الدخول إلى منصة ضريبة أو تفويض بها$/,'تفويض رسمي للوصول إلى منصة ضريبة (دون مشاركة كلمة المرور)').replace(/^Dhareeba access details or delegated access$/,'Formal delegation of access to Dhareeba (never share your password)');
-const norm=s=>String(s||'').toLowerCase().replace(/[ً-ْـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,' ').trim();
+const norm=s=>String(s||'').toLowerCase().replace(/[ً-ْـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/licen[sc]e/g,'licence').replace(/residen(?:ce|cy)/g,'residence').replace(/centre/g,'center').replace(/\s+/g,' ').trim();
 const L=EN?'en':'ar';
 const num=n=>String(n);
 const today=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime()};
@@ -37,8 +37,10 @@ const store=()=>{const v=lsGet('basira_chk',{});return v&&typeof v==='object'&&!
 const saveStore=o=>{const k=Object.keys(o).sort((a,b)=>((o[b]&&o[b].t)||0)-((o[a]&&o[a].t)||0));k.slice(14).forEach(x=>delete o[x]);lsSet('basira_chk',o)};
 let cur='',own=0;
 const mot=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
+// طباعة أداة واحدة فقط؛ تُزال علامة الطباعة بعد afterprint، وبمؤقت احتياطي إن لم يصل الحدث (بعض المتصفحات المدمجة)
+const printTool=id=>{const tool=$(id);if(!tool)return;tool.classList.add('bh-pr');D.body.classList.add('bh-printing');let tm;const off=()=>{clearTimeout(tm);D.body.classList.remove('bh-printing');tool.classList.remove('bh-pr');removeEventListener('afterprint',off)};addEventListener('afterprint',off);tm=setTimeout(off,120000);setTimeout(()=>{try{print()}catch(e){off()}},50)};
 const docsAr=n=>n===1?'مستند واحد':n===2?'مستندين':n<=10?n+' مستندات':n+' مستنداً';
-const setHash=c=>{if(location.hash!=='#docs='+c){own=1;location.hash='docs='+c}};
+const setHash=c=>{if(location.hash!=='#docs='+c){try{history.replaceState(null,'','#docs='+c)}catch(e){own=1;location.hash='docs='+c}}};   // اختيار الزائر لا يضيف خطوة في سجل المتصفح
 function fillG(){const g=$('docsG');if(!g)return;const seen=[];SVL.forEach(s=>{if(!seen.some(x=>x.g===s.g))seen.push({g:s.g,n:s.gname})});
   g.innerHTML='<option value="">'+esc(t('كل الجهات','All authorities'))+'</option>'+seen.map(x=>'<option value="'+esc(x.g)+'">'+esc(x.n)+'</option>').join('')}
 function fillS(keep){const s=$('docsS');if(!s)return;const g=$('docsG').value,q=norm($('docsQ').value);
@@ -47,16 +49,17 @@ function fillS(keep){const s=$('docsS');if(!s)return;const g=$('docsG').value,q=
     list.map(x=>'<option value="'+esc(x.c)+'">'+esc(x.name)+'</option>').join('');
   if(keep&&list.some(x=>x.c===keep))s.value=keep}
 function savedBar(){const bar=$('docsSaved');if(!bar)return;const st=store();
-  const ks=Object.keys(st).filter(k=>byCode(k)&&st[k]&&Array.isArray(st[k].d)&&st[k].d.length).sort((a,b)=>(st[b].t||0)-(st[a].t||0)).slice(0,6);
+  const cnt=k=>{const s=byCode(k);return s&&st[k]&&Array.isArray(st[k].d)?new Set(st[k].d.filter(i=>Number.isInteger(i)&&i>=0&&i<s.docs.length)).size:0};
+  const ks=Object.keys(st).filter(k=>cnt(k)>0).sort((a,b)=>(st[b].t||0)-(st[a].t||0)).slice(0,6);
   if(!ks.length){bar.hidden=true;bar.innerHTML='';return}
   bar.hidden=false;bar.innerHTML='<b>'+esc(t('قوائمك المحفوظة على هذا الجهاز:','Your lists saved on this device:'))+'</b>'+
-   ks.map(k=>{const s=byCode(k),d=st[k].d.length;return '<button type="button" data-open="'+esc(k)+'">'+esc(s.name)+'<small>'+d+'/'+s.docs.length+'</small></button>'}).join('')}
+   ks.map(k=>{const s=byCode(k),d=cnt(k);return '<button type="button" data-open="'+esc(k)+'">'+esc(s.name)+'<small>'+d+'/'+s.docs.length+'</small></button>'}).join('')}
 function listText(s,ticks){const url=ROOT+(EN?'en/':'')+'services/'+s.c+'.html';
   return t('مستندات «'+s.name+'» من بصيرة للمعاملات:','Documents for “'+s.name+'” from Basira for Transactions:')+'\n'+
    s.docs.map((d,i)=>(ticks.includes(i)?'☑ ':'☐ ')+d).join('\n')+(s.time?'\n'+t('المدة: ','Time: ')+s.time:'')+'\n'+t('قائمة إرشادية، وقد تطلب الجهة المختصة مستندات إضافية.','Indicative list; the authority may ask for additional documents.')+'\n'+url}
 function showDocs(code,quiet){const out=$('docsOut');if(!out)return;const s=byCode(code);cur=s?s.c:'';
   if(!s){out.innerHTML='<div class="bh-empty">'+esc(t('اختر معاملة لتظهر مستنداتها المطلوبة. يمكنك أيضاً البحث بالاسم.','Choose a transaction to see its required documents. You can also search by name.'))+'</div>';return}
-  const st=store(),rec=st[s.c]||{d:[]};let ticks=(Array.isArray(rec.d)?rec.d:[]).filter(i=>Number.isInteger(i)&&i>=0&&i<s.docs.length);
+  const st=store(),rec=st[s.c]||{d:[]};let ticks=[...new Set((Array.isArray(rec.d)?rec.d:[]).filter(i=>Number.isInteger(i)&&i>=0&&i<s.docs.length))];
   const url=BASE+'services/'+s.c+'.html';
   const waAsk='https://wa.me/'+WA+'?text='+encodeURIComponent(t('السلام عليكم، أرغب في تجهيز معاملة: '+s.name+' ('+s.c+').','Hello, I would like help with: '+s.name+' ('+s.c+').'));
   out.innerHTML='<div class="bh-sv" id="docsCard"><div><h3>'+esc(s.name)+'</h3><div class="meta"><span>'+esc(s.gname)+'</span>'+(s.time?'<span><b>'+esc(t('المدة: ','Time: '))+'</b>'+esc(s.time)+'</span>':'')+'</div></div>'+
@@ -76,9 +79,11 @@ function showDocs(code,quiet){const out=$('docsOut');if(!out)return;const s=byCo
   paint();
   card.addEventListener('change',e=>{const i=+e.target.dataset.i;if(isNaN(i))return;ticks=e.target.checked?[...new Set([...ticks,i])]:ticks.filter(x=>x!==i);paint();persist();if(ticks.length===s.docs.length)track('bh_docs_done',{})});
   card.addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(!a)return;const act=a.dataset.a;
-    if(act==='copy'){const tx=listText(s,ticks);(navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(tx):Promise.reject()).then(()=>{a.textContent=t('تم النسخ ✓','Copied ✓')},()=>{const ta=D.createElement('textarea');ta.value=tx;D.body.appendChild(ta);ta.select();try{D.execCommand('copy');a.textContent=t('تم النسخ ✓','Copied ✓')}catch(x){}ta.remove()});track('bh_docs_copy',{})}
+    if(act==='copy'){const tx=listText(s,ticks),lbl=t('انسخ القائمة','Copy the list');
+      const fin=ok=>{a.textContent=ok?t('تم النسخ ✓','Copied ✓'):t('تعذّر النسخ، انسخ القائمة يدوياً','Could not copy, please copy it by hand');clearTimeout(a._t);a._t=setTimeout(()=>{a.textContent=lbl},2400)};
+      (navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(tx):Promise.reject()).then(()=>fin(true),()=>{let ok=false;const ta=D.createElement('textarea');ta.value=tx;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;width:1px;height:1px;opacity:0';D.body.appendChild(ta);try{ta.focus({preventScroll:true});ta.select();ta.setSelectionRange(0,tx.length);ok=D.execCommand('copy')}catch(x){}ta.remove();fin(ok)});track('bh_docs_copy',{})}
     else if(act==='share'){B.shareText(listText(s,ticks),'')}
-    else if(act==='print'){const tool=$('docs');tool.classList.add('bh-pr');D.body.classList.add('bh-printing');const off=()=>{D.body.classList.remove('bh-printing');tool.classList.remove('bh-pr');removeEventListener('afterprint',off)};addEventListener('afterprint',off);setTimeout(()=>print(),50)}
+    else if(act==='print'){printTool('docs')}
     else if(act==='reset'){ticks=[];card.querySelectorAll('input[type=checkbox]').forEach(x=>x.checked=false);paint();persist()}
     else if(act==='ask'){const box=$('docsLead');if(box.dataset.on){box.innerHTML='';box.className='';delete box.dataset.on;return}box.dataset.on=1;
       B.leadBox(box,{kind:'docs',title:t('نجهّز لك المعاملة','We prepare it for you'),intro:t('اترك اسمك ورقمك، وسنتواصل معك لنؤكد المطلوب. إرسال الطلب لا يترتب عليه أي التزام.','Leave your name and number and we will contact you to confirm what is needed. Sending this request carries no obligation.'),cta:t('أرسل طلبي','Send my request'),
@@ -87,7 +92,7 @@ function showDocs(code,quiet){const out=$('docsOut');if(!out)return;const s=byCo
   if(!quiet)track('bh_docs_open',{})}
 function initDocs(){if(!$('docs'))return;fillG();fillS();savedBar();showDocs('',true);
   $('docsG').addEventListener('change',()=>{fillS();showDocs('',true)});
-  $('docsQ').addEventListener('input',()=>{fillS(cur);});
+  $('docsQ').addEventListener('input',()=>{fillS(cur);if(cur&&$('docsS').value!==cur)showDocs('',true)});
   $('docsS').addEventListener('change',e=>{if(e.target.value)setHash(e.target.value);showDocs(e.target.value)});
   $('docsSaved').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;$('docsG').value='';$('docsQ').value='';fillS(b.dataset.open);$('docsS').value=b.dataset.open;setHash(b.dataset.open);showDocs(b.dataset.open)})}
 
@@ -118,7 +123,7 @@ function initReady(){const f=$('readyForm');if(!f)return;
   f.addEventListener('submit',e=>{e.preventDefault();const v=vals();if(v.some(x=>x===null)){upd();return}result(v)});
   const h=lsGet('basira_ready',[]);if(Array.isArray(h)&&h.length&&prev.length===Q.length){meter.textContent+=' '+t('(آخر إجاباتك محفوظة على هذا الجهاز، عدّلها إن تغيّر شيء)','(your last answers are saved on this device; change any that moved)')}}
 function result(v){const out=$('readyOut');const ap=v.filter(x=>x!=='n'),na=v.length-ap.length,score=ap.reduce((a,b)=>a+b,0),p=ap.length?Math.round(score/ap.length*100):0;
-  const hist=lsGet('basira_ready',[]);const lh=Array.isArray(hist)&&hist.length?hist[hist.length-1]:null,last=lh&&isFinite(Number(lh.p))&&isFinite(Number(lh.t))?{p:Number(lh.p),t:Number(lh.t)}:null;
+  const hist=lsGet('basira_ready',[]);const lh=Array.isArray(hist)&&hist.length?hist[hist.length-1]:null,last=lh&&typeof lh.p==='number'&&isFinite(lh.p)&&typeof lh.t==='number'&&isFinite(lh.t)?{p:lh.p,t:lh.t}:null;
   const nh=(Array.isArray(hist)?hist:[]).concat([{t:Date.now(),p}]).slice(-8);lsSet('basira_ready',nh);lsSet('basira_ready_a',v);
   const band=p>=80?'':p>=50?'mid':'low';
   const H=p>=80?[t('إجاباتك تشير إلى وضع جيد','Your answers point to a good position'),t('حافظ على هذا المستوى، وراقب مواعيد التجديد في «منبّه التجديدات».','Keep it up, and watch your renewal dates in the Renewals reminder.')]
@@ -147,7 +152,7 @@ function result(v){const out=$('readyOut');const ap=v.filter(x=>x!=='n'),na=v.le
     if(go){e.preventDefault();$('docsG').value='';$('docsQ').value='';fillS(go.dataset.go);$('docsS').value=go.dataset.go;setHash(go.dataset.go);showDocs(go.dataset.go);const d=$('docs');d.scrollIntoView({behavior:mot(),block:'start'});return}
     if(!b)return;const a=b.dataset.r;
     if(a==='share'){B.shareText(t('حصلت منشأتي على '+p+'% في اختبار جاهزية المنشأة من بصيرة للمعاملات (نتيجة إرشادية). جرّبه:','My business scored '+p+'% in the business readiness check from Basira for Transactions (an indicative result). Try it:'),BASE+'tools.html#ready')}
-    else if(a==='print'){const tool=$('ready');tool.classList.add('bh-pr');D.body.classList.add('bh-printing');const off2=()=>{D.body.classList.remove('bh-printing');tool.classList.remove('bh-pr');removeEventListener('afterprint',off2)};addEventListener('afterprint',off2);setTimeout(()=>print(),50)}
+    else if(a==='print'){printTool('ready')}
     else if(a==='ask'){const box=$('readyLead');if(box.dataset.on){box.innerHTML='';box.className='';delete box.dataset.on;return}box.dataset.on=1;
       B.leadBox(box,{kind:'ready',title:t('نراجع النتيجة معك','We review the result with you'),intro:t('اترك اسمك ورقمك، وسنتواصل معك لنشرح النقاط ونرتّب الخطوات. إرسال الطلب لا يترتب عليه أي التزام.','Leave your name and number and we will contact you to go through the points and plan the steps. Sending this request carries no obligation.'),cta:t('أرسل النتيجة','Send the result'),
         text:()=>t('نتيجة اختبار الجاهزية: ','Readiness result: ')+p+'%\n'+gaps.map(o=>'- '+t(o.x.l[0],o.x.l[1])+(o.v===0?t(' (لا)',' (No)'):t(' (غير متأكد)',' (Not sure)'))).join('\n'),
@@ -162,10 +167,19 @@ function initTip(){const b=$('tipNext');paintTip();if(b)b.addEventListener('clic
 // ================= روابط داخلية =================
 function route(){if(own){own=0;return}const h=location.hash||'';const m=h.match(/^#docs=([A-Z]{2}-\d{2})$/);
   if(m&&byCode(m[1])){$('docsG').value='';$('docsQ').value='';fillS(m[1]);$('docsS').value=m[1];showDocs(m[1],true)}
+  else if(!h&&cur){$('docsG').value='';$('docsQ').value='';fillS();showDocs('',true)}
   const id=h.replace(/^#/,'').split('=')[0];if(id==='docs'||id==='ready'){const el=$(id);if(el)setTimeout(()=>el.scrollIntoView({behavior:mot(),block:'start'}),150)}}
 function share(){const b=$('toolsShare');if(b)b.addEventListener('click',()=>B.shareText(t('أدوات مجانية لمتابعة معاملاتك الحكومية في قطر من بصيرة للمعاملات:','Free tools for your government paperwork in Qatar, from Basira for Transactions:'),BASE+'tools.html'))}
 
 function fixLinks(){const a=[...D.querySelectorAll('a[href^="index.html#"]')];if(!a.length||EN)return;
   try{fetch(BASE+'classic.html',{method:'HEAD'}).then(r=>{if(r.ok)a.forEach(x=>x.setAttribute('href',x.getAttribute('href').replace('index.html#','classic.html#')))}).catch(()=>{})}catch(e){}}
-initDocs();initReady();initTip();share();route();fixLinks();addEventListener('hashchange',route);
+// مسح ما حفظه الزائر في أدوات الركن (قوائم المستندات ونتائج الاختبار) بضغطتين متتاليتين
+function initClear(){const b=$('clearMine'),o=$('clearOut');if(!b)return;let armed=0,tm;const lbl=b.textContent;
+  b.addEventListener('click',()=>{if(!armed){armed=1;b.textContent=t('اضغط مرة أخرى للتأكيد','Press again to confirm');tm=setTimeout(()=>{armed=0;b.textContent=lbl},4000);return}
+    clearTimeout(tm);armed=0;b.textContent=lbl;
+    const rr=$('readyReset');if(rr)rr.click();
+    ['basira_chk','basira_ready','basira_ready_a','basira_seen'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
+    savedBar();if(cur)showDocs(cur,true);
+    if(o)o.textContent=t('تم مسح قوائمك ونتائجك من هذا الجهاز.','Your lists and results were erased from this device.')})}
+initDocs();initReady();initTip();initClear();share();route();fixLinks();addEventListener('hashchange',route);
 })();

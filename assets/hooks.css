@@ -113,7 +113,7 @@
 .bh-th p{color:var(--bh-mute);margin-top:4px;max-width:64ch}
 .bh-pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:16px}
 .bh-pick label{display:grid;gap:6px;font-weight:700;font-size:14.5px}
-.bh select,.bh input[type=text],.bh input[type=search],.bh input[type=tel],.bh input[type=email]{font:inherit;font-weight:400;min-height:46px;padding:8px 12px;border-radius:12px;border:1.5px solid var(--bh-line);background:var(--bh-surface);color:var(--bh-ink);width:100%}
+.bh select,.bh input[type=text],.bh input[type=search],.bh input[type=tel],.bh input[type=email]{font:inherit;font-size:16px;font-weight:400;min-height:46px;padding:8px 12px;border-radius:12px;border:1.5px solid var(--bh-line);background:var(--bh-surface);color:var(--bh-ink);width:100%}
 .bh select:focus,.bh input:focus{border-color:var(--bh-acc)}
 .bh-saved{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px;padding:12px 14px;border-radius:14px;background:var(--bh-soft)}
 .bh-saved b{font-size:14.5px}
@@ -183,7 +183,7 @@
 .bh-agree input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--bh-acc)}
 .bh-hp{position:absolute!important;inset-inline-start:-9999px;width:1px;height:1px;opacity:0}
 .bh-out{font-size:15px;min-height:0}.bh-out.ok{color:var(--bh-acc);font-weight:700}.bh-out.bad{color:var(--bh-bad);font-weight:700}
-.bh-out:empty{display:none}
+.bh-out:empty{position:absolute;width:1px;height:1px;margin:0;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0)}
 .bh-fine{font-size:13.5px;color:var(--bh-mute)}
 .bh-more{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
 .bh-more .bh-tc{min-height:130px}
@@ -198,5 +198,9 @@
 @media print{
   body.bh-printing>*:not(main),body.bh-printing .bh-follow,body.bh-printing .bh-hero,body.bh-printing .bh-more,body.bh-printing .bh-tool:not(.bh-pr),body.bh-printing .bh-acts,body.bh-printing .bh-saved,body.bh-printing .bh-pick,body.bh-printing .bh-thanks,body.bh-printing .bh-lead-box,body.bh-printing .wa-fab,body.bh-printing .pwa-card,body.bh-printing .bh-th p,body.bh-printing section[aria-labelledby=moreH],body.bh-printing .bh-tipbox,body.bh-printing .bh-toolnav{display:none!important}
   body.bh-printing .bh-tool{border:0;box-shadow:none;margin:0;padding:0}
+  body.bh-printing #readyForm,body.bh-printing #readyMeter{display:none!important}
+  body.bh-printing .bh-ck input:checked+.bh-box{background:none!important;border-color:#000!important}
+  body.bh-printing .bh-ck input:checked+.bh-box svg{color:#000!important;opacity:1!important}
+  body.bh-printing .bh-ck input:checked~span:last-child{color:#000!important;text-decoration:none!important}
   .bh-follow,.bh-tease{display:none!important}
 }
