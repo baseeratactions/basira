@@ -1,0 +1,134 @@
+/* بصيرة: قسم «أعمالنا» — أنماط مستقلة تعتمد على متغيرات style.css (فاتح/داكن/لون الإدارة) ولا تغيّر أي صفحة أخرى */
+:root{
+  --ow-check:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='10' fill='%23d4eadb'/%3E%3Cpath d='M5.6 10.4l3 3 5.8-6.4' fill='none' stroke='%231b6644' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --ow-r:22px;
+}
+
+.ow{padding-block:0;--ow-gold:var(--gold-line,#b8913a)}
+.ow>.wrap{display:flex;flex-direction:column;gap:0}
+.ow a:not(.btn){color:inherit}
+.ow-crumbs{margin:22px 0 0;font-size:14.5px;color:var(--mute)}
+.ow-crumbs a{color:var(--mute)}
+
+/* ───── الواجهة العليا ───── */
+.ow-hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(20px,4vw,56px);align-items:center;padding-block:28px 38px}
+.ow-badge{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 14px 5px 12px;font-size:14px;font-weight:700;color:var(--ink)}
+.ow-badge i{width:9px;height:9px;border-radius:50%;background:var(--ow-gold);display:block;box-shadow:0 0 0 4px var(--amber-soft)}
+.ow-hero h1{font-size:clamp(34px,6vw,58px);line-height:1.12;margin:14px 0 6px;letter-spacing:-.01em}
+.ow-h1sub{display:block;margin-top:10px;font-family:var(--body);font-size:clamp(18px,2.6vw,24px);font-weight:500;line-height:1.5;color:var(--pri)}
+.ow-hero .lead{font-size:clamp(16px,1.9vw,18px);line-height:1.9;margin-top:14px}
+.ow-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.ow-art{position:relative;margin:0;display:block}
+.ow-art svg{display:block;width:100%;height:auto;max-height:460px}
+.ow-sheet{fill:var(--surface);stroke:var(--line);stroke-width:1.4}
+.ow-bar{fill:var(--chip)}
+.ow-ln{stroke:var(--mute);stroke-width:3.2;stroke-linecap:round;opacity:.38}
+.ow-ln.g{stroke:var(--ow-gold);opacity:.85}
+.ow-em{fill:var(--pri)}
+.ow-emn{fill:none;stroke:var(--pri);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.ow-gd{fill:none;stroke:var(--ow-gold);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.ow-tint{fill:var(--ok-soft)}
+.ow-wl{stroke:#fff;stroke-width:3.2;stroke-linecap:round;opacity:.92}
+.ow-gl{stroke:var(--line);stroke-width:1.2}
+.ow-ink{stroke:var(--ink);stroke-width:4.6;stroke-linecap:round;opacity:.5}
+.ow-eye{fill:none;stroke:var(--pri);stroke-width:2;opacity:.16}
+.ow-shadow{fill:#0b1b16;opacity:.10}
+
+/* ───── تصفية الأعمال ───── */
+.ow-bar2{display:flex;align-items:center;gap:12px 16px;flex-wrap:wrap;padding-block:6px 4px}
+.ow-bar2 h2{font-size:clamp(22px,3.2vw,30px)}
+.ow-chips{display:flex;gap:8px;flex-wrap:wrap;margin-inline-start:auto}
+.ow-chip{font:inherit;font-size:14.5px;font-weight:700;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 16px;min-height:40px;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.ow-chip:hover{border-color:var(--pri)}
+.ow-chip[aria-pressed="true"]{background:var(--pri);color:var(--pri-ink);border-color:var(--pri)}
+
+/* ───── بطاقات الأعمال (شبكة غير متماثلة) ───── */
+.ow-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;margin-top:14px}
+.ow-card{grid-column:span 4;position:relative;display:flex;flex-direction:column;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--ow-r);padding:26px 22px 22px;overflow:hidden;scroll-margin-top:90px;transition:transform .2s,box-shadow .2s,border-color .2s}
+.ow-card::before{content:"";position:absolute;inset-inline:0;top:0;height:4px;background:linear-gradient(90deg,var(--pri),var(--ow-gold))}
+.ow-card:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(12,32,24,.10);border-color:var(--pri)}
+.ow-card.lg{grid-column:span 7}
+.ow-card.md{grid-column:span 5}
+.ow-card.half{grid-column:span 6}
+.ow-no{position:absolute;inset-inline-end:16px;top:10px;font:700 56px/1 var(--display);color:var(--pri);opacity:.08;pointer-events:none;user-select:none}
+.ow-ico{width:54px;height:54px;border-radius:17px;background:var(--ok-soft);color:var(--pri);display:grid;place-items:center;flex:none}
+.ow-ico svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ow-card h3{font-size:clamp(19px,2.2vw,22px);line-height:1.35}
+.ow-card p{margin:0;color:var(--mute);line-height:1.85}
+.ow-tag{align-self:flex-start;font-size:12.5px;font-weight:700;background:var(--amber-soft);color:var(--amber);border:1px solid var(--ow-gold);border-radius:999px;padding:2px 11px}
+.ow-list{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-direction:column;gap:9px}
+.ow-list li{position:relative;padding-inline-start:30px;line-height:1.7;font-size:15.5px}
+.ow-list li::before{content:"";position:absolute;inset-inline-start:0;top:3px;width:20px;height:20px;background:var(--ow-check) center/contain no-repeat}
+.ow-more{margin-top:auto;padding-top:4px;font-weight:700;font-size:15px;color:var(--pri)}
+.ow .ow-more a{text-decoration:none;color:var(--pri)}
+.ow .ow-more a:hover{text-decoration:underline}
+.ow-grid.flat .ow-card{grid-column:span 6}
+.ow-empty{display:none}
+.ow-note{margin:18px 0 0;display:flex;gap:12px;align-items:flex-start;background:var(--amber-soft);color:var(--ink);border:1px solid var(--ow-gold);border-radius:16px;padding:14px 16px;font-size:15px;line-height:1.8}
+.ow-note svg{flex:none;width:22px;height:22px;margin-top:3px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* ───── كيف نعمل ───── */
+.ow-sec{padding-block:44px 6px}
+.ow-sec>h2{margin-bottom:6px}
+.ow-sec>.lead{margin-bottom:18px}
+.ow-steps{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;counter-reset:ows;position:relative}
+.ow-steps li{position:relative;display:flex;flex-direction:column;gap:6px;padding-top:62px}
+.ow-steps li::before{counter-increment:ows;content:counter(ows);position:absolute;top:0;inset-inline-start:0;width:46px;height:46px;border-radius:50%;background:var(--pri);color:var(--pri-ink);display:grid;place-items:center;font:700 19px/1 var(--display);box-shadow:0 0 0 6px var(--ok-soft);z-index:1}
+.ow-steps li::after{content:"";position:absolute;top:22px;inset-inline-start:52px;inset-inline-end:-14px;height:2px;background:repeating-linear-gradient(90deg,var(--ow-gold) 0 6px,transparent 6px 12px)}
+.ow-steps li:last-child::after{display:none}
+.ow-steps b{font-family:var(--display);font-size:17px;line-height:1.35}
+.ow-steps span{color:var(--mute);font-size:15px;line-height:1.75}
+
+/* ───── ما يميّز عملنا ───── */
+.ow-band{margin-top:44px;background:var(--pub-bar,var(--navy));color:var(--pub-ink,var(--navy-ink));border-radius:26px;padding:clamp(22px,4vw,38px);position:relative;overflow:hidden}
+.ow-band::after{content:"";position:absolute;inset-inline-end:-70px;top:-70px;width:230px;height:230px;border-radius:50%;border:2px solid currentColor;opacity:.12}
+.ow-band::before{content:"";position:absolute;inset-inline-end:-30px;top:-30px;width:150px;height:150px;border-radius:50%;border:2px solid currentColor;opacity:.12}
+.ow-band h2{color:inherit;margin-bottom:18px;position:relative;z-index:1}
+.ow-pr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;position:relative;z-index:1}
+.ow-pr div{display:flex;flex-direction:column;gap:6px;background:var(--bar-soft,rgba(255,255,255,.09));border:1px solid var(--bar-line,rgba(255,255,255,.2));border-radius:18px;padding:16px}
+.ow-pr svg{width:30px;height:30px;fill:none;stroke:#f3d98f;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ow-pr b{font-family:var(--display);font-size:17px;color:inherit}
+.ow-pr span{font-size:14.5px;line-height:1.75;opacity:.92}
+
+/* ───── الدعوة الختامية ───── */
+.ow-final{margin-block:44px 56px;background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:clamp(22px,4vw,36px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 28px;align-items:center;position:relative;overflow:hidden}
+.ow-final::before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:6px;background:linear-gradient(var(--pri),var(--ow-gold))}
+.ow-final h2{margin-bottom:6px}
+.ow-final p{margin:0;color:var(--mute);line-height:1.85}
+.ow-final .ow-cta{margin:0;justify-content:flex-end;flex-wrap:nowrap}
+
+/* ───── ظهور هادئ عند التمرير (يُفعَّل بالسكربت فقط) ───── */
+.ow-hide{opacity:0;transform:translateY(16px)}
+.ow-in{animation:owIn .55s ease backwards}
+@keyframes owIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.ow-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+@media (prefers-reduced-motion: reduce){.ow-hide{opacity:1;transform:none}.ow-in{animation:none}.ow-card{transition:none}.ow-card:hover{transform:none}}
+
+/* ───── الشاشات الصغيرة ───── */
+@media (max-width:980px){
+  .ow-final{grid-template-columns:1fr}
+  .ow-final .ow-cta{justify-content:flex-start;flex-wrap:wrap}
+  .ow-card,.ow-card.lg,.ow-card.md,.ow-card.half{grid-column:span 6}
+  .ow-pr{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ow-steps{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:26px}
+  .ow-steps li:nth-child(3)::after{display:none}
+}
+@media (max-width:860px){
+  .ow-hero{grid-template-columns:1fr;padding-block:20px 26px}
+  .ow-art{order:-1;max-width:460px;margin-inline:auto;width:100%}
+}
+@media (max-width:640px){
+  .ow-card,.ow-card.lg,.ow-card.md,.ow-card.half,.ow-grid.flat .ow-card{grid-column:1/-1}
+  .ow-chips{margin-inline-start:0;width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px;scrollbar-width:none}
+  .ow-chips::-webkit-scrollbar{display:none}
+  .ow-chip{flex:none}
+  .ow-steps{grid-template-columns:1fr;gap:0;margin-top:12px}
+  .ow-steps li{padding-top:0;padding-inline-start:64px;padding-bottom:22px;min-height:52px}
+  .ow-steps li::before{top:0}
+  .ow-steps li::after{display:block!important;top:50px;bottom:-2px;height:auto;width:2px;inset-inline-start:22px;inset-inline-end:auto;background:repeating-linear-gradient(180deg,var(--ow-gold) 0 6px,transparent 6px 12px)}
+  .ow-steps li:last-child::after{display:none!important}
+  .ow-pr{grid-template-columns:1fr}
+  .ow-cta .btn{flex:1 1 auto;justify-content:center;min-height:46px}
+  .ow-band,.ow-final{border-radius:20px}
+}
+@media print{.ow-art,.ow-chips,.ow-final .ow-cta{display:none}.ow-card{break-inside:avoid;box-shadow:none}.ow-hide{opacity:1;transform:none}}
