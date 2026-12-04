@@ -26,15 +26,15 @@ const HOME=/(^|\/)(en\/)?((index|classic)(\.html)?)?$/.test(P)&&!/services\/(ind
 
 // ---------- أيقونات (رسم بصيرة الخاص، خطوط بسيطة) ----------
 const IC={
-  fb:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.6 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.6V21z"/></svg>',
-  ig:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg>',
-  wa:'<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6z"/></svg>',
-  list:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="3"/><path d="M8.5 9l1.3 1.3L12 8M8.5 14.5l1.3 1.3L12 13.5M14 9.5h2M14 15h2"/></svg>',
-  bell:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>',
-  gauge:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l3.5-4.5"/><circle cx="12" cy="16" r="1.2" fill="currentColor"/></svg>',
-  spark:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2.5l2.2 6.3 6.3 2.2-6.3 2.2L12 19.5l-2.2-6.3L3.5 11l6.3-2.2z"/></svg>',
-  check:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>',
-  share:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.4"/><circle cx="17.5" cy="6" r="2.4"/><circle cx="17.5" cy="18" r="2.4"/><path d="M8.2 10.9l7.1-3.7M8.2 13.1l7.1 3.7"/></svg>'
+  fb:'<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.6 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.6V21z"/></svg>',
+  ig:'<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg>',
+  wa:'<svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6z"/></svg>',
+  list:'<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="3"/><path d="M8.5 9l1.3 1.3L12 8M8.5 14.5l1.3 1.3L12 13.5M14 9.5h2M14 15h2"/></svg>',
+  bell:'<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>',
+  gauge:'<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l3.5-4.5"/><circle cx="12" cy="16" r="1.2" fill="currentColor"/></svg>',
+  spark:'<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2.5l2.2 6.3 6.3 2.2-6.3 2.2L12 19.5l-2.2-6.3L3.5 11l6.3-2.2z"/></svg>',
+  check:'<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>',
+  share:'<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.4"/><circle cx="17.5" cy="6" r="2.4"/><circle cx="17.5" cy="18" r="2.4"/><path d="M8.2 10.9l7.1-3.7M8.2 13.1l7.1 3.7"/></svg>'
 };
 
 // ---------- رموز QR (تُرسم من بيانات ثابتة، بلا خدمة خارجية) ----------
@@ -43,7 +43,7 @@ const QR={fb:{n:33,b:'/qfhP8E/H1Bujpcrt1AzdduviLrsFjvBB/qqqv4BdPoAi5Ff/Mbl1KMW38
   wa:{n:25,b:'/ky/wXcQbqTrt17F26Yi7BIlB/qq/gGjAILl53LIz5mrb2UqDpMipg4vWIq4N3dwki2rbPoAdUQ/jKowRRE7oV+l0M8O6TgbBBGx/rKkgA=='}};
 function qr(key){const q=QR[key];if(!q)return '';let bits='';atob(q.b).split('').forEach(c=>{bits+=c.charCodeAt(0).toString(2).padStart(8,'0')});
   let d='';for(let y=0;y<q.n;y++){let x=0;while(x<q.n){if(bits[y*q.n+x]==='1'){let w=1;while(x+w<q.n&&bits[y*q.n+x+w]==='1')w++;d+='M'+x+' '+y+'h'+w+'v1h-'+w+'z';x+=w}else x++}}
-  const s=q.n+6;return '<svg viewBox="-3 -3 '+s+' '+s+'" role="img" aria-label="'+esc(t('رمز QR','QR code'))+'" shape-rendering="crispEdges"><path d="'+d+'" fill="#07251d"/></svg>'}
+  const s=q.n+6;return '<svg width="116" height="116" viewBox="-3 -3 '+s+' '+s+'" role="img" aria-label="'+esc(t('رمز QR','QR code'))+'" shape-rendering="crispEdges"><path d="'+d+'" fill="#07251d"/></svg>'}
 
 // ---------- نصائح صغيرة (عادات عملية عامة، بلا أحكام قانونية ولا أرقام) ----------
 const TIPS=[
@@ -162,7 +162,7 @@ function mountFollow(){if(D.getElementById('bhFollow')||SKIP||!D.body)return;
 
 // ---------- ما يخص الزائر العائد (من بيانات جهازه فقط) ----------
 // صيغ العدد الصحيحة: يوم واحد / يومين / 3–10 أيام / 11 فأكثر يوماً، ونقطة واحدة / نقطتين / نقاط / نقطة
-const dAr=n=>n===1?'يوم واحد':n===2?'يومين':n<=10?n+' أيام':n%100===0?n+' يوم':n+' يوماً';
+const dAr=n=>{const m=n%100;return n===1?'يوم واحد':n===2?'يومين':(m>=3&&m<=10)?n+' أيام':(m===0||m===1)?n+' يوم':n+' يوماً'};
 const dEn=n=>n+(n===1?' day':' days');
 const pAr=n=>n===1?'نقطة واحدة':n===2?'نقطتين':n<=10?n+' نقاط':n+' نقطة';
 const pEn=n=>n+(n===1?' point':' points');
@@ -176,11 +176,12 @@ function mine(){const out={renew:null,expired:null,open:0,ready:null};
   if(c&&typeof c==='object'&&!Array.isArray(c))out.open=Object.keys(c).filter(k=>{const v=c[k];return v&&Number(v.n)>0&&Array.isArray(v.d)&&v.d.length>0&&v.d.length<Number(v.n)}).length;
   const rd=lsGet('basira_ready',[]);out.ready=Array.isArray(rd)&&rd.length&&rd[rd.length-1]&&typeof rd[rd.length-1]==='object'?rd[rd.length-1]:null;return out}
 function chips(){const m=mine(),o=[],RH=BASE+'renewals.html';
-  if(m.expired){const e=m.expired,nm=esc(e.d),n=-e.n;
-    o.push({c:'bad',h:RH,x:e.count>1?t((e.count===2?'انتهى مستندان لديك':e.count<=10?'انتهت '+e.count+' مستندات':'انتهى '+e.count+' مستنداً')+(e.count===2?'، آخرهما «':'، آخرها «')+nm+'» منذ '+dAr(n),e.count+' of your documents have expired, the latest «'+nm+'» '+dEn(n)+' ago'):t('انتهى «'+nm+'» منذ '+dAr(n),'«'+nm+'» expired '+dEn(n)+' ago')})}
-  if(m.renew){const n=m.renew.n,nm=esc(m.renew.d);
-    if(n===0)o.push({c:'bad',h:RH,x:t('ينتهي «'+nm+'» اليوم','«'+nm+'» expires today')});
-    else if(n<=30)o.push({c:'warn',h:RH,x:t('«'+nm+'» ينتهي بعد '+dAr(n),'«'+nm+'» expires in '+dEn(n))});
+  // لا يُعرض نص حرّ من تخزين الزائر هنا (قد يُستورد برابط مصطنع)، فالصياغة عامة والتفاصيل في صفحة المنبّه
+  if(m.expired){const e=m.expired,n=-e.n;
+    o.push({c:'bad',h:RH,x:e.count>1?t((e.count===2?'انتهى مستندان لديك':e.count<=10?'انتهت '+e.count+' مستندات':'انتهى '+e.count+' مستنداً')+'، وآخر انتهاء منذ '+dAr(n),e.count+' of your documents have expired, the latest '+dEn(n)+' ago'):t('انتهى أحد مستنداتك منذ '+dAr(n),'One of your documents expired '+dEn(n)+' ago')})}
+  if(m.renew){const n=m.renew.n;
+    if(n===0)o.push({c:'bad',h:RH,x:t('ينتهي أحد مستنداتك اليوم','One of your documents expires today')});
+    else if(n<=30)o.push({c:'warn',h:RH,x:t('ينتهي أحد مستنداتك بعد '+dAr(n),'One of your documents expires in '+dEn(n))});
     else if(!m.expired)o.push({c:'',h:RH,x:t('مستنداتك سارية، وأقربها ينتهي بعد '+dAr(n),'Your documents are valid. The nearest expires in '+dEn(n))})}
   if(m.open){const n=m.open,ar=n===1?'لديك قائمة مستندات لم تكتمل':n===2?'لديك قائمتا مستندات لم تكتملا':'لديك '+n+(n<=10?' قوائم':' قائمة')+' مستندات لم تكتمل';
     o.push({c:'warn',h:BASE+'tools.html#docs',x:t(ar,'You have '+n+(n===1?' unfinished document checklist':' unfinished document checklists'))})}
@@ -215,7 +216,7 @@ D.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('[data
 function run(){css();
   // الرسم بعد وصول ملف التنسيق حتى لا يظهر المحتوى بلا تنسيق لحظة
   const l=D.querySelector('link[href*="hooks.css"]');let done=false;const go=()=>{if(done)return;done=true;mountTeaser();mountFollow()};
-  if(!l||l.sheet)go();else{l.addEventListener('load',go);l.addEventListener('error',go);setTimeout(go,1500)}}
+  if(!l||l.sheet)go();else{l.addEventListener('load',go);l.addEventListener('error',go);setTimeout(go,6000)}}
 window.BH={EN,t,esc,track,lsGet,lsSet,ROOT,BASE,WA,SOC,IC,qr,TIPS,tipOfDay,lead,leadBox,thanks,share,shareText,dayNum,mine,chips,PHONE_RE,normPhone,dAr,dEn,pAr,pEn};
 if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',run);else run();
 })();

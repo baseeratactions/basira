@@ -5,8 +5,7 @@
   --bh-soft:var(--chip,#eff1f3);--bh-acc:#0e5e4a;--bh-acc-ink:#fff;--bh-warn:#9a4a12;--bh-bad:#a23a22;
   font-family:var(--body,'Tajawal','Segoe UI',Tahoma,sans-serif);color:var(--bh-ink);line-height:1.75;box-sizing:border-box}
 .bh *,.bh *::before,.bh *::after{box-sizing:border-box}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .bh{--bh-acc:#7cc4ac;--bh-acc-ink:#0d1526;--bh-warn:#e0a35a;--bh-bad:#ee8a73}}
-:root[data-theme="dark"] .bh,.bh[data-bh="dark"]{--bh-acc:#7cc4ac;--bh-acc-ink:#0d1526;--bh-warn:#e0a35a;--bh-bad:#ee8a73}
+.bh[data-bh="dark"]{--bh-acc:#7cc4ac;--bh-acc-ink:#0d1526;--bh-warn:#e0a35a;--bh-bad:#ee8a73}
 .bh[data-bh="dark"]{--bh-surface:#141f36;--bh-ink:#e8ecf5;--bh-mute:#9aa5bf;--bh-line:#26334f;--bh-soft:#1c2a47}
 .bh-wrap{max-width:1080px;margin:0 auto;padding-inline:16px}
 .bh h2,.bh h3{font-family:var(--display,'Readex Pro','Tajawal',sans-serif);line-height:1.35;margin:0;text-wrap:balance}
@@ -105,6 +104,8 @@
 .bh-toolnav b{display:block;font-size:16px;font-family:var(--display,'Readex Pro','Tajawal',sans-serif)}
 .bh-toolnav small{color:var(--bh-mute);font-size:13.5px;line-height:1.45;display:block}
 .bh-tool{margin:28px 0;padding:26px 22px;border-radius:26px 26px 16px 16px;background:var(--bh-surface);border:1px solid var(--bh-line);position:relative;scroll-margin-top:84px}
+.bh-page :is(a,button,input,select,textarea,summary,.bh-res,.bh-sv){scroll-margin-top:90px}
+@media (max-width:700px){.bh-tool{scroll-margin-top:128px}.bh-page :is(a,button,input,select,textarea,summary,.bh-res,.bh-sv){scroll-margin-top:134px}}
 .bh-tool::before{content:"";position:absolute;inset-inline:22px;top:0;height:4px;border-radius:0 0 6px 6px;background:linear-gradient(90deg,var(--bh-gold),var(--bh-acc))}
 .bh-th{display:flex;gap:14px;align-items:flex-start;margin-bottom:18px}
 .bh-no{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--bh-acc);color:var(--bh-acc-ink);font-weight:800;font-size:19px;font-family:var(--display,'Readex Pro','Tajawal',sans-serif)}
@@ -147,9 +148,11 @@
 .bh-thanks .bh-btn{min-height:38px;font-size:14px;padding:0 14px}
 
 /* اختبار الجاهزية */
+#readyForm{display:block}
 .bh-qs{display:grid;gap:12px}
 .bh-q{margin:0;padding:14px 16px;border-radius:16px;border:1.5px solid var(--bh-line);background:var(--bh-surface);min-width:0}
-.bh-q legend{padding:0 6px;font-weight:700;font-size:16px;max-width:100%}
+.bh-q legend{float:inline-start;width:100%;padding:0;margin:0 0 8px;font-weight:700;font-size:16px;max-width:100%}
+.bh-q legend+*{clear:both}
 .bh-q legend span{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--bh-soft);color:var(--bh-acc);font-size:13px;font-weight:800;margin-inline-end:8px}
 .bh-opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .bh-opts label{position:relative}

@@ -36,6 +36,7 @@ const byCode=c=>SVL.find(s=>s.c===c);
 const store=()=>{const v=lsGet('basira_chk',{});return v&&typeof v==='object'&&!Array.isArray(v)?v:{}};
 const saveStore=o=>{const k=Object.keys(o).sort((a,b)=>((o[b]&&o[b].t)||0)-((o[a]&&o[a].t)||0));k.slice(14).forEach(x=>delete o[x]);lsSet('basira_chk',o)};
 let cur='',own=0;
+const mot=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
 const docsAr=n=>n===1?'مستند واحد':n===2?'مستندين':n<=10?n+' مستندات':n+' مستنداً';
 const setHash=c=>{if(location.hash!=='#docs='+c){own=1;location.hash='docs='+c}};
 function fillG(){const g=$('docsG');if(!g)return;const seen=[];SVL.forEach(s=>{if(!seen.some(x=>x.g===s.g))seen.push({g:s.g,n:s.gname})});
@@ -140,10 +141,10 @@ function result(v){const out=$('readyOut');const ap=v.filter(x=>x!=='n'),na=v.le
     '<div class="bh-acts"><button type="button" class="bh-btn sm" data-r="share">'+esc(t('شارك نتيجتي','Share my result'))+'</button><button type="button" class="bh-btn sm ghost" data-r="print">'+esc(t('اطبعها أو احفظها PDF','Print or save as PDF'))+'</button><button type="button" class="bh-btn sm ghost" data-r="ask">'+esc(t('راجعوها معي','Review it with me'))+'</button></div>'+
     '<div id="readyLead"></div>'+B.thanks()+'<p class="bh-fine">'+esc((na?t('احتُسبت النسبة على '+ap.length+' أسئلة منطبقة فقط. ','The percentage counts the '+ap.length+' applicable questions only. '):'')+t('النتيجة إرشادية مبنية على إجاباتك، والمرجع في كل موعد هو الجهة الحكومية المختصة.','The result is indicative and based on your answers. For every deadline the competent authority is the reference.'))+'</p></div>';
   requestAnimationFrame(()=>requestAnimationFrame(()=>{const g=out.querySelector('.g-fg');if(g)g.setAttribute('stroke-dashoffset',off.toFixed(2))}));
-  const card=$('readyCard');card.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'});
+  const card=$('readyCard');card.scrollIntoView({behavior:mot(),block:'nearest'});
   track('bh_ready_result',{});
   card.addEventListener('click',e=>{const b=e.target.closest('[data-r]');const go=e.target.closest('[data-go]');
-    if(go){e.preventDefault();$('docsG').value='';$('docsQ').value='';fillS(go.dataset.go);$('docsS').value=go.dataset.go;setHash(go.dataset.go);showDocs(go.dataset.go);const d=$('docs');d.scrollIntoView({behavior:'smooth',block:'start'});return}
+    if(go){e.preventDefault();$('docsG').value='';$('docsQ').value='';fillS(go.dataset.go);$('docsS').value=go.dataset.go;setHash(go.dataset.go);showDocs(go.dataset.go);const d=$('docs');d.scrollIntoView({behavior:mot(),block:'start'});return}
     if(!b)return;const a=b.dataset.r;
     if(a==='share'){B.shareText(t('حصلت منشأتي على '+p+'% في اختبار جاهزية المنشأة من بصيرة للمعاملات (نتيجة إرشادية). جرّبه:','My business scored '+p+'% in the business readiness check from Basira for Transactions (an indicative result). Try it:'),BASE+'tools.html#ready')}
     else if(a==='print'){const tool=$('ready');tool.classList.add('bh-pr');D.body.classList.add('bh-printing');const off2=()=>{D.body.classList.remove('bh-printing');tool.classList.remove('bh-pr');removeEventListener('afterprint',off2)};addEventListener('afterprint',off2);setTimeout(()=>print(),50)}
@@ -161,7 +162,7 @@ function initTip(){const b=$('tipNext');paintTip();if(b)b.addEventListener('clic
 // ================= روابط داخلية =================
 function route(){if(own){own=0;return}const h=location.hash||'';const m=h.match(/^#docs=([A-Z]{2}-\d{2})$/);
   if(m&&byCode(m[1])){$('docsG').value='';$('docsQ').value='';fillS(m[1]);$('docsS').value=m[1];showDocs(m[1],true)}
-  const id=h.replace(/^#/,'').split('=')[0];if(id==='docs'||id==='ready'){const el=$(id);if(el)setTimeout(()=>el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'}),150)}}
+  const id=h.replace(/^#/,'').split('=')[0];if(id==='docs'||id==='ready'){const el=$(id);if(el)setTimeout(()=>el.scrollIntoView({behavior:mot(),block:'start'}),150)}}
 function share(){const b=$('toolsShare');if(b)b.addEventListener('click',()=>B.shareText(t('أدوات مجانية لمتابعة معاملاتك الحكومية في قطر من بصيرة للمعاملات:','Free tools for your government paperwork in Qatar, from Basira for Transactions:'),BASE+'tools.html'))}
 
 function fixLinks(){const a=[...D.querySelectorAll('a[href^="index.html#"]')];if(!a.length||EN)return;
