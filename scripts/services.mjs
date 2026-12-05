@@ -97,8 +97,8 @@ const T = {
 const LOGO = '<svg width="34" height="34" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="37" fill="none" stroke="#e0a12b" stroke-width="5"/><path d="M12 40 Q40 14 68 40 Q40 66 12 40Z" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="40" cy="40" r="10" fill="#e0a12b"/></svg>';
 const ICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Ccircle cx='40' cy='40' r='36' fill='%230e5e4a'/%3E%3Cpath d='M14 40 Q40 16 66 40 Q40 64 14 40Z' fill='none' stroke='white' stroke-width='5'/%3E%3Ccircle cx='40' cy='40' r='10' fill='%23c9a24d'/%3E%3C/svg%3E";
 const OG_ALT = {
-  ar: 'شعار بصيرة للمعاملات وعبارة «معاملاتك أسهل، أسرع، أقل»: خدمات حكومية بأسعار ثابتة وباقات للشركات ودراسات واستشارات في الدوحة',
-  en: 'Basira for Transactions logo with “Your transactions: easier, faster, for less”: fixed-price government services, company packages, studies and consulting in Doha',
+  ar: 'شعار بصيرة للمعاملات وعبارة «نتابع معاملاتك الحكومية»: خدمات حكومية للأفراد والشركات ودراسات واستشارات في الدوحة',
+  en: 'Basira for Transactions logo with “We handle your government transactions”: government services for individuals and companies, studies and consulting in Doha',
 };
 const CSP = "default-src 'self'; script-src 'self' https://static.cloudflareinsights.com https://cloud.umami.is https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com https://www.gstatic.com 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://translate.googleapis.com https://www.gstatic.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https: data:; connect-src 'self' https://cloudflareinsights.com https://script.google.com https://script.googleusercontent.com https://cloud.umami.is https://api-gateway.umami.dev https://translate.googleapis.com https://translate-pa.googleapis.com https://sijil.baseeratactions.workers.dev; frame-src https://translate.google.com https://translate.googleapis.com; object-src 'none'; base-uri 'self'; form-action 'self'";
 
