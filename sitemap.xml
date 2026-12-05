@@ -121,6 +121,14 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://baseeratactions.github.io/basira/our-work.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://baseeratactions.github.io/basira/en/our-work.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://baseeratactions.github.io/basira/our-work.html"/></url>
+  <url><loc>https://baseeratactions.github.io/basira/tools.html</loc><lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://baseeratactions.github.io/basira/tools.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://baseeratactions.github.io/basira/en/tools.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://baseeratactions.github.io/basira/tools.html"/></url>
+  <url><loc>https://baseeratactions.github.io/basira/en/tools.html</loc><lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://baseeratactions.github.io/basira/tools.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://baseeratactions.github.io/basira/en/tools.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://baseeratactions.github.io/basira/tools.html"/></url>
   <url><loc>https://baseeratactions.github.io/basira/services/</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="https://baseeratactions.github.io/basira/services/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://baseeratactions.github.io/basira/en/services/"/>
@@ -1633,12 +1641,4 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://baseeratactions.github.io/basira/services/EC-05.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://baseeratactions.github.io/basira/en/services/EC-05.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://baseeratactions.github.io/basira/services/EC-05.html"/></url>
-  <url><loc>https://baseeratactions.github.io/basira/tools.html</loc><lastmod>2026-12-04</lastmod>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://baseeratactions.github.io/basira/tools.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://baseeratactions.github.io/basira/en/tools.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://baseeratactions.github.io/basira/tools.html"/></url>
-  <url><loc>https://baseeratactions.github.io/basira/en/tools.html</loc><lastmod>2026-12-04</lastmod>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://baseeratactions.github.io/basira/tools.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://baseeratactions.github.io/basira/en/tools.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://baseeratactions.github.io/basira/tools.html"/></url>
 </urlset>
