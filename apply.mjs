@@ -1,4 +1,4 @@
-// بصيرة — طبقة المحفزات (2026-12-04، الإصدار السادس والنهائي بعد الفحوص المستقلة) على حزمة baseeratactions.com (مجلد site)
+// بصيرة — طبقة المحفزات (2026-12-04، الإصدار السابع والنهائي بعد الفحوص المستقلة) على حزمة baseeratactions.com (مجلد site)
 // الاستخدام:  node apply.mjs <مجلد-الموقع> [--dry]
 // - يكتب خمسة ملفات (hooks.css / hooks.js / tools.js / tools.html / en/tools.html): يضيفها إن لم تكن موجودة ويحدّثها إن اختلفت، من المجلد new/ المجاور أو من GitHub (commit ثابت) مع التحقق من SHA-256.
 // - يعدّل الملفات القائمة بنصوص دقيقة (إلحاق لا استبدال): who.js، الرئيسية الداكنة index.html، articles.html وen/articles.html، sitemap.xml.
@@ -28,12 +28,12 @@ const has = (r) => fs.existsSync(path.join(root, r));
 
 // ١) الملفات الجديدة. تُقرأ من المجلد new/ المجاور إن وُجد، وإلا تُنزَّل من نسخة ثابتة (commit) في GitHub،
 //    وفي الحالتين يُتحقق من SHA-256 لكل ملف قبل أي كتابة (أي اختلاف = توقف).
-const COMMIT = '780d17c6644997d18740554692d35964a14fa253';
+const COMMIT = '8d6c902d56cf9315370dd181eff2ff6b1510ef99';
 const RAW = `https://raw.githubusercontent.com/baseeratactions/basira/${COMMIT}/`;
 const MANIFEST = {
   'assets/hooks.css': '70b43aa7c7660427f8e06cb4817df07860d2ac661f6d4fc18f7a31a809489aa4',
   'assets/hooks.js': '8de954814800808b0f3697e52562a4a52215d556b3ca284c8c5ba0795351d311',
-  'assets/tools.js': '7af31871a39c64fab701a03a5bdbd189a6b917b5d0f9c0d7bd7f828a68e13b35',
+  'assets/tools.js': '433566ffbdb917c99752e622eaf0e7ac2b9826e9d40ff3f167c21c20a6d81b83',
   'tools.html': 'fb59216b35d8748f38dc7ba11011c76a024596504467daa4ca801061ba3735ff',
   'en/tools.html': '6e3cd1f169d508b6a9d0465fa09c114cac411a49bb485e099cb5efddf0909d3e',
 };
