@@ -8,6 +8,7 @@
 .bh[data-bh="dark"]{--bh-acc:#7cc4ac;--bh-acc-ink:#0d1526;--bh-warn:#e0a35a;--bh-bad:#ee8a73}
 .bh[data-bh="dark"]{--bh-surface:#141f36;--bh-ink:#e8ecf5;--bh-mute:#9aa5bf;--bh-line:#26334f;--bh-soft:#1c2a47}
 .bh-wrap{max-width:1080px;margin:0 auto;padding-inline:16px}
+.bh[data-bh="dark"] .bh-wrap{max-width:1112px}
 .bh h2,.bh h3{font-family:var(--display,'Readex Pro','Tajawal',sans-serif);line-height:1.35;margin:0;text-wrap:balance}
 .bh p{margin:0}
 .bh a{color:inherit}
@@ -40,6 +41,7 @@
 .bh-c b{font-family:var(--display,'Readex Pro','Tajawal',sans-serif);font-size:18px;color:#fff}
 .bh-c small{display:block;color:#cfe6dd;font-size:14px;line-height:1.55}
 .bh-c .bh-btn{background:var(--bh-gold);border-color:var(--bh-gold);color:#10231d;width:100%}
+.bh-follow:not(.compact) .bh-c .bh-btn{margin-top:auto}
 .bh-c .bh-btn:hover{box-shadow:0 8px 20px rgba(0,0,0,.28)}
 .bh-qrb{align-self:flex-start;font:inherit;font-size:13.5px;background:none;border:0;color:var(--bh-gold-l);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px 2px;min-height:36px;display:none}
 .bh-qr{display:none;align-items:center;gap:12px}
@@ -212,3 +214,5 @@
   body.bh-printing .bh-ck input:checked~span:last-child{color:#000!important;text-decoration:none!important}
   .bh-follow,.bh-tease{display:none!important}
 }
+/* أهداف لمس مريحة (44px) على الجوال؛ آخر الملف ليغلب ما قبله */
+@media (max-width:700px),(pointer:coarse){.bh-foot a,.bh-foot button,.bh-all,.bh-chip,.bh-qrb,.bh-btn.sm,.bh-thanks .bh-btn,.bh-saved button,.bh-steps .bh-acts .bh-btn{min-height:44px}}

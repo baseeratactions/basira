@@ -77,7 +77,7 @@ function showDocs(code,quiet){const out=$('docsOut');if(!out)return;const s=byCo
   const card=$('docsCard'),bar=card.querySelector('.bh-prog'),pt=card.querySelector('.bh-pt');
   const paint=()=>{const n=ticks.length,all=s.docs.length;bar.firstElementChild.style.width=Math.round(n/all*100)+'%';bar.setAttribute('aria-valuenow',n);
     pt.innerHTML=esc(t('تم تجهيز ','Ready: '))+'<b>'+n+'</b> '+esc(t('من '+all,'of '+all));
-    const dn=$('docsDone');dn.innerHTML=n===all?'<div class="bh-done"><span class="bh-ico">'+IC.check+'</span><div><b>'+esc(t('اكتملت قائمتك','Your list is complete'))+'</b><span>'+esc(t('علّمتَ كل مستندات القائمة على أنها جاهزة. إن أحببت نتولى التقديم والمتابعة عنك.','You have marked every document on the list as ready. If you wish, we can submit and follow up for you.'))+'</span></div></div>'+B.thanks():''};
+    const dn=$('docsDone');dn.innerHTML=n===all?'<div class="bh-done"><span class="bh-ico">'+IC.check+'</span><div><b>'+esc(t('اكتملت قائمتك','Your list is complete'))+'</b><span>'+esc(t('علّمتَ كل مستندات القائمة على أنها جاهزة. إن أحببتَ أن نتولى التقديم والمتابعة عنك.','You have marked every document on the list as ready. If you wish, we can submit and follow up for you.'))+'</span></div></div>'+B.thanks():''};
   const persist=()=>{const o=store();if(ticks.length){o[s.c]={t:Date.now(),n:s.docs.length,d:ticks.slice().sort((a,b)=>a-b)}}else delete o[s.c];saveStore(o);savedBar()};
   paint();
   card.addEventListener('change',e=>{const i=+e.target.dataset.i;if(isNaN(i))return;ticks=e.target.checked?[...new Set([...ticks,i])]:ticks.filter(x=>x!==i);paint();persist();if(ticks.length===s.docs.length)track('bh_docs_done',{})});

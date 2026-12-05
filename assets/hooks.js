@@ -100,7 +100,7 @@ function leadBox(box,o){
   box.className='bh-lead-box';
   box.innerHTML='<b>'+esc(o.title)+'</b>'+(o.intro?'<p class="bh-fine">'+esc(o.intro)+'</p>':'')+
    '<form novalidate><label>'+esc(t('الاسم','Name'))+'<input type="text" name="name" maxlength="120" autocomplete="name" required></label>'+
-   '<label>'+esc(t('رقم الجوال','Mobile number'))+'<input type="tel" name="phone" maxlength="20" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="+974 5xxx xxxx" required></label>'+
+   '<label>'+esc(t('رقم الجوال','Mobile number'))+'<input type="tel" name="phone" maxlength="20" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="5XXX XXXX" required></label>'+
    '<label class="bh-hp" aria-hidden="true">hp<input type="text" name="hp" tabindex="-1" autocomplete="off"></label>'+
    '<label class="bh-agree full"><input type="checkbox" name="ok" required><span>'+esc(t('أوافق على ','I agree to the '))+'<a href="'+BASE+'privacy.html" target="_blank" rel="noopener">'+esc(t('سياسة الخصوصية','privacy policy'))+'</a>'+esc(t(' وعلى تواصل بصيرة معي بخصوص هذا الطلب فقط.',' and to Basira contacting me about this request only.'))+'</span></label>'+
    '<div class="full"><button class="bh-btn" type="submit">'+esc(o.cta)+'</button></div></form><p class="bh-out" role="status" aria-live="polite"></p>';
