@@ -1,103 +1,127 @@
 {
- "updated": "2026-12-06T11:45:59.305Z",
+ "updated": "2026-12-06T22:21:53.292Z",
  "ar": [
   {
-   "title": "قطر الوطني: التضخم يدفع الفيدرالي نحو تشديد السياسة النقدية",
-   "link": "https://news.google.com/rss/articles/CBMixAJBVV95cUxQcUtjSGg2bDdNRG1BZzNaT2VtcHpfLU4xMFE1djBkNlpBSGpzWHhfazVCNzJZdXFqd003RjN0NnA2VXc4MGdxNnJXbUxHSDNfd3V4dlY4RmUzM1RZcWdjUWIzdXRoaE5GZFM0VEZULTYtLVVMNVctN0ZoSXVTRVhwWlRZRnBacW9rM3dMUjRYanhZYXlrSjB0NlRmVzUyVmtoNGlSQUNseE5QRFRoemI1TUtfZ3VsSW9GQjd6cjc5ZzV4OGFYS3p6VWdwYThOT3hCTXhzMjJhcXppYnE2bGFiOWMyeWFiRzBEZkNYbV9laDIyQ2MtMjRKNWk4UHBUX1dPeC1RMDQ2blVZM19HTkRLTXFJTG5aM0RXT2pycXRDa2hZRzNJVWFMdWNrTzlwYXgyTUdEZG1kSExMS3E0YjRiZUp0QVE?oc=5",
-   "source": "شبكة رؤية الإخبارية",
-   "date": "2026-12-06"
-  },
-  {
-   "title": "رئيس الوزراء اليوناني: علاقاتنا وثيقة مع قطر ونثمن دورها في مجال الوساطة",
-   "link": "https://news.google.com/rss/articles/CBMiwARBVV95cUxOMGt4WjdZQVhFeTg1ZVZ1cWhqMllXcGNfbEJPYzdGV0VjOFlLRjlmc2JKdGllZEtRVkxwWHFMbkFQaGNsSl96XzhEWkNYWk54UTllUEVXNS1JbDhDUzBPYm4zR2JpMEtMdjhfNTVYVWxhcjF3c3VacHJUWnBWLURHZ3hKS2NjOFQ1ZVo3T2JTX3ZkdW0zZHdkeFMzOTlEUnNOaWpkMXJXWmpYVHNaOV9oUmJTMFc0Q3U0ZHNmbEVOeUJ0dTBNb3BLSzM4bXZvVW5OaEdPNjFNMXd0S1BwOWFQNDMxNER3MDJMbUJaOHZ4eVFXYzNDc0ZQWTlPVURDa0xJbnItSmRrb3UyMFFYRWItZHlBY0RzajFYeWQtVHJZOHFKdXpIblk0MEJ5OF9WWW5TZndoX1pyaDBUaFZ2eTRSa0VPRXNPLV9OTjc0TDE5MUpZTXVHLWxMeEdzdGlPTU1JRFNCWWI5em9MZlhaM0wxc1FuaEw1TVhnRlU5TWQwZkdoOFplaEpwbjdLRjI0cHNHQnBZVG9UdG5tbkZqWUc5U3RLQzBobWlYTXYyVlVhVHJYQ0F2eGJNSzdhNXN6UUNGb19mdXZXWlRncUY4S1lfY0JNdlpyVmoxR2sxeUtaWlR3S1lvLTZHbGI2a0wtLXNKVVhQOG12MEJtZkxqV3RJcUEtckZzbTk0cmFpcTN2WnZScllnQXVmVGx0UlY0Y1JSdF9vSWpub1hfbkdud3ZBSE9PTllMOExEM0M3a19iTU8?oc=5",
+   "title": "منتدى الدوحة 2026.. صندوق قطر للتنمية والبنك الإفريقي للتنمية يعززان شراكتهما",
+   "link": "https://news.google.com/rss/articles/CBMizARBVV95cUxNU2Q2N1lhR0J0OHpUWHhMSW16RWJIYkRBRU8tbVQzN0lIZGVnSVZtYnpYSTFqSlB3U0s0UmRZYUVfS1V4SDd5ejVhMWRvZ1hOMUQ5eloyUFJtdTNfRzhaYVhlVkR4SXp0WWNCUXNqdkNaRksxRVl1Y09MUkhqUWxTRjlfMFRJMTc5UmtMVG51Tkp4M0RLcVNOakdkUHcyTzdBbTdka3FGTElXbk5WSmRMOHpsbjRJWl9FaUtGb3kteWx6Z21BWE5jZjdweGNYTU1OWHdvSWxPaXlTaUpaOUMwU0x3YVJRVUFYYXlfcDBzb0JVa3BPTmlVOWEwa2JldVVFZHlxM09wQ3Vnb1VGU3dLQVJlVmdselg5MWJwdXpJLWYwbGQ5N1M3bmhNMGtHY0UwVzZWSFFkX0U0XzdSeTBFWXFKdER1ZHRPZ0hpX0FsRW5fZHktck9aUU1mb21BWkc2OWxUNFV3VEIyREllaGNtWDdGUC1WdUJFSV9nUm1FaUFJUnREenFZd2FLMXAtdXBwMENGT0tKQW81dGRLQVZSMFJyeVlSTE1Ja2ZENW1hM3lQYkFaMGsyNVQ3UDFUQVk1QWVsYjFnR3U1UnBlOVVnZWtjQWFlQUF2TVdsTnZDNXRaQ01iX0JzUVhGRnBobkxkOWRNLTFnVk1zVm1zRDNWelVnbmVmamtmeG96MEkwNW1nMHgxRmFfZ1lNWVlvQ3JwTVRGUW1RTWFLYkw4eXJ5WVkxTzdUaTB2eFN4UmNxTk9qT3VaVEJKZmhyLTI?oc=5",
    "source": "جريدة الشرق",
    "date": "2026-12-06"
   },
   {
-   "title": "طائرة وقود أميركية تعلن حالة الطوارئ قرب قاعدة العديد في قطر",
-   "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9INjBxbnFZLUJrSmdTQzAyWmdXY0FNU3doTkVzeEx1Yll0QWJsd3RNZnZSNEVEQlVodGRSbUpYeThxVFJUc2VkSi1ZTlpwdjA?oc=5",
-   "source": "وكالة اليوم الإخبارية",
-   "date": "2026-12-06"
-  },
-  {
-   "title": "قطر تطلق برنامجاً لتأهيل الوسطاء العقاريين",
-   "link": "https://news.google.com/rss/articles/CBMi9gJBVV95cUxNd0otT1hmcnNWaTJvcTJxRWxOeklTd0VsSXgtQ2pZeHg0VUk3ejNrc0ZKWjNET3laV0NkYjM1M1Y1d1J1RXhwMDY2X3g0Wm5ZUjhiVi1jMFdRT2RNbW40SXdVR1V3bG4zX0hMRHM1bHZkaUFCcmpMV2FWLXQ3X1ZnTXo3aVVuZ3dXd0pZNFQ2bmpoTWZPTHg5bTVXV2ppVjFUYUUxNmNVTmc2eXpfUnQ0QUxRcGx3SF8zOC1reHZhLTNPaGtzQ1N5czVlYUxadVZPOXRROHVOSnZUbGY1NC04ZjViMHg2OFhSVHhJZUV0U3FsMWNwR19UbnhUa255aWpfTThiRnVBS3dJeTV3Vlp6ckNVWVY4Z0ZTcWJaMk1KeVk3dUYzT3FISGJDdUlCNHBjcU5oTV9qMmF4MWNCam94MkFfUmxwMzNsdE9sR2RCbTVyV2tRWjFIZ2huMU82b0s3dER2eHhKZWFWR2dtSkxYdV9hYms0Zw?oc=5",
-   "source": "أريبيان بزنس",
-   "date": "2026-12-06"
-  },
-  {
-   "title": "المصرف يحصد جائزة «بنك العام في قطر»",
-   "link": "https://news.google.com/rss/articles/CBMivAJBVV95cUxPWEhBRUJ3a09YS1FEbGFmUWJYd3pLd2hVcjFWM2xRa1gxTE04RXFGRlJTdjFPZVYwdUExMjQ4Y3dqTnU2LTRpeEtrMkFRZFk3bDU2RnhpUkJsNWpnWlpiQkVUZHB1RTRvV1g3MW5iaVdFVU1RNGlNMTA5TVBjTzZFRDlwRkNkXzY3bUZpNEtoR05VZGVvNE9JbzNranVOdmkwMDd1c2MyRkJrR21UMGFhOWw0MHNDb0ZoM2l5SWxKZ0RzZ0RZeDA1N3hONWZJSHFweUdGa0VnY1RQeFY2bGREaXFMMmhsX1Yzd1d3VWhYclNMNGthTDg1V2daQzVObnJOdHlxcmtabHo1WkdScGV1Q2JMZS1UbjFTU2FOaG9lbVcydG1wbWppVHRWbGRjTnBidlBtZUlOTDZJenFC?oc=5",
+   "title": "الأمين العام لوزارة الخارجية يكرم الفائزين بجائزة قطر العالمية لحوار الحضارات لعام 2026",
+   "link": "https://news.google.com/rss/articles/CBMinwVBVV95cUxNQkxIUGpmWmJrY0hHYnZmTXBzakVVdHlqWWJRS19ZeG5jQ3hzMk4tNDMxWkhQVjZFZk5pOE5NdnBLODJnd1FXVTV4d2lNZjJtTjNUbE11OUktOXY3UW14czhHbUVKd3hPbzhuSkNqWl81WXhiWjRzUzNGSDlTRjU4X0ZrV3h5dWkzdTJ5bFhRS1JYMlpXMWQ1RDhISUJnRDBLeHpkRWR0TXdPbGxVNGpyZ2hiVHEyOENVM2xqWXNSVHA0RVg0aHR2SVdfUkFBWGFzTmRpRk1XS2p2SHltRmhhWUJQajdzaU4xRHl6T0RPajJtWGdISkpEYlFQX2hXVVh0dlgwZUlOTFNBU3BRX2JNU0xTVzktN2tYTkx0dGR3bmtXRnN3V21QQjFVOUN4bkFDdWFrTktVMzBVeDNjZHlwMll6Q2ZNRHk2SnZKUnNwZ3lRWEpydndMWHE0Uks0aVlZSzdKZ0FlNXRFYnM2MGxzZ3doV251NS1sSU1SZHo4RnZJNDZpQ2xNcDBXNXY5LXRfMzlhUTNKWlJXVUh0Uzk1emhPU0duNEU2YlFqWkkyMlZpbGJGTHFVd2VPNFlwS0Y2YVV4aXg4clhQaTZXYmY2aXh1OG8wYV80dG1sODIxYmlOM3FHQXZNblJ5VmhSemlkbGhudFRCeHdqN2UzejVRV0JZUWtYREdJUDVZdXQ1N3F6VkNycy12OUNLV0tOLWZEQ1Z5M094d2xUSnNWdGZnaEszanAxVEVETzNncF9vakk0dUJNbm1NVGZhZDVPbGFVTHprZzRyVnlVOEJHNUl6bHMzRXdQSkJuWnB0SGJ1cHJwSTJ2TndxbUQ3NGFhaFQxOWZQclBpb2ZQRzg0WVdzUllLMF8zYkE0Q1NBVWhPdw?oc=5",
    "source": "جريدة الشرق",
    "date": "2026-12-06"
   },
   {
-   "title": "ارتفاع سعر الذهب في قطر اليوم الأحد 6 ديسمبر 2026.. عيار 21 يسجل 388.62 ريال",
-   "link": "https://news.google.com/rss/articles/CBMizgJBVV95cUxOdWZUdUxqS2tYY3ZKUjh4bWt4S2huRUU1bnQ2NFNLdktTLURDRTdtMVI1SVZ4VXRjOEplZ3J0aE1oLXNYYmFMYlVubGhIeC1YN05WM0ROVDJwbXJvVVkxSnlHcV9kcHk4T3F0di12eGpNM2JUNlBrdlFFSk1oVHhGV3VEbXJNenNkY3BFTXlDTGJNbVJKOThwWDY4azc2N2JDQ3FZTXpLRE1CSER0NGVQdGdjOTBJbHFld25ac2wwR05qTzFZUHpZeG5YZFEtZkw0dzRxTjltZ0x4X3JUWTBPSjE3bDVOajVGTTJYZFpqdXFDNVlRS2tzVEtnUlhVNnVYRnV0Z3g0UTlaUElVQzU0ZFB4ZTVjYk12T3ktNDlOQ0N1QnpyTF93cWUzeGRndmZheE9XbnRnRng0eW1MTzg0LTlKRWROZlZsRXg5QWJR?oc=5",
+   "title": "منتدى الدوحة 2026.. الشيخة المياسة تؤكد أن الاستثمار في المواهب والشراكات الدولية ركيزة لتطوير المشهد الثقافي والفني",
+   "link": "https://news.google.com/rss/articles/CBMi3AZBVV95cUxQQWRiTDZRWFFWNW5sVnBHSGhLODNNcnR4ZTRJelhfQ1hpR01BcUMyY1YxYm12djhXV19IZ0ZWT0ZKS19iRjkwZ2YxbzNybHVVcWtPV2dUM1VTY1dYZkRQcS1oaUhZSndnU1JTT0ZYd2pidlFRUUdIN2xzV29VZnhaRlR1NWlCVlppeERucnkzbE0ta1VsYnpmMWxKTUo1ZTBPR21lMmFGQmo3OUFOR2RXaDc2LWoxTnRZTUNtSUFsMWxhTjJZRDQzY21RRmtGb2Q5Nkd1V0dfS1JBUUhseTZUM1FzZzJUQmtGYUIzOG9UYzN1eERjN2t3ZTlQRTRlREsyTDVocEJNSjRUNlhpUjFrQ3lmTDBITHVvN1BMc29vVGdTdWhtOG0xMkx3WWg1RF9HQ3NjcmdMNlhjSGYxLW9IQUNfLUw0UTRtTENJalVYQUNwcDFSUTJjVThKd1dUTlh6ZFVCYVZDdjAwSjQtRUd2WHVldlJ3NHFCcC1QSkVWQk5qaWw2THIyU3ZoS1lpc2h6VHpYOXhFekNtLWt5eE1nMkVlRmg5bUY1ZGxUQk9FTGdDTV92cWE5dHVTMkJmeUNXVkw2TERVNllWblcwREJ3cWhQX043SVhZd0dmM1JMN1NzdVBlZGtGSXgtSnZ2azRoY1FMemtlQ0hjVzhkMnNIdVg0ek5nTjF5TmRDZFZIUFJTVlJGWld1enYzQjQ5aF9kUnZlQ3V0amRFcU80bGthc2tTWXdVZmFGY2tRTEU3SGJzRU52RUQ2WEZqbGpobXlyQ0FwM1ZoUXhtdDhfMWxVNWV0Ul9Zb2ZqTDYzZU11V2Yzay1Ldm1QOUJ4RVVuYm5TZ2dPemppOGgzRzhTWWVwTUtDMGE1dmxlVGdzcExWUTFCQWVzMjVFT1F3TEhiZEJfYmJCaXl3OFpBTklvZ0xBTlpaQV9oVmZrWUVmdTBZOTVtZlZKYVpMZ29Lbml3NlF0NU4wZWRGemRBSE9zVm5RaFp1VTJFM003dFFSRU81V2ljNU9tQ1lEVWFDd0pjdVNDb3QwVFE2Tk82dFNkSWNpRXR2eENkcUZ4cHhfVWMwR2l0eEJpV29Wck1MajcwdFdhNEtJcE5WWHpZRm5iOTZMRlFGYkdta3pmNlgyRw?oc=5",
+   "source": "جريدة الشرق",
+   "date": "2026-12-06"
+  },
+  {
+   "title": "وزير الدولة للتعاون الدولي: قطر تؤمن بالدبلوماسية والعمل الإنساني وضمان وصول المساعدات دون عوائق",
+   "link": "https://news.google.com/rss/articles/CBMi8wVBVV95cUxQNmNaaTNFaGtlcWFGVTdYTFlxMVBiUkNCVXJ0VGIwRERCUHlWNUZZVjZaaXQtWXhqZExOa2FMMXphbVVQeUxCajNzeTluVU1pZnBUVEJnY0tKNUwyWlJyN3BVOUYzbm1YSlFZRDUybzkxdnJVeXBXYUlrSllOOW1FQXpBOEtGdlUxNGdsaEhIbkJDNVFKRDdfY3FNSHZicV83Q3k4LVhBeFBoNDhPOG1ZbEk1MkNEbzdQYUF4OXR0NVdPd3JjWjlFb2E1b0VVcHQ2NmVPZzd3cVZUdUFMcWdmbXZWVkNmeUNlbFhWNVZCWG5WSHkzRlBEcHl3NW5EV3d0NzRHWW92SUNKaWFHTEc2aEJEcFlVekZSbHRDcnViTmZBVE1fWUFFZGIxMTYwcl9oZjYwbkg5dTZDdzhxQ3Q1cnRCTmlyRWpGblZTbC15RUIxakRsLURmdmE2VFZXNEVDbm9Tbkd4d2Z0OERSM3FmbVdiX1RLQkRpNUVIV3BhSGlzLTIxYlpUMXJqS2VlSjRnMDlieTBfY3M4dGFUVlktdE82djNiRkRoal9vY1R0ZmRiQzRwSGFiVXl6UVR4RG56ZFQxWC1lanVLRTdmM0Q5R1l2NnNIOTVvOXg4MmxJN3d6VUdyaUQ1dW1kOW9mak9pODkycDJfd3E5R280b0pDdzRPS0U4bkhtdnpxVFZkTXp1WDBKT2I1MkljT21EZmdRU21WZDQ1Ukd6bUFFZFYtd0RWeHNXcVFHanlfZEk5QklfWnV1SXN0X1dZQmZnMnJycW5zWlZJOTFacXZHWlNUdkdMZ3cwR1FmcXZtRHFqWFhRcEJQRkpRaHpNSFJmMk5DaDc3dVpuU3V6b1pEOGhGNi1YcHJsY3JheEZWZXB4V0U0dmpOTjZpSUVYN0o5bzBsY0gxb2h5S0NJbVFMYUhqNnY2ZDlBbXM0VUxxQUVYNkZxOGlSeGN2TkNvNUZVN3lhdVpmWDUtYldoa0FkQUw5RTlZZw?oc=5",
+   "source": "جريدة الشرق",
+   "date": "2026-12-06"
+  },
+  {
+   "title": "اختتام الجولة الثالثة من بطولة قطر للسباقات الصحراوية",
+   "link": "https://news.google.com/rss/articles/CBMiywNBVV95cUxQOVRfRWpabExhX3lHcGhyc2lyc2ZRb0ZVNHc2MFZZWjN2RTVUenpnaDVqZXlNWDFMYzdQZ3oycnNhdGxkLWFURzFiYk9IaGE3UGNjekM0bHd5SWRTWFYyRkh0SmNfUjc0UVdjclBqVnFmLWd2bTE0Uk9ZTWN4NEVucHNOcFdoNkJLQVJUZkJwRFhUOXdjR3Y2d0syZlVXcUc4c1pWLW5pa3puNERQdDFfQ0FOZ2JTWlFuMzdyUkhEOXhZWll0MEVINDFyX3RleEM0V3Rtbm1zcG15SmhiUktzSGJ1YkxFOUhocVVsYmVMT1hSODNlanoxcU5rSU9lYUJROUJKbW8zMnYwRnZPQTJSZzVNN3lUakpOT0J2V3dqdDV3WExoeWE1RmoyRTAySnZnNVpyTWFYeTlkR1VUbC1weHBqeEhkOGxUWmtJeFpUMUZIMWRXSlNpMUZGbEEtSlFhdjBsRzRiYUZjQWNNVHRSeTZVenpnQ2FIaFN4SktaM0lIUERlcURoWGtMWWw0LVNsWmI2QWVjcl9aX29fRVBmTDFiaDlKUWxmY0V2TEtxMFJGZG5LcU9YeW00WXRUbWpGazRYQlFMSFJaT00?oc=5",
+   "source": "جريدة الشرق",
+   "date": "2026-12-06"
+  },
+  {
+   "title": "مجلس الأعمال القطري الأوزبكي يعقد اجتماعه الأول لبحث تعزيز الشراكة بين البلدين",
+   "link": "https://news.google.com/rss/articles/CBMi-ARBVV95cUxORk10d1BZclZmNE10b2Y4bnAybGZILWNVM0pvOGtVRXhna2JsTjZhbkZjV21FSlZsRmo4R2VJMHNrelpRcVJob3NwZnNOaHptNVpwbmlUSEcxN0g0UUJZLS1lYVZVZklCSjFqYmNzZmh0eFRyaXJZcnF6N2VTS2M3QjVRSGNrVWVUTk5NYzV6ZHVfRWQ3R1g1M3ZCUXVHSEIwZmFjekgyMU4wdFdicXdackpQZ0owS3RvUU5Kck1rX2dFMlJuS19YNkZ2d0R4cFBsLWxXTFJOVXRkVnJvRmhjZG5UMUZpYkxEUnlvY3oyZWRjTXBjclhkNng3bVpudG4xSEl2ZkdZdW1rNm16WWdtelUxMXlQSVJwNElpN2NqcjVtNGxaaXBZV3pRaDZwRG5ZRlhUN01QSkZlQlpBRjMwRS1nQlRYRzlPeWwtdUVrWTVEV18tV08tV2NSMW5jTkZOZ0hXd1RxaW9RNnN3Nlk2dGFLMDZOa3ZnTTF1aUoxOVBiT2w1M0tpM25HNXdScW9mN1RLWGFhbVppNUxURVkzWVBkdXR6WHN1Q1ZSd2Z1WWF6dDVmeEtjVzFLSlFzb3VLQTl4TlNaRWNZeG1LUng5VUtKX0RYMVRqSlgyNEw5ZXljWEJ0bWgzaXJ4SV84VlpkYmFTWUdlX3VfMXlYTmxLbkxFdUtMZWV4Q3hSSlRjeGsxVzVpYUNvTV9SaHg1a0liZE82RUFKajFQN1c2bDZ2eVdYTTFZeG10dlBVNktsdzBsVElpWm5vRXVRWWJFQzJXcGZCSjB0ajMySzFwOHU0RThOOFFxTzY2eGpLclhST3lpRllPbS1uSg?oc=5",
+   "source": "جريدة الشرق",
+   "date": "2026-12-06"
+  },
+  {
+   "title": "رئيس الوزراء: المستفيدون من الصراعات يحاولون شيطنة جهود قطر الدبلوماسية",
+   "link": "https://news.google.com/rss/articles/CBMixgRBVV95cUxPcnowMlZtdXRqeGFuaC1zSEdXSE9YN29VcmtBMTdjUmQxeHZuRGpSMUVKV2Y3cTc5bGo4NXZKRXZmQ0lTMWNyVUZSWTU1Sk1KNWFsZWV1MGJ5OW9nUEV0MVowamhteEt2TVA0d3NaVURaU2VCT3lPTThhYUhVTkhCODJQZVJDc2lJc2ZWZjJadmxzQjFNZURmekVlRmRZTmVRT3pSMk1UWUxwSDNtLTNWMENlUDlMOUZJdl9jTWp5a3J6SVdVMnpuWkFMWjZZaEhCdzlENUY2ZDF2bmRJQlNjYnpSNjB0ZWx1ZnNfU09GREFBY1A1U0FVUDE1and0UEZ2RmRrMzJNSWEzdUUteEN1YXF3TGFOdl9ZbDJkeG9XUklVMEZOV1RVZjQyVnAwTGZiRDBMQ0NCeV9TY05KZjJhbl9VTlhMTXBZNmNRUXppQkJYMFBYaFROOEtrdTQxbmtQamtnZHQtWHFlUS1JV0MzZEZwdUY1eTRqSk9ESkx2akdFV0tzMFdYVnRSNUpsU1lRb3djOFVpeFZPLWtrTmUxaHp2c3dJQ2tpTW9JV0RkX3ZhRVA1ZWl1ZkZnRWd6amw1UE02WDlMeXk3czhTSFJaME9TRlBDY2lmM2lRd1U3N0g3aVc3TWg5U2RWbE1XbnRZRDV6Z0t2cTZQUXBGcDlMaEYyRzNjdHlDMkV6RGU3RFFPZDVfMDViTnUyc2JOb1ItNHFfLW9ZMVVxSHBYbDJvMFRnUmczNVNwOGItYkwwMElVSkt5OWc?oc=5",
+   "source": "جريدة الشرق",
+   "date": "2026-12-06"
+  },
+  {
+   "title": "غرفة قطر تبحث مع وفدين من منغوليا وأرمينيا تعزيز التعاون - الأخبار والإحصاءات",
+   "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOc0xFYm9vZU1JMElLYUEydUdFd0hmT0VveE1XOWxtaGV5U1VaMTNiNFByNGw2MVV5dF9SbjRZWTRkUlVkV3RFam52TVBkWm92MUU5VWxISEhEMFpaZ0FscERpdWxnS1RSYnd3RzVOWkN4SzQwa2ItTGxvSFFWampUcmYyczNTLXFvVzlGRTFlRUpPd0lQWWtMZ3JGT1RjYWVncVRCdE1HdzJuVEttZXFpTHh3VTlNSkZa?oc=5",
+   "source": "IndexBox",
+   "date": "2026-12-06"
+  },
+  {
+   "title": "أسعار الذهب تستقر في قطر اليوم الإثنين 7 ديسمبر 2026.. كم سجل عيار 21 والجنيه الذهب؟",
+   "link": "https://news.google.com/rss/articles/CBMi1AJBVV95cUxPQW9hQWhwQml0NXlQQk15YVQ3UTQwNVZDc2pUUENramNiQ2NwZmJERC1fUlFvSVNOSHN0V21xZnpUZEV1TjJrUkFhTE1pNl9aOUs5b2M1YzhybmRpeXI5NVBBa0U5b1RGVEt6YnNJUnZtVTVnYXFENzdZU3RCMUxMOWVVaFJzaUFIckUxN2ZKbFdadFhFdEhwdGd3QXFsMWhDc05uTkZxSjg3TzhxeV9aN0ctZExUb1BoN0R4cGhrUnNQVW13UlR1d1E1ZUxfM3dyTkRPSVJ5eHc4LWRsNm5yZGZqcjJtVHJMSDRzTFJQMDdBcHQ3T21yVXhxaVJxNmNYRWdZYnpvLXJOUnhNeUFVOG5XT2ZZRFVjSzgwV0wxbWJyR1BKSk9qbmVMcFprT3VEZzk0bHdpYXFiWW8wbjZYa0RPaEJxdXJ5Q0J6TjhZQnkwQ1Q0?oc=5",
    "source": "صوت الدعاة",
    "date": "2026-12-06"
   },
   {
-   "title": "كم سعر جرام الذهب في قطر اليوم؟ عيار 24 يقترب من 444 ريالاً",
-   "link": "https://news.google.com/rss/articles/CBMiuANBVV95cUxOR3ljSXZGTlFObldjRmFhQzFpdWNVaGRjN08tX0lFSEt1Sm5wTm5BSjFsNGJUREdmY2h6ODA3R2ZOQ1lBRERjYlJYSXBraWRsa29tVFk3ZWtTSHF6enZCRmxMWnJNX3Rob2lXbEFtbDVyaV9VLXZQU1ZjYkYzeWIwOGxDck9acEpySXpleUp3Z2RNRl8tdTg4dVY4c3BRUmYzWVdjSHd0RF82NHRheHdPSFFlbFUxYUlIVk5qbHZseGg2QjRPUFJXcGFJeHJXbFJJclB2ZTlFTDNaWDFMb0pqVXB2eFU3VmU1b2ZEZkxnY094NG9nWk9Vb2JPV0dRQ2VWbDN2RlpMcnhWOUNhcElXM0hGV3p3blpHbXpUR2xXbVhod0VtVzBONDVfb1QtVjkxaDNScV9mcDVkN2loWENlY2M1aExXZ2h5UjI4R3FpYl91WEpNTFoydVFMUWFocTJRcmxEYTdYaE54dE9VZFlXeV93T0cxUXhVb01LTWM1WjJhZlZ1WnllR21KYkVOVDhmWFV6ZEJCd21LdWRuMVJXZXR5T2trRXJxanJHaGkySWRoaWxBOEVVd9IBXkFVX3lxTE5NaUxJdG1EcUNNVWZJM1BNM2JEa3dJNmxsaUZiOS1XOUxSeFlScFNOSFNzRTJsMHpYVGMzMEFtNWxTaWJQWFFBR3RNMUstTnRLcThCNUhKLUlRZnhWdlE?oc=5",
-   "source": "برس بي",
-   "date": "2026-12-06"
-  },
-  {
-   "title": "مؤسسة العطية: تعافي صادرات قطر من الغاز وزيادة الإمدادات",
-   "link": "https://news.google.com/rss/articles/CBMi1ANBVV95cUxPaXh6MkhodGM1X3ZOWi13MVVieG1hLXJvRUt4LUJsb3BWRmV1WnJCLXNuUUV3bnBOaWd0NU5vNlJsd0g5TTI3T2c3aC1ZdzQ2YkRuNzNNU2hZeFBzQk9EOXZOTkV1UXFSamJSaF9TWEc0RG5UVF81UzViMFROVmhIVnNxZWk4ZUJzUE5sbDdVNUZkVl92RUFsZXpUYVJJeTlXR3EybzYxQ3B2bzI2clIwY2hyY1lOeUVpbGRTN3FtYm5VSHk5bmN0eUtYbVNxRXctVlVldTh6ejBzd0xNNFhxNDYzMzRUcjU4ejZFcFVjWmJkcGVjeFJsbUIxNGRXSFhTQ3NJX3cxNFJOT0NNblR5MnlETXdkbm84cnVTS0toY3FjclppNWROYjdGRFdqT2xoY2gxQ2Izamd3UF9TbUhIVzdJSkxWN0lzRjNLcDFLZjdodnBocDF6UWFZSklqbGdLZ0ZvanFkQ2lyWlJlTkFBcVRXU3c0Y3ZMMVN5WHgwaTVpeFJZaHBOSTctaFUxdDVpZmRrN0NucnlzekR3VXFWRmFlQjZWS3ZoOXpKODVTZ29CYVNndGdxXzExbDdDRnJTTDEyVWc5WWZfY1hmQ2NNYUp3N1o?oc=5",
-   "source": "جريدة الشرق",
+   "title": "تراجع المبيعات العقارية في قطر 43% إلى 297.6 مليون ريال",
+   "link": "https://news.google.com/rss/articles/CBMixwJBVV95cUxQSEpXU0czOWtySGNDSk12bEw2NDd4a0djR0RWcDd5U0lLcDBQRGFYU3VsVklJd3JRQ002UG8wVDlDajNxVGpXeDRXNHlZRHV2YXdmbDJIczJDOERPRmE3Z05lMzdnRVYzRGFZWV95bG9QdEI1YWFVWWdRWW8zdkZ0MFRTQkxGelgzWVNhNXpnRF85T3ZLeTNzYzZjblRUNzB3QXlXaU5ZUXNqQWRKS2Z6MGthM3Nkb1JnQ1loWW9nR2dyMTJ5bThJS3BwNlduLWlES19WUTJpaGowV2ZJZnI3UEJ5NjlZOElVYWhGeDhyNDVCOVFTM1FCcUNGWDhnbXpYRGVvY0dWRW5aVDY1N2hTQjR0OGVlRmI1N29iaGJnZUpXeFI1eGRuX3lHLUtzeXk1NDFpMUNOa2h4aHpHZzdjcUlUYzhScTQ?oc=5",
+   "source": "magasisplatform.com",
    "date": "2026-12-06"
   }
  ],
  "en": [
   {
-   "title": "Qatar Central Bank issues new open banking rules to transform digital financial services",
-   "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPcVMxNkRYbDl0TFJZdnB5UUJ0aVJFSXhUWVZ6bjJfdHlGS2l5SDk3ZF9jNGlOOE4wZjFDOEpURXBkV3BOR2xXUmQyNGZIMkNnSVJoNmlxMFFoZDVvNWhEalNwQkpTcVFyS05ISWxqSi1pX2xUUWJobHdrN2JKVjFlcDBjQk5iOUhsRllXdDZPZ1NrR08xUE5aMWVrem54SnhONWFoQm82ZlhjaXhmSG1Ra21rZVdtZkQ4YXRHQUVKYlh4TGExakJWSEE1Z1RjREF3R0E?oc=5",
-   "source": "Arabian Business",
+   "title": "Qatar continues its efforts to enhance security and stability in the region: Prime Minister",
+   "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNd3RDNVpFUkRVVGlhTWJka3JsMzQ2SGwzeUxQVDlWSVV2ZHB2TDNKYkk2d0pJNHplZEhSNl9hRXlQbF9MdEtjZUFSWVZnOWRoYnNCMnRTT0ZhZUdsTzljVGFzYy1DdHUxb2EtMGc2VkR1ZlJobHRZZnB2RFJEYzVaN3MtR0hLRFdzblN2dXRmN094OXFhVk5CZ1dHVERpc0ZEU2JaNXpFOV9fWUVheGI4MUx1NEpzOHRQVE5EVnhhVUlvU2k2TjNzaUFVak9qX0U?oc=5",
+   "source": "The Peninsula Qatar",
    "date": "2026-12-06"
   },
   {
-   "title": "India’s LPG imports from Qatar hit 9-month high in November",
-   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQckFiX01BeHFlOW1YSWpGdW5Kc3BoeGJqSVVhaWp0cmsyVlBVV3l2MDIxb0RBZVY4NGI0VXhIN1BTOFFrNFROdkJnR1paejd3NXpiUzhJR3lmNm91aUhlUXhqMTFWSTVHU3cwWjZyY010T3FxNVhHSno3SDVUODFBUXdMQWdjS1kyaVNwZjVjTjNxVDQ3WTF3YzFUVUxYZFNoUXUw0gGjAUFVX3lxTFByQWJfTUF4cWU5bVhJakZ1bkpzcGh4YmpJVWFpanRyazJWUFVXeXYwMjFvREFlVjg0YjRVeEg3UFM4UWs0VE52QmdHWlp6N3c1emJTOElHeWY2b3VpSGVReGoxMVZJNUdTdzBaNnJjTXRPcXE1WEdKejdINVQ4MUFRd0xBZ2NLWTJpU3BmNWNOM3FUNDdZMXdjMVRVTFhkU2hRdTA?oc=5",
-   "source": "Social News XYZ",
+   "title": "Qatar-Uzbekistan Joint Business Council Explores Cooperation and Partnership Opportunities",
+   "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPelA1Mktzc1N6SlVCbkotN3U3bmJ1U0lBVS1zLUlLUnQtbm1FNHN1a0lkN185QTJQU3hOeHhRZ0t4ZFpaSU5oUmRwLTZBeTdudXBGanRJaUtsNzc2T1EyYzFvNVdPc0oyaV9NTnN5c0JpQjFRZnkwWlp5TXpFUy05TjcyN0ZUYWFxaHlaNFRfaVFTNk9LR1FNR2dBRVlHX1g4Qk5QemlmUUt1VjdYeUllTXFMVnFibzJONk82YjdhXzduQWk2cHBz?oc=5",
+   "source": "Fana News -",
    "date": "2026-12-06"
   },
   {
-   "title": "Other Sports: Qatar claim victory in GCC Padel Cup",
-   "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9NLTRlYld3aVFZRG1aQm83ZWduVm9IRnlCc1Vzak5JbkFlZDFQbW5JcHZkeFJhcTBxam5YSU9kWVBmb2h5eHVVRGFPMU1XYTdaM1JF?oc=5",
-   "source": "Gulf Daily News (Bahrain)",
+   "title": "Qatar Chamber Discusses Enhancing Trade, Investment Cooperation with Mongolia, Armenia",
+   "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPWGpNRE5IU1NGQ0ZVTzFaZk52NVNiZHI2QU1pOGJaV2g3WXdxQjIzTU1pWnlBMTBKa2xtX01Ydk5tN3B4ZFpiS0UxM1FvYnBiX3dCRXpYQ0lFWjNpbjU0TnpUUDVYUF9Camh0dkRrOGEzRklhSkVOaS1Mc1hyUmFOd3Eyc3E2SjZBTHRFTzRTLTlJZ083S1htOWI4eEZNRzIxZFkxekJoUlhnZDh2RVFrTFl2LVZlUUFfSTVPeWFLaw?oc=5",
+   "source": "Fana News -",
    "date": "2026-12-06"
   },
   {
-   "title": "Qatar cites billions in lost revenue as Hormuz curbs delay gas project…",
-   "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQMFk5R2k4ci1hMVdnbmZqLWZKU0RwN0FuNGJhNFpkMmpFVFdkMDBVTGNIbHBzYkk4STNXM1Y0SE96VHRBbXM3dnFSZG56RTZ1bUVkRkJsV1RsdHktcmdDYTlORG5PTlQ0bUQ3bDZXV0p5OWxITDZlVEpiV2FqSzJKbXdWVjFhZ1ExeXdNMk9MVEcxNzYxaEtQVVJ3?oc=5",
-   "source": "Rich Picks Daily",
-   "date": "2026-12-05"
+   "title": "Qatar-Uzbekistan Joint Business Council Launches in Doha - News and Statistics",
+   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOUS1ZOUtzbm1EcEIxeUk5OGp6MG5xV2pBY1JIWWRjN0FZLTBrM0JncW8zeTZLRHNBSy1kdnNPSGM4TklPcy1Rb2RwMWlVa2t4NWFIcGVqdzFvaGpYS3VpNklRYWJfek04QmE1YTJ1VVhEcjNKSDl0elZEM0pNVERsVjRwSTJCdXFMS2dsaWV5T0VsSFd4ODU4RmpKb3NVMk9KSXdr?oc=5",
+   "source": "IndexBox",
+   "date": "2026-12-06"
   },
   {
-   "title": "Qatar PM calls for dialogue ‘to save lives’ in Middle East and beyond",
-   "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE54Z3FndnFLZzhIcUlrekN2UVlLVloyeEwxZE02WkR5RGpBbGU3Q3JiQXAtaWhwRmtsbUpic19HZDI5Ym90MEkwbGVpVWFXdmc?oc=5",
-   "source": "The New Nation",
-   "date": "2026-12-05"
+   "title": "Qatar Chamber discusses strengthening trade and investment cooperation with Armenia",
+   "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPYzh3Vmp5VVRDSzJwUGcyZHljSmxUUkRVOUNZaDBnMGRxUXNzMldYdGFwZE9JSDJtTzI5aGFBMUZiMlp5R3FVLVJBclZQbEJYVzZQTDFyckZVellTYWwtV1FtLVE4RUI4ZTV0UHhlR3oyTFBXUHB5Tk1Yd1BjeFFlYnRFS2FiT1Zzc0JEV28xYTdGakJfZlVHN1RKZHdVUXJSVG9RUkV1MllGOGV1RnBJSmRIWllsN2VvSjM1OHZRWm1Wai15OGdyUFNJWE8?oc=5",
+   "source": "The Peninsula Qatar",
+   "date": "2026-12-06"
   },
   {
-   "title": "Qatar’s 17% LNG Loss Lasts Until 2029, and Hormuz Is Delaying Its Expansion",
-   "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQZFh0VjRhS1FHS0o1azVaaG1nRXRFNWFKaGpXY1UtdENUU0w4UjhxMUQwM0REcGRTVUFSSG1Nd0RyWnNDWXFnbm9TVlB5U2NUUDd5ZHhmQzRPUE42bHhIdFYzWXlHcjZ6TVlEeGhWNnNIMWxpR1FiNnZBN285MGFGR0luNUI2MDFwUnV0MFJnUkdZdW9BWUZlX0lUbndTM0dTanlxVzBR?oc=5",
-   "source": "Energy News Beat",
-   "date": "2026-12-05"
+   "title": "Qatar Chamber discusses enhancing trade and investment cooperation with Mongolia",
+   "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNeVhhcW1uQU9pRGFSNVppUlJJUWxqS1Rib25UYXdwcklrems3YWVBWDc5ckNFd1d2bkpXMzJBQ2VoNlRlcExEcDJRZzZmMXEteXhPa0U2dWwzX0FvVVpjM2RUaEVKdnQ4NlI4YVYtQmFaaEpmYTFzM2RIdHhseDhCR0gxb3hvWjQ4TG9VWGRwdkJrUGdPLTRzaDBMdl81eDY1TGlsRF9KRk5ZdmdqcnNEaHllbGFfZ3B1a3hLZngtQm9ZLWtEOUJjSA?oc=5",
+   "source": "The Peninsula Qatar",
+   "date": "2026-12-06"
   },
   {
-   "title": "Qatar Delays North Field South And West Projects Amid Hormuz Disruption",
-   "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPbDg1VllGUHZVVklVWUdSV3I4NlJsZk1IWVRuLTl6d19FaWNrWkZhYm9jTnhDbndlbHJZdmFzOFlWX3VRa0NZU25xSFdlbXk0eVdDaGxRY3IwcVZVQlNoaDlRaldLRXlPaWdsc1ZWMWd1R2w4Mm1WdUNXckFGbnBQRTlmekNQQzNqdjhFQlJ5Sy1EemNZZDRKQlZQU1lzNVB0eVotRU14MHFmVjRwQ2dDQ2oyajNEQmM?oc=5",
-   "source": "Forbes Middle East",
-   "date": "2026-12-05"
+   "title": "Qatar Chamber Holds Talks with Mongolian and Armenian Delegations - News and Statistics",
+   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOSkVIWXZKazRad3VyWDJyZXVJT3FuOG9lMDBkaDVEUHd1Mk9uZmZyb2k5cWJVOXhEaTY3SndIMnJoLVNFdTQxcEZ1aUtSRTE1MER0dTJRYlRfWEU0eUJGSEtUQm9sR0NYVk1NRDdiZUdadl9EV2tVaml2YUNkWXlPMDIzU3F6U0VZekUtRDV0X0w4WDFvSTczM0JnQTM4eWVBRnIyMFZwejBfOUZEaF9ZWXo1d2k?oc=5",
+   "source": "IndexBox",
+   "date": "2026-12-06"
   },
   {
-   "title": "Pakistan, Qatar Discuss Expanding Trade, Investment and Security Cooperation",
-   "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQQjBsNm5KczY4aGtEZnFTWjZlTmRCdnJRcG5kM0NNbDlDYkdaWXVsVkJUMV9DRlpwQmd4clh6eGtvVzIySTk1T2x1dWVKbXptLUt2emFvak82YnRvMHRSdWJoT0ZwcDFGUEI0REJIY2Z3c25aRHZidk1Wdk5CemFMQXJ1OU9CNlNlSjBMbzBzRWt1dTN0bi1z?oc=5",
-   "source": "UrduPoint",
-   "date": "2026-12-05"
+   "title": "FLIGHT REVIEW: Qatar Airways Qsuite Business Class Review: Boeing 777 – Finally, I Didn’t Get Qatar-ed!",
+   "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPMWZGQl9DOFk0LWFIeUFQTHNQZUI2Zlp6bkFJdkRTcXd4TVVUempYTWdDaWR4NXp5QUZHa2d6bzFEUjhOMUZZMmtkUENoM1ptU1VBQWZtUlpxWi1PYmVZOF9tcy1Ockw1aDFCN2RWcnI4TFdnMUQyNnVCTnZZMzFtbDVYT0hQbjRRR2tscUhoZENJdVNjc1k5VVFLVHE1c3UzQlpaNlgtcEMzWVQtV2dGcWlSbWYwUWlQWHgwVXphbTJfYW1WMzd5elA3WlU?oc=5",
+   "source": "Turning Left For Less -",
+   "date": "2026-12-06"
+  },
+  {
+   "title": "Qatar Plans to Buy Additional US LNG",
+   "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPTkZkd3E4eWZ0MlpGcUczZHV5UW9MY2JQd2dfRS1JZzUyWm1YWGJ5ZUYxY0RORlZKLXFsczNEQ1VTeDRVR3RzVXVJM3ZfUWlqWjhlSXptM2E2RmxxUDhKN1ZONEJ3bnJ4eFY4cGNEX0dZREpCNzhPcVE0WFYtc201Tmhvb0E?oc=5",
+   "source": "Wisevoter",
+   "date": "2026-12-06"
+  },
+  {
+   "title": "Qatar Central Bank unveils open banking rules",
+   "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBpbERyMkFDOFdPTW14TjJTX2V6R0p5alRLLWJ4TnRmNGI0MUoxNS1xTzFQS0p2SUg3ci1lcFB3TXBxNW1FdUJ2d1pWRXd6SEJHeGg3dE5aOFR0TlBOeks5dF9PMy1qNkV5bktfaWJKZ2NabThxZDZ2Qw?oc=5",
+   "source": "NewzTodays",
+   "date": "2026-12-06"
   }
  ]
 }
