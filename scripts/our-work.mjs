@@ -196,7 +196,7 @@ const PRINC = {
 
 const T = {
   ar: {
-    lang: 'ar', dir: 'rtl', file: 'our-work.html', other: 'en/our-work.html', pre: '', ogimg: 'assets/og-our-work.png',
+    lang: 'ar', dir: 'rtl', file: 'our-work.html', other: 'en/our-work.html', pre: '', ogimg: 'assets/og-our-work.png', ogalt: 'شعار بصيرة للمعاملات وعنوان «أعمالنا» مع نماذج مستندات وجدول أصناف مؤشَّر عليه: أنواع الأعمال التي نتولاها لأصحاب المنشآت والشركات',
     title: 'أعمالنا | بصيرة للمعاملات',
     desc: 'أنواع الأعمال التي نتولاها لأصحاب المنشآت: تسجيل أصناف المنيو، ملفات الأصناف، منيوهات ثنائية اللغة، العقود، السجل التجاري، الإدارة والشراكات.',
     wa: 'السلام عليكم، اطلعت على قسم أعمالكم وأرغب في الاستفسار عن خدمة.',
@@ -214,7 +214,7 @@ const T = {
     itemList: 'أعمال بصيرة للمعاملات',
   },
   en: {
-    lang: 'en', dir: 'ltr', file: 'en/our-work.html', other: 'our-work.html', pre: '../', ogimg: 'assets/og-our-work-en.png',
+    lang: 'en', dir: 'ltr', file: 'en/our-work.html', other: 'our-work.html', pre: '../', ogimg: 'assets/og-our-work-en.png', ogalt: 'Basira for Transactions logo with the heading “Our work” beside sample documents and a checked item sheet: the kinds of work we take on for business owners and companies',
     title: 'Our work | Basira for Transactions',
     desc: 'The kinds of work Basira takes on for business owners: menu item registration, item files, bilingual menus, contracts, commercial registration, partnerships.',
     wa: 'Hello, I read the “Our work” page on your website and would like to ask about a service.',
@@ -265,9 +265,11 @@ ${ICON}
 <meta property="og:image" content="${BASE}${t.ogimg}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(t.ogalt)}">
 <meta property="og:locale" content="${EN ? 'en_US' : 'ar_QA'}">
 <meta property="og:locale:alternate" content="${EN ? 'ar_QA' : 'en_US'}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image:alt" content="${esc(t.ogalt)}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@500;700&family=Tajawal:wght@400;500;700&display=swap">
