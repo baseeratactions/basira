@@ -1,0 +1,218 @@
+/* بصيرة: محفزات الزيارة والمتابعة (لوحة «تابع بصيرة»، «ركن بصيرة»، وأدوات صفحة tools.html).
+   كل الأصناف تبدأ بـ bh-. الألوان: زمردي #0e5e4a وذهبي #c9a24d، وتتبع وضع الموقع الفاتح والداكن من متغيرات style.css. */
+.bh{--bh-em:#0e5e4a;--bh-em2:#0a4a3a;--bh-em3:#07362b;--bh-gold:#c9a24d;--bh-gold-l:#f0d890;
+  --bh-surface:var(--surface,#fff);--bh-ink:var(--ink,#1f2a33);--bh-mute:var(--mute,#545f6a);--bh-line:var(--line,#e4e7ea);
+  --bh-soft:var(--chip,#eff1f3);--bh-acc:#0e5e4a;--bh-acc-ink:#fff;--bh-warn:#9a4a12;--bh-bad:#a23a22;
+  font-family:var(--body,'Tajawal','Segoe UI',Tahoma,sans-serif);color:var(--bh-ink);line-height:1.75;box-sizing:border-box}
+.bh *,.bh *::before,.bh *::after{box-sizing:border-box}
+.bh[data-bh="dark"]{--bh-acc:#7cc4ac;--bh-acc-ink:#0d1526;--bh-warn:#e0a35a;--bh-bad:#ee8a73}
+.bh[data-bh="dark"]{--bh-surface:#141f36;--bh-ink:#e8ecf5;--bh-mute:#9aa5bf;--bh-line:#26334f;--bh-soft:#1c2a47}
+.bh-wrap{max-width:1080px;margin:0 auto;padding-inline:16px}
+.bh[data-bh="dark"] .bh-wrap{max-width:1112px}
+.bh h2,.bh h3{font-family:var(--display,'Readex Pro','Tajawal',sans-serif);line-height:1.35;margin:0;text-wrap:balance}
+.bh p{margin:0}
+.bh a{color:inherit}
+.bh :focus-visible{outline:3px solid var(--bh-gold);outline-offset:2px;border-radius:8px}
+.bh-eyebrow{font-size:13.5px;font-weight:700;letter-spacing:.02em;color:var(--bh-acc)}
+.bh-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;font:inherit;font-weight:700;font-size:15px;
+  text-decoration:none;cursor:pointer;border:1.5px solid var(--bh-acc);background:var(--bh-acc);color:var(--bh-acc-ink);transition:transform .15s ease,box-shadow .15s ease}
+.bh-btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(7,54,43,.22)}
+.bh-btn.ghost{background:transparent;color:var(--bh-acc)}
+.bh-btn.sm{min-height:38px;padding:0 14px;font-size:14px}
+.bh-btn[disabled]{opacity:.55;cursor:not-allowed;transform:none;box-shadow:none}
+
+/* ---------- لوحة «تابع بصيرة» ---------- */
+.bh-follow{position:relative;margin-top:40px;color:#fff;overflow:hidden;
+  background:linear-gradient(135deg,var(--bh-em3) 0%,var(--bh-em2) 55%,var(--bh-em) 100%)}
+.bh-follow::before{content:"";position:absolute;inset:0;opacity:.07;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23f0d890' stroke-width='1.2'%3E%3Cpath d='M36 6l6.4 15.6L58 15l-6.6 15.6L66 36l-14.6 5.4L58 57l-15.6-6.6L36 66l-6.4-15.6L14 57l6.6-15.6L6 36l14.6-5.4L14 15l15.6 6.6z'/%3E%3C/g%3E%3C/svg%3E");background-size:72px 72px}
+.bh-follow::after{content:"";position:absolute;inset-inline:0;top:0;height:3px;background:linear-gradient(90deg,transparent,var(--bh-gold),transparent)}
+.bh-follow .bh-wrap{position:relative;padding-block:38px;display:grid;gap:22px}
+.bh-follow .bh-eyebrow{color:var(--bh-gold-l)}
+.bh-follow h2{font-size:clamp(22px,3.4vw,31px);color:#fff}
+.bh-follow .bh-lead{color:#d8ece5;max-width:62ch;font-size:16px}
+.bh-chan{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.bh-c{position:relative;display:flex;flex-direction:column;gap:10px;padding:18px;border-radius:20px 20px 14px 14px;background:rgba(255,255,255,.09);
+  border:1px solid rgba(240,216,144,.38);transition:transform .18s ease,background .18s ease}
+.bh-c:hover{transform:translateY(-3px);background:rgba(255,255,255,.14)}
+.bh-ch{display:flex;align-items:center;gap:12px}
+.bh-ico{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:var(--bh-gold-l);border:1.5px solid rgba(240,216,144,.7);background:rgba(7,54,43,.45)}
+.bh-ico svg{width:24px;height:24px}
+.bh-c b{font-family:var(--display,'Readex Pro','Tajawal',sans-serif);font-size:18px;color:#fff}
+.bh-c small{display:block;color:#cfe6dd;font-size:14px;line-height:1.55}
+.bh-c .bh-btn{background:var(--bh-gold);border-color:var(--bh-gold);color:#10231d;width:100%}
+.bh-follow:not(.compact) .bh-c .bh-btn{margin-top:auto}
+.bh-c .bh-btn:hover{box-shadow:0 8px 20px rgba(0,0,0,.28)}
+.bh-qrb{align-self:flex-start;font:inherit;font-size:13.5px;background:none;border:0;color:var(--bh-gold-l);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px 2px;min-height:36px;display:none}
+.bh-qr{display:none;align-items:center;gap:12px}
+.bh-qr svg{width:116px;height:116px;border-radius:10px;background:#fff;flex:none}
+.bh-qr span{font-size:13.5px;color:#cfe6dd;line-height:1.55}
+.bh-qr.on{display:flex}
+@media (hover:hover) and (pointer:fine) and (min-width:900px){.bh-qrb{display:inline-block}}
+.bh-foot{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:15px;color:#d8ece5}
+.bh-foot a,.bh-foot button{color:#fff;font:inherit;background:none;border:0;padding:6px 0;cursor:pointer;text-decoration:underline;text-underline-offset:4px;min-height:40px}
+/* نسخة مضغوطة لصفحات الخدمات والمقالات */
+.bh-follow.compact .bh-wrap{padding-block:20px;gap:12px}
+.bh-follow.compact .bh-lead,.bh-follow.compact .bh-c small,.bh-follow.compact .bh-qrb,.bh-follow.compact .bh-qr{display:none!important}
+.bh-follow.compact h2{font-size:19px}
+.bh-follow.compact .bh-chan{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.bh-follow.compact .bh-c{flex-direction:row;align-items:center;padding:10px 12px;gap:10px;border-radius:14px}
+.bh-follow.compact .bh-ico{width:36px;height:36px}.bh-follow.compact .bh-ico svg{width:19px;height:19px}
+.bh-follow.compact .bh-c .bh-btn:not(.bh-cover){display:none}
+.bh-follow.compact .bh-c a.bh-cover{display:block;position:absolute;inset:0;border-radius:inherit;background:transparent;border:0;padding:0;min-height:0;font-size:0;box-shadow:none;transform:none}
+.bh-follow.compact .bh-c a.bh-cover:focus-visible{outline:3px solid var(--bh-gold-l);outline-offset:-3px}
+.bh-follow.compact .bh-c b{font-size:16px}
+
+/* ---------- «ركن بصيرة» في الرئيسية ---------- */
+.bh-tease{padding:34px 0 8px}
+.bh-tease .bh-wrap{display:grid;gap:18px}
+.wrap .bh-tease .bh-wrap,.wrap>.bh-tease{padding-inline:0}
+.bh-thead h2{font-size:clamp(22px,3.2vw,30px)}
+.bh-thead p{color:var(--bh-mute);margin-top:6px;max-width:64ch}
+.bh-ret{display:flex;flex-wrap:wrap;gap:8px}
+.bh-chip{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;min-height:40px;border-radius:999px;font-size:14.5px;text-decoration:none;
+  background:var(--bh-soft);border:1px solid var(--bh-line);color:var(--bh-ink)}
+.bh-chip i{width:9px;height:9px;border-radius:50%;background:var(--bh-acc);flex:none}
+.bh-chip.warn i{background:var(--bh-warn)}.bh-chip.bad i{background:var(--bh-bad)}
+.bh-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.bh-tc{position:relative;display:flex;flex-direction:column;gap:6px;padding:18px 18px 16px;border-radius:22px 22px 14px 14px;background:var(--bh-surface);
+  border:1px solid var(--bh-line);text-decoration:none;color:var(--bh-ink);transition:transform .18s ease,box-shadow .18s ease;overflow:hidden}
+.bh-tc::before{content:"";position:absolute;inset-inline:0;top:0;height:4px;background:linear-gradient(90deg,var(--bh-gold),transparent 70%)}
+.bh-tc:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(10,20,40,.14)}
+.bh-tc .bh-ico{width:44px;height:44px;color:var(--bh-acc);border-color:var(--bh-acc);background:transparent}
+.bh-tc b{font-family:var(--display,'Readex Pro','Tajawal',sans-serif);font-size:18px;margin-top:4px}
+.bh-tc span{color:var(--bh-mute);font-size:14.5px;line-height:1.6}
+.bh-tc em{font-style:normal;color:var(--bh-acc);font-weight:700;font-size:14px;margin-top:auto;padding-top:6px}
+.bh-tip{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:16px;background:linear-gradient(135deg,rgba(201,162,77,.14),rgba(201,162,77,.04));border:1px dashed var(--bh-gold)}
+.bh-tip .bh-spark{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--bh-gold);color:#2a2008}
+.bh-tip .bh-spark svg{width:22px;height:22px}
+.bh-tip b{display:block;font-size:14px;color:var(--bh-acc);margin-bottom:2px}
+.bh-tip p{font-size:16px}
+.bh-all{justify-self:start;font-weight:700;color:var(--bh-acc);text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
+.bh-all:hover{text-decoration:underline}
+
+/* ---------- صفحة الأدوات ---------- */
+.bh-page{padding-bottom:10px}
+.bh-hero{position:relative;padding:40px 0 30px;background:linear-gradient(180deg,rgba(14,94,74,.09),transparent)}
+.bh-hero .bh-wrap{display:grid;gap:18px}
+.bh-hero h1{font-family:var(--display,'Readex Pro','Tajawal',sans-serif);font-size:clamp(28px,4.4vw,42px);line-height:1.3;margin:0}
+.bh-hero .bh-lead{color:var(--bh-mute);max-width:62ch;font-size:17px}
+.bh-crumbs{font-size:14px;color:var(--bh-mute)}
+.bh-crumbs a{color:var(--bh-acc)}
+.bh-toolnav{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:6px}
+.bh-toolnav a{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;border:1px solid var(--bh-line);background:var(--bh-surface);text-decoration:none;color:var(--bh-ink);min-height:64px}
+.bh-toolnav a:hover{border-color:var(--bh-acc)}
+.bh-toolnav .bh-ico{width:42px;height:42px;color:var(--bh-acc);border-color:var(--bh-acc);background:transparent}
+.bh-toolnav b{display:block;font-size:16px;font-family:var(--display,'Readex Pro','Tajawal',sans-serif)}
+.bh-toolnav small{color:var(--bh-mute);font-size:13.5px;line-height:1.45;display:block}
+.bh-tool{margin:28px 0;padding:26px 22px;border-radius:26px 26px 16px 16px;background:var(--bh-surface);border:1px solid var(--bh-line);position:relative;scroll-margin-top:84px}
+.bh-page :is(a,button,input,select,textarea,summary,.bh-res,.bh-sv){scroll-margin-top:90px}
+@media (max-width:700px){.bh-tool{scroll-margin-top:128px}.bh-page :is(a,button,input,select,textarea,summary,.bh-res,.bh-sv){scroll-margin-top:134px}}
+.bh-tool::before{content:"";position:absolute;inset-inline:22px;top:0;height:4px;border-radius:0 0 6px 6px;background:linear-gradient(90deg,var(--bh-gold),var(--bh-acc))}
+.bh-th{display:flex;gap:14px;align-items:flex-start;margin-bottom:18px}
+.bh-no{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--bh-acc);color:var(--bh-acc-ink);font-weight:800;font-size:19px;font-family:var(--display,'Readex Pro','Tajawal',sans-serif)}
+.bh-th h2{font-size:clamp(21px,3vw,27px)}
+.bh-th p{color:var(--bh-mute);margin-top:4px;max-width:64ch}
+.bh-pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:16px}
+.bh-pick label{display:grid;gap:6px;font-weight:700;font-size:14.5px}
+.bh select,.bh input[type=text],.bh input[type=search],.bh input[type=tel],.bh input[type=email]{font:inherit;font-size:16px;font-weight:400;min-height:46px;padding:8px 12px;border-radius:12px;border:1.5px solid var(--bh-line);background:var(--bh-surface);color:var(--bh-ink);width:100%}
+.bh select:focus,.bh input:focus{border-color:var(--bh-acc)}
+.bh-saved{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px;padding:12px 14px;border-radius:14px;background:var(--bh-soft)}
+.bh-saved b{font-size:14.5px}
+.bh-saved button{font:inherit;font-size:14px;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--bh-line);background:var(--bh-surface);color:var(--bh-ink);cursor:pointer}
+.bh-saved button:hover{border-color:var(--bh-acc)}
+.bh-saved button small{color:var(--bh-acc);font-weight:700;margin-inline-start:6px}
+.bh-empty{padding:16px;border:1.5px dashed var(--bh-line);border-radius:14px;color:var(--bh-mute)}
+.bh-sv{display:grid;gap:14px;padding:18px;border-radius:18px;border:1px solid var(--bh-line);background:var(--bh-soft)}
+.bh-sv h3{font-size:20px}
+.bh-sv .meta{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--bh-mute);font-size:14.5px}
+.bh-sv .meta b{color:var(--bh-ink)}
+.bh-prog{height:12px;border-radius:999px;background:var(--bh-line);overflow:hidden}
+.bh-prog span{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--bh-acc),var(--bh-gold));transition:width .35s ease}
+.bh-pt{font-size:15px;color:var(--bh-mute)}.bh-pt b{color:var(--bh-ink);font-size:18px}
+.bh-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.bh-ck{display:flex;flex-direction:row;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--bh-surface);border:1.5px solid var(--bh-line);cursor:pointer;min-height:52px}
+.bh-ck input{position:absolute;opacity:0;width:1px;height:1px}
+.bh-box{flex:none;width:26px;height:26px;border-radius:8px;border:2px solid var(--bh-mute);display:grid;place-items:center;margin-top:1px;transition:background .15s ease,border-color .15s ease}
+.bh-box svg{width:16px;height:16px;opacity:0;transform:scale(.6);transition:opacity .15s ease,transform .15s ease;color:#fff}
+.bh-ck input:checked+.bh-box{background:var(--bh-acc);border-color:var(--bh-acc)}
+.bh-ck input:checked+.bh-box svg{opacity:1;transform:scale(1);color:var(--bh-acc-ink)}
+.bh-ck input:checked~span:last-child{color:var(--bh-mute);text-decoration:line-through;text-decoration-color:rgba(127,127,127,.6)}
+.bh-ck input:focus-visible+.bh-box{outline:3px solid var(--bh-gold);outline-offset:2px}
+.bh-ck:has(input:checked){border-color:var(--bh-acc)}
+.bh-note{font-size:14.5px;color:var(--bh-mute);padding:10px 14px;border-inline-start:4px solid var(--bh-gold);background:rgba(201,162,77,.1);border-radius:6px 12px 12px 6px}
+.bh-acts{display:flex;flex-wrap:wrap;gap:8px}
+.bh-done{display:flex;gap:14px;align-items:center;padding:16px 18px;border-radius:16px;background:linear-gradient(135deg,var(--bh-em2),var(--bh-em));color:#fff}
+.bh-done .bh-ico{width:44px;height:44px}
+.bh-done b{display:block;font-size:17px;font-family:var(--display,'Readex Pro','Tajawal',sans-serif)}
+.bh-done span{color:#d8ece5;font-size:14.5px}
+.bh-thanks{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding:12px 16px;border-radius:14px;border:1px dashed var(--bh-gold);background:rgba(201,162,77,.08);font-size:15px}
+.bh-thanks .bh-btn{min-height:38px;font-size:14px;padding:0 14px}
+
+/* اختبار الجاهزية */
+#readyForm{display:block}
+.bh-qs{display:grid;gap:12px}
+.bh-q{margin:0;padding:14px 16px;border-radius:16px;border:1.5px solid var(--bh-line);background:var(--bh-surface);min-width:0}
+.bh-q legend{float:inline-start;width:100%;padding:0;margin:0 0 8px;font-weight:700;font-size:16px;max-width:100%}
+.bh-q legend+*{clear:both}
+.bh-q legend span{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--bh-soft);color:var(--bh-acc);font-size:13px;font-weight:800;margin-inline-end:8px}
+.bh-opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.bh-opts label{position:relative}
+.bh-opts input{position:absolute;opacity:0;width:1px;height:1px}
+.bh-opts span{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--bh-line);cursor:pointer;font-size:15px;background:var(--bh-surface);transition:background .15s,border-color .15s}
+.bh-opts input:checked+span{background:var(--bh-acc);border-color:var(--bh-acc);color:var(--bh-acc-ink);font-weight:700}
+.bh-opts input:focus-visible+span{outline:3px solid var(--bh-gold);outline-offset:2px}
+.bh-meter{font-size:14.5px;color:var(--bh-mute);display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.bh-res{display:grid;gap:16px;margin-top:20px;padding:20px;border-radius:20px;background:var(--bh-soft);border:1px solid var(--bh-line)}
+.bh-gauge{display:flex;flex-wrap:wrap;gap:18px;align-items:center}
+.bh-gauge svg{width:132px;height:132px;flex:none}
+.bh-gauge .g-bg{stroke:var(--bh-line)}.bh-gauge .g-fg{stroke:var(--bh-acc);transition:stroke-dashoffset .8s ease}
+.bh-gauge.mid .g-fg{stroke:var(--bh-gold)}.bh-gauge.low .g-fg{stroke:var(--bh-warn)}
+.bh-gauge text{fill:var(--bh-ink);font-family:var(--display,'Readex Pro','Tajawal',sans-serif);font-weight:800}
+.bh-gauge h3{font-size:22px}.bh-gauge p{color:var(--bh-mute);max-width:52ch;margin-top:4px}
+.bh-trend{font-size:14.5px;color:var(--bh-acc);font-weight:700;margin-top:6px}
+.bh-steps{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:s}
+.bh-steps li{counter-increment:s;display:grid;gap:6px;padding:14px 16px 14px 14px;border-radius:14px;background:var(--bh-surface);border:1px solid var(--bh-line);border-inline-start:5px solid var(--bh-gold)}
+.bh-steps li.lo{border-inline-start-color:var(--bh-warn)}
+.bh-steps b{font-size:15.5px;display:flex;align-items:center;gap:10px}.bh-steps b::before{content:counter(s);flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--bh-acc);color:var(--bh-acc-ink);font-size:13px;font-weight:800}
+.bh-steps p{font-size:14.5px;color:var(--bh-mute)}
+.bh-steps .bh-acts .bh-btn{min-height:36px;font-size:13.5px;padding:0 12px}
+.bh-lead-box{display:grid;gap:10px;padding:14px 16px;border-radius:14px;background:var(--bh-surface);border:1px dashed var(--bh-acc)}
+.bh-lead-box form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:10px;align-items:end}
+.bh-lead-box label{display:grid;gap:5px;font-weight:700;font-size:14px}
+.bh-lead-box .full{grid-column:1/-1}
+.bh-agree{display:flex!important;flex-direction:row!important;gap:10px;align-items:flex-start;font-weight:400!important;font-size:14px!important}
+.bh-agree input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--bh-acc)}
+.bh-hp{position:absolute!important;inset-inline-start:-9999px;width:1px;height:1px;opacity:0}
+.bh-out{font-size:15px;min-height:0}.bh-out.ok{color:var(--bh-acc);font-weight:700}.bh-out.bad{color:var(--bh-bad);font-weight:700}
+.bh select{text-overflow:ellipsis}
+#clearOut{display:block;margin-top:6px}#clearOut:empty{display:none}
+.bh-out:empty{position:absolute;width:1px;height:1px;margin:0;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0)}
+.bh-fine{font-size:13.5px;color:var(--bh-mute)}
+.bh-more{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.bh-more .bh-tc{min-height:130px}
+.bh-tipbox{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.bh-tipbox .bh-tip{flex:1 1 320px}
+@media (max-width:560px){
+  .bh-tc{display:grid;grid-template-columns:auto 1fr;column-gap:14px;row-gap:2px;align-items:center;padding:14px}
+  .bh-tc .bh-ico{grid-row:1/4;align-self:start}
+  .bh-tc b{margin-top:0;font-size:17px}.bh-tc em{display:none}.bh-tc span{font-size:14px;line-height:1.55}
+  .bh-tool{padding:20px 14px;border-radius:22px 22px 14px 14px}.bh-th{gap:10px}.bh-no{width:38px;height:38px;font-size:17px}.bh-follow .bh-wrap{padding-block:30px}}
+@media (prefers-reduced-motion:reduce){.bh *{transition:none!important;animation:none!important}}
+@media print{
+  body.bh-printing>*:not(main),body.bh-printing .bh-follow,body.bh-printing .bh-hero,body.bh-printing .bh-more,body.bh-printing .bh-tool:not(.bh-pr),body.bh-printing .bh-acts,body.bh-printing .bh-saved,body.bh-printing .bh-pick,body.bh-printing .bh-thanks,body.bh-printing .bh-lead-box,body.bh-printing .wa-fab,body.bh-printing .pwa-card,body.bh-printing .bh-th p,body.bh-printing section[aria-labelledby=moreH],body.bh-printing .bh-tipbox,body.bh-printing .bh-toolnav{display:none!important}
+  body.bh-printing .bh-tool{border:0;box-shadow:none;margin:0;padding:0}
+  body.bh-printing #readyForm,body.bh-printing #readyMeter,body.bh-printing .bh-noprint{display:none!important}
+  body.bh-printing .bh-pr::before{content:attr(data-brand);position:static;display:block;height:auto;inset:auto;background:none;border-radius:0;font-weight:700;font-size:13px;color:#000;margin:0 0 10px}
+  body.bh-printing .bh-pr .bh-th{display:flex!important}
+  body.bh-printing .bh-pr .bh-no{display:none!important}
+  body.bh-printing .bh-done{background:none!important;color:#000!important;border:1px solid #000}
+  body.bh-printing .bh-done b,body.bh-printing .bh-done span{color:#000!important}
+  body.bh-printing .bh-done .bh-ico{display:none!important}
+  body.bh-printing .bh-ck input:checked+.bh-box{background:none!important;border-color:#000!important}
+  body.bh-printing .bh-ck input:checked+.bh-box svg{color:#000!important;opacity:1!important}
+  body.bh-printing .bh-ck input:checked~span:last-child{color:#000!important;text-decoration:none!important}
+  .bh-follow,.bh-tease{display:none!important}
+}
+/* أهداف لمس مريحة (44px) على الجوال؛ آخر الملف ليغلب ما قبله */
+@media (max-width:700px),(pointer:coarse){.bh-foot a,.bh-foot button,.bh-all,.bh-chip,.bh-qrb,.bh-btn.sm,.bh-thanks .bh-btn,.bh-saved button,.bh-steps .bh-acts .bh-btn{min-height:44px}}

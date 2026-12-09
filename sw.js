@@ -1,9 +1,11 @@
 // بصيرة: عامل الخدمة لتطبيق الكمبيوتر والجوال.
 // الشبكة أولاً دائماً؛ النسخة المحفوظة تُستخدم فقط عند انقطاع الإنترنت. لا يخزّن أي طلب إلى الخادم ولا بيانات العملاء،
 // ولا يتدخل في لوحة الديوان.
-const CACHE = 'basira-v20261204b';
+const CACHE = 'basira-v20261206a';
 const CORE = ['./', 'index.html', 'portal.html', 'login.html', 'about.html', 'privacy.html', 'legal.html', '404.html',
   'en/index.html', 'en/portal.html', 'en/login.html', 'en/about.html',
+  'tools.html', 'en/tools.html', 'assets/tools.js', 'assets/hooks.js', 'assets/hooks.css', 'assets/catalog.js', 'assets/data.js', 'assets/details.js',
+  'assets/sitetext.js', 'assets/theme.js', 'assets/lang.js', 'assets/who.js', 'assets/config.js',
   'site.webmanifest', 'assets/style.css', 'assets/icon-192.png', 'assets/icon-512.png', 'assets/apple-touch-icon.png'];
 const BASE = new URL('./', self.location).pathname;
 function mine(url) {

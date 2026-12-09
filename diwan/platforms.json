@@ -81,6 +81,18 @@
       "config": "assets/config.js"
     },
     {
+      "id": "marqab-v3",
+      "repo": "munjiz-qa/munjiz-qa.github.io",
+      "path": "marqab-v3",
+      "name": "مرقب - الإصدار 3",
+      "kind": "الذكاء المؤسسي والاستشراف ودعم القرار، نسخة مفتوحة",
+      "site": "https://munjiz-qa.github.io/marqab-v3/",
+      "icon": "assets/icon.svg",
+      "color": "#0a3740",
+      "admin": "",
+      "config": "assets/config.js"
+    },
+    {
       "id": "khabar",
       "repo": "munjiz-qa/munjiz-qa.github.io",
       "path": "abdo-news",
