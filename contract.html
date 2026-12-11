@@ -38,10 +38,10 @@
       <label><span data-en="Expected duration (working days)">المدة التقديرية (أيام عمل)</span><input name="days" type="number" min="1" max="720" inputmode="numeric"></label>
     </fieldset>
     <fieldset><legend data-en="Client (second party)">بيانات العميل (الطرف الثاني)</legend>
-      <label class="wide"><span data-en="Company name as in the commercial registration">اسم الشركة كما في السجل التجاري</span><input name="cName" maxlength="160" required></label>
+      <label class="wide"><span data-en="Company name as in the commercial registration">اسم الشركة كما في السجل التجاري</span><input name="cName" autocomplete="organization" maxlength="160" required></label>
       <label><span data-en="Commercial registration no.">رقم السجل التجاري</span><input name="cCr" dir="ltr" maxlength="40"></label>
       <label><span data-en="Establishment card no.">رقم بطاقة المنشأة</span><input name="cEst" dir="ltr" maxlength="40"></label>
-      <label class="wide"><span data-en="Address">العنوان</span><input name="cAddr" maxlength="200"></label>
+      <label class="wide"><span data-en="Address">العنوان</span><input name="cAddr" autocomplete="street-address" maxlength="200"></label>
       <label><span data-en="Authorised representative">اسم الممثل المفوض بالتوقيع</span><input name="cRep" maxlength="120"></label>
       <label><span data-en="Capacity / title">صفته</span><input name="cRepTitle" maxlength="80"></label>
       <label><span data-en="Representative QID / passport no.">رقم البطاقة الشخصية أو الجواز للممثل</span><input name="cQid" dir="ltr" maxlength="40"></label>
@@ -50,7 +50,7 @@
     </fieldset>
 
     <fieldset><legend data-en="Contact person and item requirements">المسؤول عن التواصل ومتطلبات الأصناف</legend>
-      <label><span data-en="Contact person name">اسم المسؤول عن التواصل</span><input name="kName" maxlength="120"></label>
+      <label><span data-en="Contact person name">اسم المسؤول عن التواصل</span><input name="kName" autocomplete="name" maxlength="120"></label>
       <label><span data-en="Contact person mobile">جوال المسؤول عن التواصل</span><input name="kPhone" dir="ltr" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="+974 XXXX XXXX"></label>
       <label><span data-en="Contact person email">بريد المسؤول عن التواصل</span><input name="kEmail" dir="ltr" type="email" autocomplete="email" maxlength="120"></label>
       <label><span data-en="Phone of the person in charge of the autobook or work card">هاتف المسؤول عن الأوتوب أو بطاقة العمل</span><input name="rOtob" dir="ltr" inputmode="tel" maxlength="20" placeholder="+974 XXXX XXXX"></label>
@@ -76,7 +76,7 @@
 
     <fieldset class="accept"><legend data-en="Client acceptance">موافقة العميل</legend>
       <label class="chk wide"><input type="checkbox" id="agree"> <span data-en="I have read the contract and its annex in full and agree to them on behalf of the company named above.">قرأت العقد وملحقه كاملين، وأوافق عليهما نيابة عن الشركة المذكورة أعلاه.</span></label>
-      <label class="wide"><span data-en="Full name of the person agreeing">الاسم الكامل للموافق</span><input id="agreeName" maxlength="120"></label>
+      <label class="wide"><span data-en="Full name of the person agreeing">الاسم الكامل للموافق</span><input id="agreeName" autocomplete="name" maxlength="120"></label>
     </fieldset>
 
     <div class="actions">
