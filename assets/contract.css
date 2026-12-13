@@ -7,6 +7,7 @@
 .ctform legend{font-weight:700;padding:0 6px;color:var(--pri)}
 .ctform label{display:flex;flex-direction:column;gap:4px;font-size:14.5px;min-width:0}
 .ctform label.chk{flex-direction:row;align-items:flex-start;gap:8px}
+.ctform label.chk input{width:22px;height:22px;min-width:22px;padding:0;margin-top:2px;flex:none;cursor:pointer}
 .ctform .wide{grid-column:1/-1}
 .ctform input,.ctform select,.ctform textarea{font:inherit;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%;min-width:0}
 .ctform input[type=checkbox]{width:auto;margin-top:5px}

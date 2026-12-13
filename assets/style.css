@@ -285,7 +285,7 @@ html[dir="ltr"] th,html[dir="ltr"] td{text-align:left}
 .facts2>div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .facts2 b{display:block;font-size:14px;color:var(--mute);font-weight:500}.facts2 span{font-weight:700}
 .agree{display:flex!important;flex-direction:row!important;flex-wrap:wrap;align-items:flex-start;gap:8px;font-size:14.5px}
-.agree input{width:18px;height:18px;margin-top:4px;flex:none;padding:0}
+.agree input{width:22px;height:22px;min-width:22px;margin-top:2px;flex:none;padding:0;cursor:pointer}
 .agree .err{flex-basis:100%}
 .agree .agt{flex:1;min-width:0}
 #estimate a.mute{text-align:center}
