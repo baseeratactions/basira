@@ -73,3 +73,5 @@ footer .grow-links a{font-weight:700}
 .grow .lgpanel.st{background:transparent;border-style:dashed}
 .grow .lgico{font-size:30px;line-height:1}
 .grow .lgpanel .cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+footer .grow-links a{display:inline-flex;align-items:center;min-height:26px}
+footer .gt-std,footer .gt-map{display:inline-flex;align-items:center;min-height:26px}

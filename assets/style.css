@@ -730,3 +730,6 @@ footer .wrap.logins{display:flex;flex-direction:row;flex-wrap:wrap;justify-conte
 .loctxt b{font-size:18px}.locsub{color:var(--mute);font-size:14px}
 .locmap{width:100%;min-height:280px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
 @media(max-width:720px){.locbox{grid-template-columns:1fr}.locmap{min-height:240px}}
+/* footer link targets (WCAG 2.5.8): at least 24px tall */
+footer span>a,footer .logins b>a{display:inline-block;padding-block:3px}
+footer .fcol a{min-width:24px;justify-content:center}
