@@ -6,6 +6,8 @@ const D=window.DETAILS||{};
 const AVG=70;
 const fmt=n=>n.toLocaleString('en-US');
 const $=id=>document.getElementById(id);
+// link each error message to its field (aria-invalid + aria-describedby) and move focus to the first field that needs fixing
+function markErr(pairs){let first=null;pairs.forEach(([f,e])=>{const fe=$(f),ee=$(e);if(!fe||!ee)return;const bad=!!ee.textContent.trim();if(bad)fe.setAttribute('aria-invalid','true');else fe.removeAttribute('aria-invalid');const d=(fe.getAttribute('aria-describedby')||'').split(' ').filter(x=>x&&x!==e);if(bad)d.push(e);if(d.length)fe.setAttribute('aria-describedby',d.join(' '));else fe.removeAttribute('aria-describedby');if(bad&&!first)first=fe});if(first)first.focus();return !first}
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const T=EN?{
   cur:'QAR',all:'All authorities',core:'In packages',add:'Add',added:'Added ✓',addA:'Add ',rmA:'Remove ',
@@ -281,6 +283,7 @@ $('f').addEventListener('submit',async e=>{e.preventDefault();
   const emOk=!em||/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em);$('eMail').textContent=emOk?'':T.eMail;if(!emOk)ok=false;
   $('eSvc').textContent=sv?'':T.eSvc;if(!sv)ok=false;
   const agree=!$('fOk')||$('fOk').checked;$('eOk')&&($('eOk').textContent=agree?'':T.eOk);if(!agree)ok=false;
+  markErr([['fSvc','eSvc'],['fName','eName'],['fPhone','ePhone'],['fMail','eMail'],['fOk','eOk']]);
   if(!ok)return;
   const via=$('fVia')?$('fVia').value:'';
   // the preferred day and time to be contacted, as 28-10-2026 مساءً (4 – 8)
@@ -351,6 +354,7 @@ if(reg){// the sign-up window never blocks browsing: Esc or «Not now» closes i
     const phOk=/^(\+?974)?[3567]\d{7}$/.test(ph);$('erPhone').textContent=phOk?'':T.ePhone;if(!phOk)ok=false;
     const emOk=!em||/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em);$('erMail').textContent=emOk?'':T.eMail;if(!emOk)ok=false;
     $('erOk').textContent=$('rOk').checked?'':T.eOk;if(!$('rOk').checked)ok=false;
+    markErr([['rName','erName'],['rPhone','erPhone'],['rMail','erMail'],['rOk','erOk']]);
     if(!ok)return;
     const changed=!REG||REG.phone!==ph;REG={name:n,phone:ph,email:em,company:co,legal:'1.0',at:new Date().toISOString()};
     try{localStorage.setItem(REG_KEY,JSON.stringify(REG))}catch(err){}
