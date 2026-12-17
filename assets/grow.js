@@ -52,7 +52,7 @@ function forms(){document.querySelectorAll('form[data-grow]').forEach((form,i)=>
     const name=v('name').slice(0,120),phone=v('phone').replace(/[\s-]/g,'').slice(0,20);
     const say=(m,ok)=>{out.textContent=m;out.className='gf-out '+(ok?'ok':'bad')};
     form.querySelectorAll('[aria-invalid]').forEach(x=>{x.removeAttribute('aria-invalid');if(x.getAttribute('aria-describedby')===out.id)x.removeAttribute('aria-describedby')});
-    const bad=(n,m)=>{const x=form.elements[n];say(m);if(x){x.setAttribute('aria-invalid','true');if(!x.getAttribute('aria-describedby'))x.setAttribute('aria-describedby',out.id);x.focus()}};
+    const bad=(n,m)=>{const x=form.elements[n];say(m);if(x){x.setAttribute('aria-invalid','true');if(!x.getAttribute('aria-describedby'))x.setAttribute('aria-describedby',out.id);x.focus({preventScroll:true});x.scrollIntoView({block:'center'})}};
     if(name.length<2)return bad('name',t('اكتب الاسم من فضلك.','Please enter your name.'));
     if(!/^(\+?974)?[3567]\d{7}$/.test(phone))return bad('phone',t('اكتب رقم جوال قطري صحيح من 8 أرقام.','Please enter a valid 8-digit Qatar mobile number.'));
     if(form.elements.ok&&!v('ok'))return bad('ok',t('يرجى الموافقة على سياسة الخصوصية.','Please agree to the privacy policy.'));
