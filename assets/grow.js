@@ -44,15 +44,18 @@ function footer(){const f=document.querySelector('footer');if(!f||f.querySelecto
   f.appendChild(w)}
 
 // 3) forms on the new pages: sent to the office system, or prepared as a WhatsApp message when the system is unreachable
-function forms(){document.querySelectorAll('form[data-grow]').forEach(form=>{
+function forms(){document.querySelectorAll('form[data-grow]').forEach((form,i)=>{
+  {const o=form.querySelector('.gf-out');if(o&&!o.id)o.id='gfOut'+i}
   form.addEventListener('submit',async ev=>{ev.preventDefault();
     const out=form.querySelector('.gf-out'),btn=form.querySelector('button[type=submit]');
     const v=n=>{const x=form.elements[n];return x?String(x.type==='checkbox'?(x.checked?'1':''):x.value).trim():''};
     const name=v('name').slice(0,120),phone=v('phone').replace(/[\s-]/g,'').slice(0,20);
     const say=(m,ok)=>{out.textContent=m;out.className='gf-out '+(ok?'ok':'bad')};
-    if(name.length<2)return say(t('اكتب الاسم من فضلك.','Please enter your name.'));
-    if(!/^(\+?974)?[3567]\d{7}$/.test(phone))return say(t('اكتب رقم جوال قطري صحيح من 8 أرقام.','Please enter a valid 8-digit Qatar mobile number.'));
-    if(form.elements.ok&&!v('ok'))return say(t('يرجى الموافقة على سياسة الخصوصية.','Please agree to the privacy policy.'));
+    form.querySelectorAll('[aria-invalid]').forEach(x=>{x.removeAttribute('aria-invalid');if(x.getAttribute('aria-describedby')===out.id)x.removeAttribute('aria-describedby')});
+    const bad=(n,m)=>{const x=form.elements[n];say(m);if(x){x.setAttribute('aria-invalid','true');if(!x.getAttribute('aria-describedby'))x.setAttribute('aria-describedby',out.id);x.focus({preventScroll:true});x.scrollIntoView({block:'center'})}};
+    if(name.length<2)return bad('name',t('اكتب الاسم من فضلك.','Please enter your name.'));
+    if(!/^(\+?974)?[3567]\d{7}$/.test(phone))return bad('phone',t('اكتب رقم جوال قطري صحيح من 8 أرقام.','Please enter a valid 8-digit Qatar mobile number.'));
+    if(form.elements.ok&&!v('ok'))return bad('ok',t('يرجى الموافقة على سياسة الخصوصية.','Please agree to the privacy policy.'));
     const kind=form.dataset.grow,K=(GROW.kinds||{})[kind]||{ar:kind,en:kind};
     const lines=[...form.querySelectorAll('[data-l]')].map(x=>{const val=x.type==='checkbox'?(x.checked?t('نعم','Yes'):''):String(x.value||'').trim();return val?x.dataset.l+': '+val.slice(0,400):''}).filter(Boolean);
     const calc=form.dataset.calc&&document.getElementById(form.dataset.calc);if(calc&&calc.dataset.summary)lines.push(calc.dataset.summary);

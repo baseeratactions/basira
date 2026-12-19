@@ -99,7 +99,13 @@ fetch((EN?'../':'')+'data/news.json?d='+PRday,{cache:'no-cache'}).then(r=>r.ok?r
     if(x.source||x.date)li.append(el('small','mute',[x.source,x.date].filter(Boolean).join(' · ').slice(0,80)));return li}));
   const link=x=>{const a=el('a',null,String(x.title).slice(0,180));a.href=safe(x.link);a.target='_blank';a.rel='noopener noreferrer nofollow';return a};
   let i=0;const show=()=>{const x=list[i%list.length];tkLine.replaceChildren(link(x));if(x.source)tkLine.append(el('small','mute',' · '+String(x.source).slice(0,40)));tkLine.classList.remove('in');void tkLine.offsetWidth;tkLine.classList.add('in');i++};
-  show();tkAll.hidden=false;if(list.length>1&&!matchMedia('(prefers-reduced-motion: reduce)').matches){let t=setInterval(show,6000);ticker.onmouseenter=()=>clearInterval(t);ticker.onmouseleave=()=>{clearInterval(t);t=setInterval(show,6000)}}
+  show();tkAll.hidden=false;if(list.length>1&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    // rotation stops while hovered, while anything inside has keyboard focus, or when paused with the button (WCAG 2.2.2)
+    let t=0,paused=false,hov=false,foc=false;const run=()=>{clearInterval(t);t=0;if(!paused&&!hov&&!foc)t=setInterval(show,6000)};
+    const tkP=el('button','tk-all tk-pause');tkP.type='button';const lab=()=>{tkP.textContent=paused?L('تشغيل','Play'):L('إيقاف','Pause');tkP.setAttribute('aria-label',paused?L('متابعة تدوير الأخبار','Resume news rotation'):L('إيقاف تدوير الأخبار','Pause news rotation'))};lab();
+    tkP.onclick=()=>{paused=!paused;lab();run()};ticker.insertBefore(tkP,tkAll);
+    ticker.onmouseenter=()=>{hov=true;run()};ticker.onmouseleave=()=>{hov=false;run()};
+    ticker.addEventListener('focusin',()=>{foc=true;run()});ticker.addEventListener('focusout',e=>{if(!ticker.contains(e.relatedTarget)){foc=false;run()}});run()}
   if(j.updated&&!isNaN(new Date(j.updated)))nMeta.textContent=L('آخر تحديث: ','Updated: ')+stamp(j.updated)+L(' · المصدر: أخبار Google',' · Source: Google News');
 }).catch(()=>{ticker.hidden=true});
 

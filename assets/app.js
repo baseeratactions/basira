@@ -288,8 +288,8 @@ $('f').addEventListener('submit',async e=>{e.preventDefault();
   const via=$('fVia')?$('fVia').value:'';
   // the preferred day and time to be contacted, as 28-10-2026 مساءً (4 – 8)
   const day=$('fDay')&&$('fDay').value,slot=$('fSlot')&&$('fSlot').value,when=[day?day.split('-').reverse().join('-'):'',slot].filter(Boolean).join(' ');const plan=fPlan.value?fPlan.options[fPlan.selectedIndex].text:'',typeTxt=fType.options[fType.selectedIndex].text;
-  const msg=`${T.msgHead}\n${T.lName}: ${n}\n${REG&&REG.company?T.co+': '+REG.company+'\n':''}${T.lPhone}: ${ph}\n${em?T.lMail+': '+em+'\n':''}${T.lType}: ${typeTxt}\n${via?T.lVia+': '+via+'\n':''}${when?T.lWhen+': '+when+'\n':''}${plan?T.lPlan+': '+plan+'\n':''}${T.lSvc}:\n${sv}`;
-  const Q=buildQuote({n,ph,em,typeTxt,plan,via:via+(when?' · '+when:''),sv,co:(REG&&REG.company)||''});const full=msg+'\n\n'+Q.text;
+  const msg=`${T.msgHead}\n${T.lName}: ${n}\n${REG&&REG.company?T.co+': '+REG.company+'\n':''}${T.lPhone}: ${ph}\n${em?T.lMail+': '+em+'\n':''}${T.lType}: ${typeTxt}\n${via?T.lVia+': '+via+'\n':''}${when?T.lWhen+': \u200E'+when+'\n':''}${plan?T.lPlan+': '+plan+'\n':''}${T.lSvc}:\n${sv}`;
+  const Q=buildQuote({n,ph,em,typeTxt,plan,via:via+(when?' · \u200E'+when:''),sv,co:(REG&&REG.company)||''});const full=msg+'\n\n'+Q.text;
   window.BTRACK&&BTRACK('quote',{services:cart.size||1});
   $('qdoc').innerHTML=Q.html;LASTQ=Q.pdf;$('out').textContent=full;$('sendWa').href=`https://wa.me/${WA}?text=`+encodeURIComponent(full);
   $('sendMail').href=`mailto:${CFG.EMAIL||'baseeratactions@gmail.com'}?${em?'cc='+encodeURIComponent(em)+'&':''}subject=${encodeURIComponent(T.q.subj+' '+Q.no+' - '+n)}&body=${encodeURIComponent(full)}`;
@@ -310,7 +310,7 @@ function buildQuote(c){const d=new Date(),pad=x=>String(x).padStart(2,'0');
   c.sv.split('\n').map(x=>x.trim()).filter(Boolean).forEach(line=>{const m=line.match(/\(([A-Z]{2}-\d{2})\)(?:\s*×\s*(\d+))?/);const s=m&&byCode[m[1]];
     if(!s){custom.push(line);return}const q=Math.max(1,parseInt(m[2])||1);sum+=s.p*q;if(s.from)from=true;rows.push({s,q})});
   const cur=T.cur;
-  const html=`<div class="qhead"><div class="qbrand">${LOGO}<div><b>${T.q.title}</b><span>${EN?'Basira for Transactions LLC':'بصيرة للمعاملات ذ.م.م'} · <span dir="ltr">${esc(CFG.PHONE||'+974 7223 2609')}</span> · ${esc(CFG.EMAIL||'baseeratactions@gmail.com')}</span></div></div><div class="num">${T.q.no}: ${no}<br>${T.q.date}: ${date}</div></div>
+  const html=`<div class="qhead"><div class="qbrand">${LOGO}<div><b>${T.q.title}</b><span>${EN?'Basira for Transactions LLC':'بصيرة للمعاملات ذ.م.م'} · <span dir="ltr">${esc(CFG.PHONE||'+974 7223 2609')}</span> · ${esc(CFG.EMAIL||'baseeratactions@gmail.com')}</span></div></div><div class="num">${T.q.no}: ${no}<br>${T.q.date}: <bdi dir="ltr">${date}</bdi></div></div>
    <p><b>${T.q.client}:</b> ${esc(c.n)}${c.co?' · '+T.co+': '+esc(c.co):''} · <span dir="ltr">${esc(c.ph)}</span>${c.em?' · '+esc(c.em):''} · ${esc(c.typeTxt)}${c.plan?' · '+esc(c.plan):''}${c.via?' · '+T.lVia+': '+esc(c.via):''}</p>
    ${rows.length?`<div class="ptable"><table><thead><tr><th>${T.q.svc}</th><th>${T.q.qty}</th><th>${T.q.fee}</th><th>${T.q.total}</th></tr></thead><tbody>${rows.map(({s,q})=>`<tr><td>${esc(s.n)} <span class="code">${s.c}</span></td><td class="num">${q}</td><td class="num">${s.from?T.from+' ':''}${fmt(s.p)}</td><td class="num">${fmt(s.p*q)}</td></tr>`).join('')}</tbody><tfoot><tr><td colspan="3"><b>${T.q.sum}</b></td><td class="num"><b>${from?T.from+' ':''}${fmt(sum)} ${cur}</b></td></tr></tfoot></table></div>`:''}
    ${custom.length?`<p><b>${T.q.custom}:</b><br>${custom.map(esc).join('<br>')}</p>`:''}
