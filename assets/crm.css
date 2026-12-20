@@ -257,3 +257,6 @@ dialog.bqdlg{max-width:min(860px,calc(100vw - 24px))}
 table.fin tr.h td,table.fin tr.h th{color:var(--ink)}
 #rpOut .panel{overflow-x:auto}
 @media (max-width:520px){.cols{gap:3px}.cols>.col{min-width:0}.cols .col small{font-size:10px}.cols .col:nth-last-child(even) small{visibility:hidden}}
+
+/* mobile numbers stay on one line in tables and cards */
+.tel{white-space:nowrap}

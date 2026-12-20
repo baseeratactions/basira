@@ -288,8 +288,8 @@ $('f').addEventListener('submit',async e=>{e.preventDefault();
   const via=$('fVia')?$('fVia').value:'';
   // the preferred day and time to be contacted, as 28-10-2026 مساءً (4 – 8)
   const day=$('fDay')&&$('fDay').value,slot=$('fSlot')&&$('fSlot').value,when=[day?day.split('-').reverse().join('-'):'',slot].filter(Boolean).join(' ');const plan=fPlan.value?fPlan.options[fPlan.selectedIndex].text:'',typeTxt=fType.options[fType.selectedIndex].text;
-  const msg=`${T.msgHead}\n${T.lName}: ${n}\n${REG&&REG.company?T.co+': '+REG.company+'\n':''}${T.lPhone}: ${ph}\n${em?T.lMail+': '+em+'\n':''}${T.lType}: ${typeTxt}\n${via?T.lVia+': '+via+'\n':''}${when?T.lWhen+': \u200E'+when+'\n':''}${plan?T.lPlan+': '+plan+'\n':''}${T.lSvc}:\n${sv}`;
-  const Q=buildQuote({n,ph,em,typeTxt,plan,via:via+(when?' · \u200E'+when:''),sv,co:(REG&&REG.company)||''});const full=msg+'\n\n'+Q.text;
+  const msg=`${T.msgHead}\n${T.lName}: ${n}\n${REG&&REG.company?T.co+': '+REG.company+'\n':''}${T.lPhone}: ${qaPhone(ph)?'\u2066'+qaPhone(ph)+'\u2069':ph}\n${em?T.lMail+': '+em+'\n':''}${T.lType}: ${typeTxt}\n${via?T.lVia+': '+via+'\n':''}${when?T.lWhen+': \u200E'+when+'\n':''}${plan?T.lPlan+': '+plan+'\n':''}${T.lSvc}:\n${sv}`;
+  const Q=buildQuote({n,ph:qaPhone(ph),em,typeTxt,plan,via:via+(when?' · \u200E'+when:''),sv,co:(REG&&REG.company)||''});const full=msg+'\n\n'+Q.text;
   window.BTRACK&&BTRACK('quote',{services:cart.size||1});
   $('qdoc').innerHTML=Q.html;LASTQ=Q.pdf;$('out').textContent=full;$('sendWa').href=`https://wa.me/${WA}?text=`+encodeURIComponent(full);
   $('sendMail').href=`mailto:${CFG.EMAIL||'baseeratactions@gmail.com'}?${em?'cc='+encodeURIComponent(em)+'&':''}subject=${encodeURIComponent(T.q.subj+' '+Q.no+' - '+n)}&body=${encodeURIComponent(full)}`;
@@ -303,6 +303,8 @@ $('f').addEventListener('submit',async e=>{e.preventDefault();
 });
 function copy(text,el){(navigator.clipboard?navigator.clipboard.writeText(text):Promise.reject()).then(()=>toast(T.copied)).catch(()=>{const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);toast(T.copyHand)})}
 // a preliminary quote from the services in the request: codes with quantities, free text priced later
+// a Qatari mobile in the house format +974 0000 0000 (empty when the number is not Qatari)
+const qaPhone=v=>{const d=String(v||'').replace(/\D/g,''),l=d.length===8||(d.length===11&&d.startsWith('974'))?d.slice(-8):'';return l?'+974 '+l.slice(0,4)+' '+l.slice(4):''};
 function buildQuote(c){const d=new Date(),pad=x=>String(x).padStart(2,'0');
   const no=`Q-${String(d.getFullYear()).slice(2)}${pad(d.getMonth()+1)}${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}`;
   const date=`${pad(d.getDate())}-${pad(d.getMonth()+1)}-${d.getFullYear()}`;
