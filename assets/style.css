@@ -470,6 +470,8 @@ ul.promises span{color:var(--mute);font-size:14.5px}
   body:has(.mbar){padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
   body.menu-open .mbar{display:none}
   body:has(.mbar) .toast{bottom:calc(80px + env(safe-area-inset-bottom,0px))}
+  /* العنصر المُركَّز عليه بلوحة المفاتيح يقف فوق الشريط السفلي الثابت ولا يختفي خلفه (WCAG 2.4.11) */
+  html:has(.mbar){scroll-padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
 }
 @media print{.mbar{display:none!important}}
 /* «حسابي»: two separate entries on the first view */
