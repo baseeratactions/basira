@@ -433,6 +433,8 @@ ul.promises span{color:var(--mute);font-size:14.5px}
 .legal section{display:flex;flex-direction:column;gap:8px;scroll-margin-top:calc(var(--hh,64px) + 12px)}
 .ltoc{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 18px}
 .ltoc ol{margin:6px 0 0;padding-inline-start:22px;display:flex;flex-direction:column;gap:3px}
+/* روابط فهرس الصفحة القانونية بارتفاع 24 بكسل على الأقل ليسهل لمسها على الجوال (WCAG 2.5.8) */
+.ltoc a{display:inline-block;padding-block:4px}
 @media print{.legal .ltoc,.legal .linkbtn{display:none}}
 .acctbar{margin-top:14px;display:flex;align-items:center;gap:14px;background:var(--surface);border:1.5px dashed var(--navy);border-radius:16px;padding:14px 18px;color:inherit;text-decoration:none}
 .acctbar:hover{border-style:solid}
