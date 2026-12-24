@@ -27,6 +27,8 @@ const iso=()=>now().slice(0,10);
 // a link saved by a user opens only when it is a web address (never javascript: or data:)
 const safeUrl=u=>/^https:\/\//i.test(String(u||'').trim())?String(u).trim():'#';
 const dmy=v=>String(v==null?'':v).replace(/^(\d{4})-(\d{2})-(\d{2})/,'$3-$2-$1');
+// تاريخ داخل جملة عربية: يُعزل باتجاه يسار-يمين حتى لا يظهر مقلوباً (2026-12-25 بدل 25-12-2026)
+const dmyI=v=>{const s=dmy(v);return s?'\u2066'+s+'\u2069':s};
 // in-page replacements for confirm() and prompt(), which some browsers and embedded viewers block
 function ask(msg,{input=false,ok='نعم'}={}){return new Promise(res=>{const d=$('dlgQ');$('qT').textContent=msg;$('qIn').hidden=!input;$('qIn').value='';$('qOk').textContent=ok;
   d.onclose=()=>res(d.returnValue==='ok'?(input?$('qIn').value.trim()||null:true):(input?null:false));d.returnValue='';d.showModal();if(input)$('qIn').focus()})}
@@ -221,7 +223,7 @@ function unreadBy(){const m={};DB.Messages.filter(x=>x.from==='client'&&!x.read)
 const NEEDS_SERVER='<p class="mute sm">تعمل بعد تشغيل الخادم (ملف «اقرأني - تشغيل نظام العملاء»).</p>';
 function renderExtras(c){
   const msgs=DB.Messages.filter(m=>m.clientId===c.id).sort((a,b)=>a.created>b.created?1:-1);
-  $('cMsgs').innerHTML=REMOTE?(msgs.length?msgs.map(m=>`<div class="bub ${m.from==='office'?'me':''}"><div class="pre">${esc(m.body)}</div><small class="mute">${m.from==='office'?esc(m.by||'المكتب'):'العميل'} · ${esc(dmy(m.created))}</small></div>`).join(''):'<p class="mute">لا توجد رسائل بعد. اكتب للعميل وسيراها في حسابه.</p>'):NEEDS_SERVER;
+  $('cMsgs').innerHTML=REMOTE?(msgs.length?msgs.map(m=>`<div class="bub ${m.from==='office'?'me':''}"><div class="pre">${esc(m.body)}</div><small class="mute">${m.from==='office'?esc(m.by||'المكتب'):'العميل'} · ${esc(dmyI(m.created))}</small></div>`).join(''):'<p class="mute">لا توجد رسائل بعد. اكتب للعميل وسيراها في حسابه.</p>'):NEEDS_SERVER;
   $('replyF').hidden=!REMOTE;$('rMail').closest('label').hidden=!c.email;
   const acc=DB.Accounts.find(a=>a.clientId===c.id);
   $('cAcc').innerHTML=(acc?`<dl class="dl"><dt>اسم المستخدم</dt><dd dir="ltr">${esc(acc.username)}</dd><dt>الحالة</dt><dd><span class="st ${acc.status==='مفعّل'?'st-5':'st-1'}">${esc(acc.status)}</span></dd><dt>تاريخ الإنشاء</dt><dd class="num">${esc(dmy(acc.created))}</dd><dt>آخر دخول</dt><dd class="num">${esc(acc.lastLogin||'لم يدخل بعد')}</dd></dl>`
@@ -402,7 +404,7 @@ let mCtx=null;
 function fill(s,en){const c=mCtx.c||{},t=mCtx.t||{},de=((D[t.code]||{}).en)||{};
   const docs=en?((de.docs||[]).map(d=>'- '+d).join('\n')||'- (list the documents)'):(parseDocs(t.docs).filter(d=>!d.ok).map(d=>'- '+d.t).join('\n')||(t.code?docsFor(t.code).map(d=>'- '+d).join('\n'):'- (حدد المستندات)'));
   return s.replace(/\{name\}/g,c.name||'').replace(/\{service\}/g,(en?de.name:t.service)||t.service||(en?'the requested service':'الخدمة المطلوبة')).replace(/\{txn\}/g,t.id||'').replace(/\{status\}/g,(en?ST_EN[t.status]:t.status)||t.status||'').replace(/\{fee\}/g,fmt(t.fee)).replace(/\{govFee\}/g,fmt(t.govFee))
-    .replace(/\{docs\}/g,docs).replace(/\{ref\}/g,t.govRef?(en?`Authority reference: ${t.govRef}`:`رقم الطلب لدى الجهة: ${t.govRef}`):'').replace(/\{expiry\}/g,t.expiryDate?(en?`Document expiry: ${dmy(t.expiryDate)}`:`تاريخ انتهاء المستند: ${dmy(t.expiryDate)}`):'').replace(/\{expiryDate\}/g,dmy(t.expiryDate))}
+    .replace(/\{docs\}/g,docs).replace(/\{ref\}/g,t.govRef?(en?`Authority reference: ${t.govRef}`:`رقم الطلب لدى الجهة: ${t.govRef}`):'').replace(/\{expiry\}/g,t.expiryDate?(en?`Document expiry: ${dmy(t.expiryDate)}`:`تاريخ انتهاء المستند: ${dmyI(t.expiryDate)}`):'').replace(/\{expiryDate\}/g,dmy(t.expiryDate))}
 function applyTpl(){const en=$('mLang').value==='en',k=$('mTpl').value,[sub,body]=en?TPL_EN[k]:TPL[k].slice(1);const f=$('fM');f.elements.subject.value=fill(sub,en);f.elements.body.value=fill(body,en)}
 $('mTpl').onchange=$('mLang').onchange=applyTpl;
 function openMail(c,t,tpl){if(!t&&c&&c.id){t=DB.Transactions.filter(x=>x.clientId===c.id).sort((a,b)=>a.created<b.created?1:-1)[0]||null}
@@ -636,7 +638,7 @@ function printDoc(title,body){const w=window.open('','_blank');if(!w){toast(L('�
   setTimeout(()=>{try{w.focus();w.print()}catch(e){}},400)}
 const trx=x=>EN&&window.CRM_I18N?CRM_I18N.tr(String(x||'')):x;   // the print window has no live translator
 function printReceipt(id){const p=DB.Payments.find(x=>x.id===id);if(!p)return;const t=DB.Transactions.find(x=>x.id===p.txnId)||{},c=cli(p.clientId);
-  printDoc(L('سند قبض ','Receipt ')+p.receiptNo,`<h1>${L('سند قبض','Payment receipt')}</h1><p>${L('رقم السند','Receipt no.')}: <b dir="ltr">${esc(p.receiptNo)}</b> · ${L('التاريخ','Date')}: <b>${esc(dmy(p.date))}</b></p>
+  printDoc(L('سند قبض ','Receipt ')+p.receiptNo,`<h1>${L('سند قبض','Payment receipt')}</h1><p>${L('رقم السند','Receipt no.')}: <b dir="ltr">${esc(p.receiptNo)}</b> · ${L('التاريخ','Date')}: <b>${esc(dmyI(p.date))}</b></p>
   <table><tr><th>${L('استلمنا من','Received from')}</th><td>${esc(c.name||'')}${c.phone?` · <span dir="ltr">${esc(phF(c.phone))}</span>`:''}</td></tr><tr><th>${L('المبلغ','Amount')}</th><td class="big">${money(p.amount)}</td></tr>
   <tr><th>${L('طريقة الدفع','Method')}</th><td>${esc(trx(p.method))}</td></tr><tr><th>${L('عن المعاملة','For transaction')}</th><td>${esc(t.id||p.txnId)} · ${esc(trx(t.service||''))}</td></tr>${p.note?`<tr><th>${L('ملاحظة','Note')}</th><td>${esc(p.note)}</td></tr>`:''}
   <tr><th>${L('المتبقي على المعاملة بعد هذه الدفعة','Balance on the transaction')}</th><td>${money(balance(t))}</td></tr></table>
@@ -805,7 +807,7 @@ function renderHrf(){if(!canHR())return;const st=DB.Staff||[],soon=x=>docAlerts(
   $('hrK').innerHTML=kpis([[L('الموظفون','Employees'),st.length],[L('الأقسام','Departments'),deps.length],[L('إجمالي الرواتب والبدلات شهرياً','Monthly salaries and allowances'),money(st.reduce((a,x)=>a+(+x.salary||0)+(+x.allowance||0),0))],[L('موظفون لديهم وثيقة تنتهي خلال 30 يوماً','Staff with a document ending within 30 days'),st.filter(soon).length,st.some(soon)?'bad':''],[L('في إجازة اليوم','On leave today'),DB.Leaves.filter(l=>l.status==='موافق عليها'&&l.from<=iso()&&l.to>=iso()).length]]);
   $('hrT').innerHTML=table([L('الموظف','Employee'),L('القسم والتخصص','Department and specialisation'),L('الجنسية','Nationality'),L('تاريخ التعيين','Hire date'),L('العقد','Contract'),L('تنبيهات الوثائق','Document alerts'),L('الراتب','Salary'),L('البدلات','Allowances'),L('رصيد الإجازة','Leave balance'),''],hrList().map(x=>{const al=docAlerts(x),bal=(+x.leaveDays||0)-annualUsed(x.username);
     return `<tr><td><b>${esc(x.name||x.username)}</b><br><small class="mute">${esc(x.jobTitle||'')}${x.empNo?' · '+esc(x.empNo):''} · <span dir="ltr">${esc(x.username)}</span></small></td>
-    <td>${esc(x.department||'')}${x.specialty?`<br><small class="mute">${esc(x.specialty)}</small>`:''}</td><td>${esc(x.nationality||'')}</td><td class="num">${esc(dmy(x.hireDate||''))}</td><td>${esc(x.contractType||'')}${x.contractEnd?`<br><small class="num mute">${L('حتى ','to ')}${esc(dmy(x.contractEnd))}</small>`:''}</td>
+    <td>${esc(x.department||'')}${x.specialty?`<br><small class="mute">${esc(x.specialty)}</small>`:''}</td><td>${esc(x.nationality||'')}</td><td class="num">${esc(dmy(x.hireDate||''))}</td><td>${esc(x.contractType||'')}${x.contractEnd?`<br><small class="num mute">${L('حتى ','to ')}${esc(dmyI(x.contractEnd))}</small>`:''}</td>
     <td>${al.length?al.map(a=>`<small class="bad">${esc(a.n)}: ${a.d<0?L('منتهية','expired'):L('بعد '+a.d+' يوم','in '+a.d+' days')}</small>`).join('<br>'):`<small class="good">✓</small>`}</td>
     <td class="num">${fmt(x.salary)}</td><td class="num">${fmt(x.allowance)}</td><td class="num">${x.leaveDays?bal+' / '+x.leaveDays:''}</td>
     <td><div class="acts"><button class="btn xs ghost" type="button" data-hrv="${esc(x.username)}">${L('الملف الكامل','Full file')}</button>${isAdmin()?`<button class="btn xs ghost" type="button" data-hre="${esc(x.username)}">${L('تعديل الملف','Edit file')}</button>`:''}</div></td></tr>`}))}

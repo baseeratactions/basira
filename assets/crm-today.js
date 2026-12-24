@@ -43,9 +43,9 @@ const DRAFT={
     `\nWe would like to update you that «${t.service}» (${t.id}) is in progress; its status now: ${trS(t.status)}. We are working to finish it as soon as possible and will update you right away.`)+sign(),
   waiting:(t,c)=>hi(c.name)+L(`\nمعاملة «${t.service}» (${t.id}) بانتظار ما يلزم من طرفكم لنكمل الإجراء. يسعدنا التواصل معكم في الوقت المناسب لكم.`,
     `\n«${t.service}» (${t.id}) is waiting for an action from your side so we can continue. We are happy to call you at a convenient time.`)+sign(),
-  renew:(t,c)=>hi(c.name)+L(`\nنود تنبيهكم إلى أن «${t.service}» ينتهي بتاريخ ${dmy(t.expiryDate)}. هل ترغبون أن نبدأ إجراءات التجديد الآن لتجنب أي غرامة أو توقف؟`,
+  renew:(t,c)=>hi(c.name)+L(`\nنود تنبيهكم إلى أن «${t.service}» ينتهي بتاريخ ${dmyI(t.expiryDate)}. هل ترغبون أن نبدأ إجراءات التجديد الآن لتجنب أي غرامة أو توقف؟`,
     `\nPlease note that «${t.service}» expires on ${dmy(t.expiryDate)}. Would you like us to start the renewal now to avoid any fine or interruption?`)+sign(),
-  plan:c=>hi(c.name)+L(`\nينتهي اشتراككم في باقة «${c.plan}» بتاريخ ${dmy(c.planEnd)}. يسعدنا تجديده لتستمر متابعة معاملاتكم دون انقطاع.`,
+  plan:c=>hi(c.name)+L(`\nينتهي اشتراككم في باقة «${c.plan}» بتاريخ ${dmyI(c.planEnd)}. يسعدنا تجديده لتستمر متابعة معاملاتكم دون انقطاع.`,
     `\nYour «${c.plan}» package ends on ${dmy(c.planEnd)}. We are happy to renew it so your transactions continue without interruption.`)+sign(),
   reply:c=>hi(c.name)+L(`\nشكراً لرسالتكم، اطلعنا عليها وسنعود إليكم بالرد خلال يوم عمل واحد.`,`\nThank you for your message. We have read it and will reply within one working day.`)+sign()
 };
@@ -85,7 +85,7 @@ function collect(){const out=[],me=ME_().username,W=workItems();
       next:L('أرسل تذكيراً لطيفاً بالدفع، وعند الاستلام سجّل الدفعة ليصدر سند القبض.','Send a polite reminder; when paid, record the payment to issue the receipt.'),
       acts:[['pay',L('تسجيل دفعة','Record payment'),1],['wa',L('تذكير بالدفع','Payment reminder')]],draft:()=>DRAFT.pay(t,c),phone:phoneOf(t.clientId)})});
   DB.Transactions.filter(t=>{const d=days(t.expiryDate);return d!==null&&d>=0&&d<=14&&mineOrAll(t.assignee||'')}).forEach(t=>{const c=cli(t.clientId),d=days(t.expiryDate);
-    add({key:'renew:'+t.id,kind:'renew',base:d<=3?7:5,age:0,clientId:t.clientId,ref:t.id,title:L(`ينتهي خلال ${d} يوم`,`Expires in ${d} days`)+' · '+t.service,sub:L('تاريخ الانتهاء ','Expiry ')+dmy(t.expiryDate),
+    add({key:'renew:'+t.id,kind:'renew',base:d<=3?7:5,age:0,clientId:t.clientId,ref:t.id,title:L(`ينتهي خلال ${d} يوم`,`Expires in ${d} days`)+' · '+t.service,sub:L('تاريخ الانتهاء ','Expiry ')+dmyI(t.expiryDate),
       next:L('اعرض على العميل التجديد الآن؛ هذه معاملة جديدة وإيراد إضافي.','Offer the renewal now; it is a new transaction and extra revenue.'),
       acts:[['wa',L('عرض التجديد','Offer renewal'),1],['renewTx',L('فتح معاملة تجديد','Open renewal')]],draft:()=>DRAFT.renew(t,c),phone:phoneOf(t.clientId)})});
   (can('assign')?DB.Clients:[]).filter(c=>{const d=days(c.planEnd);return c.plan&&d!==null&&d>=0&&d<=14}).forEach(c=>{const d=days(c.planEnd);
@@ -115,7 +115,7 @@ function briefing(list){const n=ME_().name||ME_().username||'',h=new Date().getH
 // ---------- render ----------
 function render(){if(!ME)return;items=collect();byKey=Object.fromEntries(items.map(x=>[x.key,x]));
   const vis=items.filter(x=>showSnoozed||!snoozed(x.key)),nSn=items.length-items.filter(x=>!snoozed(x.key)).length,b=briefing(items);
-  const d=new Date(),date=d.toLocaleDateString(EN?'en-GB':'ar-QA',{weekday:'long'})+'، '.replace('،',EN?',':'،')+dmy(iso());
+  const d=new Date(),date=d.toLocaleDateString(EN?'en-GB':'ar-QA',{weekday:'long'})+'، '.replace('،',EN?',':'،')+'\u2066'+dmy(iso())+'\u2069';
   const counts=Object.fromEntries(KINDS.map(([k])=>[k,vis.filter(x=>inKind(x,k)).length]));
   const list=vis.filter(x=>inKind(x,filter));
   V.innerHTML=`<div class="td-head"><div><h2>${esc(b.greet)}</h2><p class="mute sm">${esc(date)}</p></div><span class="sp"></span>
