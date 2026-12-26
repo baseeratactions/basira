@@ -151,7 +151,7 @@ function message(q,cred){const c=cli(q.clientId),en=q.lang==='en',s=Q.totals(q),
   const acc=DB.Accounts.find(a=>a.clientId===q.clientId);
   const login=cred?(en?`\nUsername: ${cred.username}\nPassword: ${cred.password}`:`\nاسم المستخدم: ${cred.username}\nكلمة المرور: ${cred.password}`):acc?(en?`\nUsername: ${acc.username}`:`\nاسم المستخدم: ${acc.username}`):'';
   return en?`Dear ${c.name},\n\nPlease find our quotation ${q.no} from Basira for Transactions, with an estimated total of ${s.from?'from ':''}QAR ${fmt(s.grand)}, valid until ${dmy(addDays(q.issued,q.validDays))}.\n\nThe PDF is saved in your Basira account:\n${PORTAL}${login}\n\nTo approve the quotation, simply reply to this message.\n\nKind regards,\nBasira for Transactions`
-    :`السلام عليكم ${first||c.name}،\n\nيسعدنا تقديم عرض السعر رقم ${q.no} من بصيرة للمعاملات، بإجمالي تقديري ${s.from?'يبدأ من ':''}${fmt(s.grand)} ر.ق، وهو صالح حتى ${dmy(addDays(q.issued,q.validDays))}.\n\nملف العرض PDF محفوظ في حسابك لدى بصيرة:\n${PORTAL}${login}\n\nلاعتماد العرض يكفي الرد على هذه الرسالة.\n\nمع التحية،\nفريق بصيرة للمعاملات`}
+    :`السلام عليكم ${first||c.name}،\n\nيسعدنا تقديم عرض السعر رقم ${q.no} من بصيرة للمعاملات، بإجمالي تقديري ${s.from?'يبدأ من ':''}${fmt(s.grand)} ر.ق، وهو صالح حتى ${dmyI(addDays(q.issued,q.validDays))}.\n\nملف العرض PDF محفوظ في حسابك لدى بصيرة:\n${PORTAL}${login}\n\nلاعتماد العرض يكفي الرد على هذه الرسالة.\n\nمع التحية،\nفريق بصيرة للمعاملات`}
 async function sent(q,via){await logQ({clientId:q.clientId,subject:`إرسال عرض السعر ${q.no} (${via})`,body:''});await reload()}
 const blobs={};
 async function getBlob(q){if(blobs[q.no])return blobs[q.no];toast(L('جارٍ إعداد ملف PDF…','Preparing the PDF…'));return blobs[q.no]=await Q.pdf(docData(q,cli(q.clientId)))}

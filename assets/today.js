@@ -11,7 +11,7 @@ const dGreg=new Intl.DateTimeFormat(LOC,{timeZone:TZ,weekday:'long',day:'numeric
 const dHij=new Intl.DateTimeFormat((EN?'en':'ar-SA')+'-u-ca-islamic-umalqura',{timeZone:TZ,day:'numeric',month:'long',year:'numeric',numberingSystem:'latn'});
 const dTime=new Intl.DateTimeFormat(EN?'en-GB':'ar-QA',{timeZone:TZ,hour:'numeric',minute:'2-digit',second:'2-digit',hour12:!EN,numberingSystem:'latn'});
 // a time from the data files, in Doha time and Basira's one date format: 28-10-2026 12:45
-const stamp=v=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date(v)).map(x=>[x.type,x.value]));return `${p.day}-${p.month}-${p.year} ${p.hour}:${p.minute}`};
+const stamp=v=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date(v)).map(x=>[x.type,x.value]));return `\u2066${p.day}-${p.month}-${p.year} ${p.hour}:${p.minute}\u2069`};
 const dohaNow=()=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));return {y:+p.year,m:+p.month,d:+p.day,min:+p.hour*60+ +p.minute+ +p.second/60}};
 
 // ---- prayer times (Qatar method: Fajr 18°, Isha 90 min after Maghrib, Asr shadow 1) ----
