@@ -75,11 +75,13 @@ if(!CFG.API)$('noApi').hidden=false;
 if(REG){$('sName').value=REG.name||'';$('sPhone').value=REG.phone||'';$('sMail').value=REG.email||'';$('sCo').value=REG.company||'';$('sSign').value=REG.name||''}
 if(location.hash==='#signup')tab(true);
 const phoneOk=p=>/^(\+?974)?[3567]\d{7}$/.test(p);
+// توحيد رقم الجوال قبل التحقق: الأرقام العربية تُحوَّل، وتُحذف المسافات والشرطات والأقواس، والبادئة 00 تصير +
+const telIn=v=>String(v||'').replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/[۰-۹]/g,c=>c.charCodeAt(0)-1776).replace(/[\s\-().\u00a0]/g,'').replace(/^00/,'+');
 $('loginF').addEventListener('submit',e=>{e.preventDefault();submit($('loginF'),$('lErr'),async()=>{
   const u=$('lUser').value.trim(),p=$('lPass').value;if(!u||!p)throw new Error(T.err.wrong_login);
   const j=await api('clogin',{username:u,password:p});setToken(j.token);$('lPass').value='';await load()})});
 $('signF').addEventListener('submit',e=>{e.preventDefault();submit($('signF'),$('sErr'),async()=>{
-  const v=id=>$(id).value.trim(),ph=v('sPhone').replace(/\s/g,''),em=v('sMail');
+  const v=id=>$(id).value.trim(),ph=telIn(v('sPhone')),em=v('sMail');
   if(!v('sName'))throw new Error(T.name);if(!phoneOk(ph))throw new Error(T.phone);
   if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em))throw new Error(T.email);
   if(!/^[a-z0-9_.]{4,30}$/i.test(v('sUser')))throw new Error(T.err.bad_username);

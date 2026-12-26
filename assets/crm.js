@@ -211,7 +211,8 @@ $('cContract').onclick=()=>{const c=cli(curClient);if(!c.id)return;const tx=DB.T
 let editC=null;
 function openCli(c){editC=c;const f=$('fC');f.reset();Object.keys(c).forEach(k=>{if(f.elements[k])f.elements[k].value=c[k]==null?'':c[k]});$('delC').hidden=!c.id;$('dlgC').showModal()}
 $('fC').addEventListener('submit',async e=>{if(e.submitter&&e.submitter.value!=='save')return;const f=$('fC');
-  const ph=f.elements.phone.value.replace(/\s/g,'').replace(/^\+?974/,'');if(!/^[3567]\d{7}$/.test(ph)){e.preventDefault();toast('اكتب جوالاً قطرياً من 8 أرقام');return}
+  // توحيد الرقم قبل التحقق: الأرقام العربية والمسافات والشرطات والأقواس والبادئة 00974 لا تُسقط الرقم الصحيح
+  const ph=f.elements.phone.value.replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/[\s\-().\u00a0]/g,'').replace(/^(\+|00)?974/,'');if(!/^[3567]\d{7}$/.test(ph)){e.preventDefault();toast('اكتب جوالاً قطرياً من 8 أرقام');return}
   const row=Object.assign({},editC);[...f.elements].forEach(el=>{if(el.name)row[el.name]=el.value.trim()});row.phone=ph;
   const r=await saveRow('Clients',row);if(!editC.id){await saveRow('Log',{clientId:r.id,kind:'status',subject:'إضافة عميل جديد',by:'CRM'});go('client',r.id)}renderAll()});
 $('delC').onclick=async()=>{$('dlgC').close();if(!await ask('حذف العميل؟ لن تُحذف معاملاته.',{ok:'حذف'}))return;await S.del('Clients',editC.id);await reload();go('cli')};

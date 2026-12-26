@@ -1,4 +1,6 @@
 'use strict';
+// توحيد رقم الجوال قبل التحقق: الأرقام العربية تُحوَّل، وتُحذف المسافات والشرطات والأقواس، والبادئة 00 تصير +
+const telIn=v=>String(v||'').replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/[۰-۹]/g,c=>c.charCodeAt(0)-1776).replace(/[\s\-().\u00a0]/g,'').replace(/^00/,'+');
 // Shared by the Arabic page (index.html) and the English page (en/index.html); the <html lang> decides.
 const EN=document.documentElement.lang==='en';
 const CFG=window.BASIRA_CONFIG||{};
@@ -276,7 +278,7 @@ function syncPlan(){const ind=fType.value==='ind';if(ind)fPlan.value='';fPlan.di
 fType.addEventListener('change',syncPlan);fPlan.addEventListener('change',()=>{if(fPlan.value)fType.value='org'});syncPlan();
 $('f').addEventListener('submit',async e=>{e.preventDefault();
   if(!REG&&$('reg')){quoteWaiting=true;$('regLead').textContent=T.regForQuote;openReg();return}
-  const n=$('fName').value.trim(),ph=$('fPhone').value.replace(/\s/g,''),sv=$('fSvc').value.trim(),em=$('fMail').value.trim();
+  const n=$('fName').value.trim(),ph=telIn($('fPhone').value),sv=$('fSvc').value.trim(),em=$('fMail').value.trim();
   let ok=true;
   $('eName').textContent=n?'':T.eName;if(!n)ok=false;
   const phOk=/^(\+?974)?[3567]\d{7}$/.test(ph);$('ePhone').textContent=phOk?'':T.ePhone;if(!phOk)ok=false;
@@ -351,7 +353,7 @@ if(reg){// the sign-up window never blocks browsing: Esc or «Not now» closes i
   reg.addEventListener('cancel',()=>{quoteWaiting=false});
   $('who').onclick=openReg;
   $('regF').addEventListener('submit',e=>{e.preventDefault();
-    const n=$('rName').value.trim(),ph=$('rPhone').value.replace(/\s/g,''),em=$('rMail').value.trim(),co=$('rCo').value.trim();let ok=true;
+    const n=$('rName').value.trim(),ph=telIn($('rPhone').value),em=$('rMail').value.trim(),co=$('rCo').value.trim();let ok=true;
     $('erName').textContent=n?'':T.eName;if(!n)ok=false;
     const phOk=/^(\+?974)?[3567]\d{7}$/.test(ph);$('erPhone').textContent=phOk?'':T.ePhone;if(!phOk)ok=false;
     const emOk=!em||/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em);$('erMail').textContent=emOk?'':T.eMail;if(!emOk)ok=false;
