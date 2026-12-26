@@ -1,0 +1,54 @@
+name: Deploy to baseeratactions.com
+# ينشر آخر نسخة من الموقع على النطاق الرسمي (Cloudflare Pages) بعد كل تعديل، فلا يبقى النطاق على نسخة قديمة.
+# يلزم مرة واحدة: في Settings ← Secrets and variables ← Actions أضف السرّين
+#   CLOUDFLARE_API_TOKEN (صلاحية Cloudflare Pages: Edit) و CLOUDFLARE_ACCOUNT_ID
+# يُكتشف مشروع Pages المرتبط بالنطاق تلقائياً (أو حدّده في المتغير CF_PAGES_PROJECT).
+on:
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: ['Daily Qatar business news and market prices', 'Qatar auctions news', 'Service pages']
+    types: [completed]
+  schedule:
+    - cron: '45 20 * * *'   # 23:45 بتوقيت الدوحة، ضمن نافذة التحديث الليلي
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: deploy-domain
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Build the domain copy
+        run: node scripts/build-domain.mjs "${{ vars.DOMAIN_HOST || 'baseeratactions.com' }}"
+      - name: Deploy to Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          PROJECT: ${{ vars.CF_PAGES_PROJECT }}
+          HOST: ${{ vars.DOMAIN_HOST || 'baseeratactions.com' }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "### لم يُنشر: أضف السرّين CLOUDFLARE_API_TOKEN و CLOUDFLARE_ACCOUNT_ID في إعدادات المستودع" >> "$GITHUB_STEP_SUMMARY"
+            echo "::warning::Cloudflare secrets are missing; the domain was not updated."
+            exit 0
+          fi
+          if [ -z "$PROJECT" ]; then
+            PROJECT=$(curl -sf -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+              "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects?per_page=100" |
+              node -e 'let d="";process.stdin.on("data",c=>d+=c).on("end",()=>{const r=JSON.parse(d).result||[];const h=process.env.HOST;const p=r.find(x=>(x.domains||[]).includes(h))||r.find(x=>(x.domains||[]).includes("www."+h));process.stdout.write(p?p.name:"")})')
+          fi
+          if [ -z "$PROJECT" ]; then
+            echo "::error::No Cloudflare Pages project is linked to $HOST. Set the CF_PAGES_PROJECT variable."; exit 1
+          fi
+          echo "Pages project: $PROJECT"
+          npx --yes wrangler@3 pages deploy _site --project-name="$PROJECT" --branch=main --commit-dirty=true
+          echo "### نُشر على النطاق: $(git log -1 --format='%h %s')" >> "$GITHUB_STEP_SUMMARY"
