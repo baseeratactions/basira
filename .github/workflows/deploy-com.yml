@@ -1,0 +1,66 @@
+# نشر الموقع على النطاق الرسمي baseeratactions.com (Cloudflare Pages) تلقائياً من الفرع main.
+# يبني نسخة من المستودع بروابط النطاق الرسمي (scripts/set-domain.mjs) ثم يرفعها إلى مشروع Cloudflare Pages.
+# يحتاج مرة واحدة في GitHub: Settings ← Secrets and variables ← Actions:
+#   - السر CLOUDFLARE_API_TOKEN: رمز من Cloudflare بصلاحية «Cloudflare Pages: Edit».
+#   - السر CLOUDFLARE_ACCOUNT_ID: معرّف الحساب من لوحة Cloudflare.
+#   - المتغير CF_PAGES_PROJECT: اسم مشروع Pages المربوط بالنطاق (الافتراضي basira).
+# ما دامت الأسرار غير مضافة يتوقف سير العمل بهدوء دون خطأ.
+name: Deploy baseeratactions.com
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '15 */3 * * *'   # يلتقط تحديثات الأخبار والمزادات والخدمات التي تدفعها سير العمل الآلية
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: deploy-com
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      PROJECT: ${{ vars.CF_PAGES_PROJECT || 'basira' }}
+      DOMAIN: baseeratactions.com
+    steps:
+      - name: Check secrets
+        id: chk
+        run: |
+          if [ -z "$CF_TOKEN" ] || [ -z "$CF_ACCOUNT" ]; then
+            echo "::notice::أسرار Cloudflare غير مضافة بعد؛ لن يُنشر شيء على $DOMAIN."
+            echo "ok=0" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=1" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.chk.outputs.ok == '1'
+      - uses: actions/setup-node@v4
+        if: steps.chk.outputs.ok == '1'
+        with:
+          node-version: 20
+      - name: Build site for the custom domain
+        if: steps.chk.outputs.ok == '1'
+        run: |
+          mkdir _site
+          rsync -a --exclude '.git' --exclude '.github' --exclude '_site' --exclude 'scripts' --exclude 'README.md' ./ _site/
+          cp scripts/set-domain.mjs /tmp/set-domain.mjs
+          (cd _site && node /tmp/set-domain.mjs "$DOMAIN")
+          rm -f _site/CNAME
+          echo "ملفات النسخة: $(find _site -type f | wc -l)"
+          grep -q "https://$DOMAIN/" _site/index.html
+      - name: Deploy to Cloudflare Pages
+        if: steps.chk.outputs.ok == '1'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@4 pages deploy _site --project-name="$PROJECT" --branch=main --commit-dirty=true
+      - name: Verify live site
+        if: steps.chk.outputs.ok == '1'
+        run: |
+          sleep 20
+          code=$(curl -s -o /dev/null -w '%{http_code}' "https://$DOMAIN/about")
+          echo "about: $code"
+          curl -s "https://$DOMAIN/" | grep -q "https://$DOMAIN/" && echo "الصفحة الرئيسية محدّثة"
