@@ -13,6 +13,8 @@
 .bh p{margin:0}
 .bh a{color:inherit}
 .bh :focus-visible{outline:3px solid var(--bh-gold);outline-offset:2px;border-radius:8px}
+/* بطاقات الأدوات بيضاء في الوضع الفاتح: مؤشر التركيز بلون النص ليبقى ظاهراً في الوضعين (WCAG 1.4.11) */
+.bh .bh-tc:focus-visible{outline-color:var(--ink,#14231c)}
 .bh-eyebrow{font-size:13.5px;font-weight:700;letter-spacing:.02em;color:var(--bh-acc)}
 .bh-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;font:inherit;font-weight:700;font-size:15px;
   text-decoration:none;cursor:pointer;border:1.5px solid var(--bh-acc);background:var(--bh-acc);color:var(--bh-acc-ink);transition:transform .15s ease,box-shadow .15s ease}

@@ -41,5 +41,5 @@ document.querySelectorAll('[data-print]').forEach(b=>b.addEventListener('click',
 
 // المحفزات: لوحة «تابع بصيرة» وركن الأدوات المجانية (hooks.js) في كل صفحة عامة؛ تتجاوز الصفحات التي تحمّله بنفسها (مثل tools.html)
 (function(){try{const me=document.currentScript;if(!me||document.querySelector('script[src*="assets/hooks.js"]'))return;const b=me.src.replace(/who\.js.*$/,'');
-  const c=document.createElement('link');c.rel='stylesheet';c.href=b+'hooks.css?v=20261204a';document.head.appendChild(c);
+  const c=document.createElement('link');c.rel='stylesheet';c.href=b+'hooks.css?v=1bb500ccac';document.head.appendChild(c);
   const s=document.createElement('script');s.src=b+'hooks.js?v=20261204a';document.head.appendChild(s)}catch(e){}})();

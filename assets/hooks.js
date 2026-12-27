@@ -139,7 +139,7 @@ function isDark(){try{if(getComputedStyle(D.documentElement).getPropertyValue('-
   const m=(getComputedStyle(D.body).backgroundColor.match(/[\d.]+/g)||[]).map(Number);if(m.length<3)return false;
   const a=m.length>3?m[3]:1;if(a===0)return false;return (0.299*m[0]+0.587*m[1]+0.114*m[2])<110}catch(e){return false}}
 function css(){if(D.getElementById('bhCss')||D.querySelector('link[href*="hooks.css"]'))return;
-  const l=D.createElement('link');l.id='bhCss';l.rel='stylesheet';l.href=ROOT+'assets/hooks.css?v=20261204a';D.head.appendChild(l)}
+  const l=D.createElement('link');l.id='bhCss';l.rel='stylesheet';l.href=ROOT+'assets/hooks.css?v=1bb500ccac';D.head.appendChild(l)}
 
 function share(){const url=BASE||location.origin+'/';const txt=t('أدوات مجانية ونصائح لمتابعة معاملاتك الحكومية في قطر من بصيرة للمعاملات:','Free tools and tips for your government paperwork in Qatar, from Basira for Transactions:');
   track('bh_share',{});
