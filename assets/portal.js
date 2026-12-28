@@ -133,7 +133,9 @@ txCols.push([RV.col,t=>{const r=myRev(t.id);if(r)return `<span class="pstars" ar
   return t.status==='منجزة'?`<button type="button" class="btn sm ghost" data-rv="${esc(t.id)}">${RV.rate}</button>`:''}]);
 function reviewDlg(id){let d=$('rvDlg');
   if(!d){d=document.createElement('dialog');d.id='rvDlg';d.className='pdlg';
-    d.innerHTML=`<form method="dialog" id="rvF"><h3>${RV.title}</h3><p class="mute">${RV.lead}</p><fieldset class="rvstars"><legend>${RV.stars}</legend>${[5,4,3,2,1].map(n=>`<label><input type="radio" name="stars" value="${n}"><span aria-hidden="true">★</span><span class="sr">${RV.of(n)}</span></label>`).join('')}</fieldset>
+    // اسم مسموع لنافذة التقييم يقرؤه قارئ الشاشة عند فتحها (WCAG 4.1.2)
+    d.setAttribute('aria-labelledby','rvT');
+    d.innerHTML=`<form method="dialog" id="rvF"><h3 id="rvT">${RV.title}</h3><p class="mute">${RV.lead}</p><fieldset class="rvstars"><legend>${RV.stars}</legend>${[5,4,3,2,1].map(n=>`<label><input type="radio" name="stars" value="${n}"><span aria-hidden="true">★</span><span class="sr">${RV.of(n)}</span></label>`).join('')}</fieldset>
       <label>${RV.comment}<textarea name="comment" rows="3" maxlength="600"></textarea></label><label class="chk"><input type="checkbox" name="publish"> ${RV.pub}</label><p class="err" id="rvErr" role="alert"></p>
       <div class="row"><button class="btn pri" type="submit" value="send">${RV.send}</button><button class="btn ghost" type="button" id="rvX">${RV.cancel}</button></div></form>`;
     document.body.appendChild(d);$('rvX').onclick=()=>d.close();

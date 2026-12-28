@@ -566,8 +566,12 @@ html[dir=ltr] .trksteps li::before{transform:translateX(-50%)}
 .pdlg label{display:flex;flex-direction:column;gap:6px;font-weight:600}.pdlg textarea{font:inherit;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
 .pdlg label.chk{flex-direction:row;align-items:center;gap:8px;font-weight:400}.pdlg .row{display:flex;gap:10px;flex-wrap:wrap}
 .rvstars{border:0;padding:0;margin:0;display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:4px}.rvstars legend{font-weight:600;margin-bottom:6px;padding:0}
-.rvstars label{cursor:pointer;font-size:30px;line-height:1;color:var(--line);flex-direction:row}.rvstars input{position:absolute;opacity:0;width:1px;height:1px}
-.rvstars label:hover,.rvstars label:hover~label,.rvstars label:has(input:checked),.rvstars label:has(input:checked)~label{color:var(--amber)}
+/* نجوم التقييم: الفارغة بلون رمادي متوسط والمختارة بذهبي غامق، ليبلغ كل منهما 3:1 مع الخلفية (WCAG 1.4.11) */
+.rvstars{--star-off:var(--mute);--star-on:#8a6512}
+:root[data-theme="dark"] .rvstars{--star-on:var(--amber)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .rvstars{--star-on:var(--amber)}}
+.rvstars label{cursor:pointer;font-size:30px;line-height:1;color:var(--star-off);opacity:.75;flex-direction:row}.rvstars input{position:absolute;opacity:0;width:1px;height:1px}
+.rvstars label:hover,.rvstars label:hover~label,.rvstars label:has(input:checked),.rvstars label:has(input:checked)~label{color:var(--star-on);opacity:1}
 .rvstars label:has(input:focus-visible){outline:2px solid var(--pri);outline-offset:2px;border-radius:4px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .pstars{color:var(--amber);letter-spacing:1px;white-space:nowrap}
