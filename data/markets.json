@@ -1,34 +1,34 @@
 {
- "updated": "2026-12-28T11:16:27.279Z",
+ "updated": "2026-12-29T00:09:55.168Z",
  "items": [
   {
    "k": "gold24",
    "ar": "ذهب عيار 24",
    "en": "Gold 24K",
-   "v": 422.81,
+   "v": 423.21,
    "uar": "ر.ق/غ",
    "uen": "QAR/g",
-   "ch": 0.16,
+   "ch": 0.25,
    "src": "Yahoo Finance"
   },
   {
    "k": "gold22",
    "ar": "ذهب عيار 22",
    "en": "Gold 22K",
-   "v": 387.58,
+   "v": 387.94,
    "uar": "ر.ق/غ",
    "uen": "QAR/g",
-   "ch": 0.16,
+   "ch": 0.25,
    "src": "Yahoo Finance"
   },
   {
    "k": "brent",
    "ar": "نفط برنت",
    "en": "Brent crude",
-   "v": 88.41,
+   "v": 88.07,
    "uar": "$/برميل",
    "uen": "$/bbl",
-   "ch": -5.85,
+   "ch": -6.21,
    "src": "Yahoo Finance"
   },
   {
@@ -45,7 +45,7 @@
    "k": "fxEUR",
    "ar": "اليورو",
    "en": "Euro",
-   "v": 3.894,
+   "v": 3.887,
    "uar": "ر.ق",
    "uen": "QAR",
    "ch": null,
@@ -55,7 +55,7 @@
    "k": "fxGBP",
    "ar": "الجنيه الإسترليني",
    "en": "Pound sterling",
-   "v": 4.655,
+   "v": 4.65,
    "uar": "ر.ق",
    "uen": "QAR",
    "ch": null,
@@ -75,7 +75,7 @@
    "k": "fxINR",
    "ar": "الروبية الهندية (100)",
    "en": "Indian rupee (100)",
-   "v": 3.914,
+   "v": 3.892,
    "uar": "ر.ق",
    "uen": "QAR",
    "ch": null,
