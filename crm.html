@@ -88,9 +88,9 @@
     <h1>دخول الإدارة والموظفين</h1>
     <p class="mute" id="loginHint"></p>
     <form id="loginF" class="stack">
-      <label>اسم المستخدم<input id="un" autocomplete="username" dir="ltr" required></label>
-      <label>كلمة المرور<input id="pw" type="password" autocomplete="current-password" dir="ltr" required></label>
-      <span class="err" id="loginErr"></span>
+      <label>اسم المستخدم<input id="un" aria-describedby="loginErr" autocomplete="username" dir="ltr" required></label>
+      <label>كلمة المرور<input id="pw" type="password" aria-describedby="loginErr" autocomplete="current-password" dir="ltr" required></label>
+      <span class="err" id="loginErr" role="alert"></span>
       <button class="btn pri" type="submit" id="loginBtn">دخول</button>
     </form>
   </section>
@@ -99,10 +99,10 @@
     <h1>غيّر بيانات الدخول</h1>
     <p class="mute" id="chgHint">هذا أول دخول. لحماية بيانات العملاء اختر اسم مستخدم وكلمة مرور جديدين.</p>
     <form id="chgF" class="stack">
-      <label>اسم المستخدم الجديد<input id="cUn" autocomplete="username" dir="ltr" required></label>
-      <label>كلمة المرور الجديدة (8 أحرف على الأقل)<input id="cPw" type="password" autocomplete="new-password" dir="ltr" required></label>
-      <label>أعد كتابة كلمة المرور<input id="cPw2" type="password" autocomplete="new-password" dir="ltr" required></label>
-      <span class="err" id="chgErr"></span>
+      <label>اسم المستخدم الجديد<input id="cUn" aria-describedby="chgErr" autocomplete="username" dir="ltr" required></label>
+      <label>كلمة المرور الجديدة (8 أحرف على الأقل)<input id="cPw" aria-describedby="chgErr" type="password" autocomplete="new-password" dir="ltr" required></label>
+      <label>أعد كتابة كلمة المرور<input id="cPw2" aria-describedby="chgErr" type="password" autocomplete="new-password" dir="ltr" required></label>
+      <span class="err" id="chgErr" role="alert"></span>
       <button class="btn pri" type="submit">حفظ والمتابعة</button>
     </form>
   </section>
@@ -268,7 +268,7 @@
       <div class="panel"><h3>طلب إجازة</h3><form id="myLvF" class="stack">
         <label>النوع<select name="type"><option>سنوية</option><option>مرضية</option><option>طارئة</option><option>بدون راتب</option><option>أخرى</option></select></label>
         <div class="g2"><label>من<input type="date" name="from" required></label><label>إلى<input type="date" name="to" required></label></div>
-        <label>ملاحظة<input name="note"></label><span class="err" id="myLvErr"></span><button class="btn sm pri" type="submit">إرسال الطلب</button></form></div>
+        <label>ملاحظة<input name="note"></label><span class="err" id="myLvErr" role="alert"></span><button class="btn sm pri" type="submit">إرسال الطلب</button></form></div>
       <div class="panel"><h3>رصيدي</h3><div id="myBal"></div></div>
     </div>
     <div class="panel"><h3>طلبات إجازاتي</h3><div class="tbl" id="myLv"></div></div>
@@ -358,7 +358,7 @@
         <p class="sm" id="thCheck"></p></div></div>
       <div class="panel"><h3>معاينة</h3><div class="thprev" id="thPrev"><div class="thbar"><b>بصيرة للمعاملات</b><span>الخدمات · الباقات · حسابي</span></div><div class="thbody"><span class="thbtn">اطلب الخدمة</span><span class="thtag">الأكثر طلباً</span><p>نص تجريبي يوضح شكل الصفحة بالألوان المختارة.</p></div></div></div>
     </div>
-    <div class="contact"><button class="btn pri" type="button" id="thSave">حفظ الألوان للموقع</button><button class="btn ghost" type="button" id="thReset">الرجوع إلى ألوان بصيرة الافتراضية</button><span class="err" id="thErr"></span></div>
+    <div class="contact"><button class="btn pri" type="button" id="thSave">حفظ الألوان للموقع</button><button class="btn ghost" type="button" id="thReset">الرجوع إلى ألوان بصيرة الافتراضية</button><span class="err" id="thErr" role="alert"></span></div>
   </section>
 
   <section id="v-set" class="view" hidden>
@@ -369,7 +369,7 @@
           <label>كلمة المرور الحالية<input id="meOld" type="password" dir="ltr" autocomplete="current-password" required></label>
           <label>كلمة المرور الجديدة (اتركها فارغة إن لم تغيّرها)<input id="mePw" type="password" dir="ltr" autocomplete="new-password"></label>
           <label>أعد كتابة كلمة المرور الجديدة<input id="mePw2" type="password" dir="ltr" autocomplete="new-password"></label>
-          <span class="err" id="meErr"></span>
+          <span class="err" id="meErr" role="alert"></span>
           <button class="btn sm pri" type="submit">حفظ</button>
         </form></div>
       <div class="panel"><h3>صلاحياتي</h3><p class="sm" id="myPerms"></p></div>
@@ -513,7 +513,7 @@
       <div class="perms" id="permL"></div></fieldset>
     <label class="full">ملاحظات<textarea name="notes" rows="2"></textarea></label>
   </div>
-  <span class="err" id="sErr"></span>
+  <span class="err" id="sErr" role="alert"></span>
   <div class="contact"><button class="btn pri" value="save">حفظ</button><button class="btn ghost" value="cancel" formnovalidate>إلغاء</button><button class="btn ghost" type="button" id="sGen">كلمة مرور عشوائية</button></div>
   <datalist id="depts"><option>العلاقات الحكومية</option><option>خدمة العملاء</option><option>المالية والحسابات</option><option>الاستشارات</option><option>الإدارة</option></datalist>
   <datalist id="jobs"><option>مدير العلاقات الحكومية</option><option>مندوب</option><option>منسق خدمة العملاء</option><option>محاسب</option><option>مستشار</option></datalist>
@@ -544,7 +544,7 @@
     <label>رقم السند أو المرجع (اختياري)<input name="receiptNo" dir="ltr" placeholder="يُنشأ تلقائياً إن تُرك فارغاً"></label>
     <label class="full">ملاحظة<input name="note"></label>
   </div>
-  <span class="err" id="pErr"></span>
+  <span class="err" id="pErr" role="alert"></span>
   <div class="contact"><button class="btn pri" value="save">حفظ وطباعة سند القبض</button><button class="btn ghost" value="cancel" formnovalidate>إلغاء</button></div>
 </form></dialog>
 <dialog id="dlgE" aria-labelledby="dlgET"><form class="dlg crmform" id="fE" method="dialog">
@@ -563,14 +563,14 @@
   <h3 id="dlgGT">حساب في الدليل</h3>
   <div class="g2"><label>رقم الحساب<input name="code" inputmode="numeric" dir="ltr" required pattern="\d{3,6}"></label><label>النوع<select name="type"><option value="asset">أصول</option><option value="liability">خصوم</option><option value="equity">حقوق الملكية</option><option value="income">إيرادات</option><option value="expense">مصروفات</option></select></label>
   <label>اسم الحساب بالعربية<input name="name" required></label><label>اسم الحساب بالإنجليزية<input name="nameEn" dir="ltr"></label></div>
-  <span class="err" id="gErr"></span>
+  <span class="err" id="gErr" role="alert"></span>
   <div class="contact"><button class="btn pri" value="save">حفظ</button><button class="btn ghost" value="cancel" formnovalidate>إلغاء</button><span class="sp"></span><button class="btn ghost danger" type="button" id="delG">حذف</button></div>
 </form></dialog>
 <dialog id="dlgJ" aria-labelledby="dlgJT"><form class="dlg crmform" id="fJ" method="dialog">
   <h3 id="dlgJT">قيد يدوي</h3>
   <div class="g2"><label>التاريخ<input name="date" type="date" required></label><label>المرجع (اختياري)<input name="ref"></label><label class="full">البيان<input name="memo" required placeholder="مثال: إيداع رأس المال في البنك"></label></div>
   <div class="tbl"><table class="jlines"><thead><tr><th>الحساب</th><th>مدين</th><th>دائن</th><th></th></tr></thead><tbody id="jLines"></tbody><tfoot><tr><th><button class="btn xs ghost" type="button" id="jAdd">إضافة سطر</button></th><th class="num" id="jDr"></th><th class="num" id="jCr"></th><th></th></tr></tfoot></table></div>
-  <span class="err" id="jErr"></span>
+  <span class="err" id="jErr" role="alert"></span>
   <div class="contact"><button class="btn pri" value="save">حفظ القيد</button><button class="btn ghost" value="cancel" formnovalidate>إلغاء</button><span class="sp"></span><button class="btn ghost danger" type="button" id="delJ">حذف القيد</button></div>
 </form></dialog>
 <dialog id="dlgL" aria-labelledby="dlgLT"><form class="dlg crmform" id="fL" method="dialog">
@@ -592,7 +592,7 @@
   <div class="grid2"><label>المستندات المطلوبة بالعربية (سطر لكل مستند)<textarea name="docsAr" rows="4"></textarea></label><label>المستندات المطلوبة بالإنجليزية (سطر لكل مستند)<textarea name="docsEn" rows="4" dir="ltr"></textarea></label></div>
   <div class="grid2"><label>المدة التقريبية بالعربية<input name="timeAr"></label><label>المدة التقريبية بالإنجليزية<input name="timeEn" dir="ltr"></label></div>
   <div class="grid2"><label><span class="sv-nl">ملاحظة بالعربية</span><textarea name="noteAr" rows="2"></textarea></label><label><span class="sv-nl">ملاحظة بالإنجليزية</span><textarea name="noteEn" rows="2" dir="ltr"></textarea></label></div>
-  <p class="err" id="svErr"></p>
+  <p class="err" id="svErr" role="alert"></p>
   <div class="contact"><button class="btn pri" value="save">حفظ</button><button class="btn ghost" value="cancel" formnovalidate>إلغاء</button><span class="sp"></span><button class="btn ghost danger" type="button" id="svDel">حذف الخدمة</button></div>
 </form></dialog>
 <dialog id="dlgGr" aria-labelledby="dlgGrT"><form class="dlg crmform" id="fGr" method="dialog">
@@ -600,7 +600,7 @@
   <div class="grid2"><label>الرمز (حرفان)<input name="code" required pattern="[A-Z]{2}" maxlength="2" dir="ltr" placeholder="MC"></label><label class="chk"><input type="checkbox" name="on" checked> ظاهرة للعملاء</label></div>
   <div class="grid2"><label>الاسم بالعربية<input name="ar" required></label><label>الاسم بالإنجليزية<input name="en" dir="ltr"></label></div>
   <div class="grid2 gr-c"><label>نبذة بالعربية<textarea name="aboutAr" rows="2"></textarea></label><label>نبذة بالإنجليزية<textarea name="aboutEn" rows="2" dir="ltr"></textarea></label></div>
-  <p class="err" id="grErr"></p>
+  <p class="err" id="grErr" role="alert"></p>
   <div class="contact"><button class="btn pri" value="save">حفظ</button><button class="btn ghost" value="cancel" formnovalidate>إلغاء</button><span class="sp"></span><button class="btn ghost danger" type="button" id="grDel">حذف</button></div>
 </form></dialog>
 <dialog id="dlgPl" aria-labelledby="dlgPlT"><form class="dlg crmform" id="fPl" method="dialog">
@@ -611,7 +611,7 @@
   <div class="grid2"><label>حجم المنشأة بالعربية<input name="staff"></label><label>حجم المنشأة بالإنجليزية<input name="staffEn" dir="ltr"></label></div>
   <div class="grid2"><label>المزايا بالعربية (سطر لكل ميزة)<textarea name="feat" rows="5"></textarea></label><label>المزايا بالإنجليزية (سطر لكل ميزة)<textarea name="featEn" rows="5" dir="ltr"></textarea></label></div>
   <div class="grid2"><label class="chk"><input type="checkbox" name="all"> تشمل كل الخدمات الحكومية (لا الرئيسية فقط)</label><label class="chk"><input type="checkbox" name="on" checked> ظاهرة للعملاء</label></div>
-  <p class="err" id="plErr"></p>
+  <p class="err" id="plErr" role="alert"></p>
   <div class="contact"><button class="btn pri" value="save">حفظ</button><button class="btn ghost" value="cancel" formnovalidate>إلغاء</button><span class="sp"></span><button class="btn ghost danger" type="button" id="plDel">حذف الباقة</button></div>
 </form></dialog>
 <dialog id="dlgV" aria-labelledby="dlgVT"><form class="dlg crmform" id="fV" method="dialog">
