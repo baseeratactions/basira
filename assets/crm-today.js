@@ -159,7 +159,7 @@ V.addEventListener('click',async e=>{
   const f=e.target.closest('[data-tf]');if(f){filter=f.dataset.tf;render();return}
   if(e.target.closest('[data-snz-toggle]')){showSnoozed=!showSnoozed;render();return}
   const q=e.target.closest('[data-q]');if(q){const k=q.dataset.q;if(k==='cli')openCli({});else if(k==='tx')openTx({status:'بانتظار المستندات',startDate:iso()});else if(k==='task')openTask({status:'جديدة',progress:0,due:iso(),clientId:''});else if(k==='pay')openPay('');return}
-  const g=e.target.closest('[data-goto]');if(g){e.preventDefault();filter='all';showSnoozed=true;render();const el=V.querySelector(`[data-key="${CSS.escape(g.dataset.goto)}"]`);if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600)}return}
+  const g=e.target.closest('[data-goto]');if(g){e.preventDefault();filter='all';showSnoozed=true;render();const el=V.querySelector(`[data-key="${CSS.escape(g.dataset.goto)}"]`);if(el){el.scrollIntoView({behavior:(matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'),block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600)}return}
   const ch=e.target.closest('[data-ask]');if(ch){answer(ch.dataset.ask,true);return}
   const b=e.target.closest('[data-act]');if(!b)return;const cardEl=b.closest('[data-key]'),x=byKey[cardEl.dataset.key];if(!x)return;const a=b.dataset.act;
   try{
@@ -168,7 +168,7 @@ V.addEventListener('click',async e=>{
       box.innerHTML=`<textarea rows="7" aria-label="${L('نص الرسالة','Message text')}">${esc(x.draft())}</textarea><div class="acts"><button type="button" class="btn xs pri" data-act="copy">${L('نسخ','Copy')}</button>${x.phone?`<button type="button" class="btn xs ghost" data-act="waEdit">${L('إرسال المعدّل بواتساب','Send edited by WhatsApp')}</button>`:''}</div>`;box.hidden=false}
     else if(a==='copy'){const t=cardEl.querySelector('.td-draft textarea');try{await navigator.clipboard.writeText(t.value)}catch(err){t.select();document.execCommand('copy')}toast(L('نُسخ النص','Text copied'))}
     else if(a==='waEdit'){const t=cardEl.querySelector('.td-draft textarea');window.open(waUrl(x.phone,t.value),'_blank','noopener')}
-    else if(a==='reply'){go('client',x.clientId);setTimeout(()=>{const p=$('cMsgP'),r=$('rBody');if(p)p.scrollIntoView({behavior:'smooth',block:'start'});if(r&&!r.value){r.value=DRAFT.reply(cli(x.clientId));r.focus()}},60)}
+    else if(a==='reply'){go('client',x.clientId);setTimeout(()=>{const p=$('cMsgP'),r=$('rBody');if(p)p.scrollIntoView({behavior:(matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'),block:'start'});if(r&&!r.value){r.value=DRAFT.reply(cli(x.clientId));r.focus()}},60)}
     else if(a==='contacted'){const r=x.row;r.status='تم التواصل';await saveRow('Requests',r);await saveRow('Log',{clientId:r.clientId||'',kind:'status',subject:`الطلب ${r.id}: تم التواصل`,by:ME_().username||'CRM'});toast(L('سُجّل التواصل','Contact recorded'));renderAll()}
     else if(a==='closeReq'){if(!await ask(L('إغلاق هذا الطلب دون معاملة؟','Close this request without a transaction?'),{ok:L('إغلاق','Close')}))return;const r=x.row;r.status='مغلق';await saveRow('Requests',r);renderAll()}
     else if(a==='convert')await convert(x.row);
