@@ -498,7 +498,7 @@ ul.promises span{color:var(--mute);font-size:14.5px}
 .lsw a:hover{opacity:1;background:var(--bar-hover,rgba(255,255,255,.12))}
 .lsw a[aria-current]{background:var(--navy-ink);color:var(--navy);opacity:1;font-weight:700}
 .lsw .lfull{display:none}
-.lsw .gtsel{font:inherit;font-size:14px;color:inherit;background:transparent;border:0;border-inline-start:1px solid var(--bar-line,rgba(255,255,255,.3));padding:2px 2px 2px 4px;margin-inline-start:2px;width:44px;cursor:pointer}
+.lsw .gtsel{font:inherit;font-size:14px;color:inherit;background:transparent;border:0;border-inline-start:1px solid var(--bar-line,rgba(255,255,255,.3));padding:2px 2px 2px 4px;margin-inline-start:2px;width:44px;min-height:24px;cursor:pointer}
 .lsw .gtsel option{color:#1d2733;background:#fff}
 .top nav{order:2}.brand{order:1}.burger{order:4}.plainnav{order:2}
 @media (max-width:980px){.lsw{margin-inline-start:auto}.burger{margin-inline-start:6px}.top nav{order:5}}
@@ -617,7 +617,7 @@ a.adcard:hover{border-color:var(--amber)}
 .tmsg{margin:0;font-size:14px;color:var(--mute);padding-inline:4px}
 @media (max-width:640px){.plist{grid-template-columns:repeat(3,1fr)}.tnext{margin-inline-start:0}.tk-ico{display:none}}
 .tmkt{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:14px}
-.tmkt .mk-row{display:flex;gap:6px 14px;flex-wrap:wrap;flex:1 1 300px}
+.tmkt .mk-row{display:flex;gap:6px 14px;flex-wrap:wrap;flex:1 1 300px;min-height:24px;align-items:center}
 .tmkt .mk{white-space:nowrap}.tmkt .mk-n{color:var(--mute);margin-inline-end:4px}
 .tmkt .up{color:var(--ok)}.tmkt .dn{color:#b3413a}.tmkt .mk-meta{flex-basis:100%;font-size:12px}
 @media (max-width:640px){.tmkt .mk-row{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}}
@@ -666,7 +666,7 @@ main:focus{outline:none}
 footer .fgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.2fr;gap:22px;opacity:1;padding-bottom:18px;margin-bottom:14px;border-bottom:1px solid var(--bar-line,rgba(255,255,255,.18))}
 footer .fcol{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
 footer .fcol>b{font-family:var(--display);color:var(--amber);font-size:15.5px}
-footer .fcol a{text-decoration:none;opacity:.9}
+footer .fcol a{text-decoration:none;opacity:.9;display:inline-flex;align-items:center;min-height:24px}
 footer .fcol a:hover{opacity:1;text-decoration:underline}
 footer .fbrand>b{color:inherit;font-size:17px}
 footer .fbrand span{opacity:.8;line-height:1.7}
