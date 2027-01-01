@@ -88,11 +88,11 @@
   </form>
 </section>
 
-<article id="doc" class="cdoc" aria-label="نص العقد">
+<article id="doc" class="cdoc" lang="ar" aria-label="نص العقد">
   <div class="chead">
     <div class="cbrand"><svg width="46" height="46" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="37" fill="none" stroke="#c9a24d" stroke-width="5"/><path d="M12 40 Q40 14 68 40 Q40 66 12 40Z" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="40" cy="40" r="10" fill="#c9a24d"/></svg>
-      <div><b data-co="ar"></b><span dir="ltr" data-co="en"></span></div></div>
-    <div class="cmeta"><span>رقم العقد · Contract no.: <b dir="ltr" data-f="no"></b></span><span>التاريخ · Date: <b dir="ltr" class="nw" data-f="dateTxt"></b></span></div>
+      <div><b data-co="ar"></b><span lang="en" dir="ltr" data-co="en"></span></div></div>
+    <div class="cmeta"><span>رقم العقد · <span lang="en">Contract no.</span>: <b dir="ltr" data-f="no"></b></span><span>التاريخ · <span lang="en">Date</span>: <b dir="ltr" class="nw" data-f="dateTxt"></b></span></div>
   </div>
   <h2 class="ctitle"><span lang="ar">عقد تقديم خدمات تعقيب ومعاملات</span><span lang="en" dir="ltr">Services Agreement</span></h2>
 
@@ -280,34 +280,34 @@
 
   <section class="annex">
     <h3><span lang="ar">الملحق رقم (1): الخدمات والأتعاب وجدول السداد</span> · <span lang="en" dir="ltr">Annex (1): Services, fees and payment schedule</span></h3>
-    <div class="tblwrap"><table class="atbl"><thead><tr><th>#</th><th>الرمز<br><small>Code</small></th><th>الخدمة<br><small>Service</small></th><th>العدد<br><small>Qty</small></th><th>الأتعاب للوحدة (ر.ق)<br><small>Unit fee (QAR)</small></th><th>الإجمالي (ر.ق)<br><small>Total (QAR)</small></th></tr></thead>
+    <div class="tblwrap"><table class="atbl"><thead><tr><th>#</th><th>الرمز<br><small lang="en">Code</small></th><th>الخدمة<br><small lang="en">Service</small></th><th>العدد<br><small lang="en">Qty</small></th><th>الأتعاب للوحدة (ر.ق)<br><small lang="en">Unit fee (QAR)</small></th><th>الإجمالي (ر.ق)<br><small lang="en">Total (QAR)</small></th></tr></thead>
       <tbody id="aRows"></tbody>
-      <tfoot><tr><th colspan="5">إجمالي الأتعاب · Total fees</th><th id="aTotal" class="num"></th></tr></tfoot></table></div>
-    <p class="sm"><b>الرسوم الحكومية غير مشمولة</b> وتُدفع منفصلة بإيصالها الرسمي. · <b>Government fees are not included</b> and are paid separately against the official receipt.</p>
-    <div class="tblwrap"><table class="atbl pay"><thead><tr><th>الدفعة<br><small>Payment</small></th><th>الاستحقاق<br><small>Due</small></th><th>النسبة<br><small>Share</small></th><th>المبلغ (ر.ق)<br><small>Amount (QAR)</small></th></tr></thead>
+      <tfoot><tr><th colspan="5">إجمالي الأتعاب · <span lang="en">Total fees</span></th><th id="aTotal" class="num"></th></tr></tfoot></table></div>
+    <p class="sm"><b>الرسوم الحكومية غير مشمولة</b> وتُدفع منفصلة بإيصالها الرسمي. · <span lang="en"><b>Government fees are not included</b> and are paid separately against the official receipt.</span></p>
+    <div class="tblwrap"><table class="atbl pay"><thead><tr><th>الدفعة<br><small lang="en">Payment</small></th><th>الاستحقاق<br><small lang="en">Due</small></th><th>النسبة<br><small lang="en">Share</small></th><th>المبلغ (ر.ق)<br><small lang="en">Amount (QAR)</small></th></tr></thead>
       <tbody>
-        <tr><td>مقدمة · Advance</td><td>عند التوقيع · On signing</td><td class="num">50%</td><td class="num" id="p1"></td></tr>
-        <tr><td>ثانية · Second</td><td>عند تقديم الطلبات أو إنجاز نصف الأعمال · On submission or half completion</td><td class="num">25%</td><td class="num" id="p2"></td></tr>
-        <tr><td>نهائية · Final</td><td>عند استكمال الأعمال وقبل التسليم · On completion, before hand-over</td><td class="num">25%</td><td class="num" id="p3"></td></tr>
+        <tr><td>مقدمة · <span lang="en">Advance</span></td><td>عند التوقيع · <span lang="en">On signing</span></td><td class="num">50%</td><td class="num" id="p1"></td></tr>
+        <tr><td>ثانية · <span lang="en">Second</span></td><td>عند تقديم الطلبات أو إنجاز نصف الأعمال · <span lang="en">On submission or half completion</span></td><td class="num">25%</td><td class="num" id="p2"></td></tr>
+        <tr><td>نهائية · <span lang="en">Final</span></td><td>عند استكمال الأعمال وقبل التسليم · <span lang="en">On completion, before hand-over</span></td><td class="num">25%</td><td class="num" id="p3"></td></tr>
       </tbody></table></div>
     <p class="sm mute" id="calcNote"></p>
     <h3 class="req-h"><span lang="ar">متطلبات بدء العمل من العميل</span> · <span lang="en" dir="ltr">Client deliverables to start work</span></h3>
     <div class="tblwrap"><table class="atbl req"><tbody>
-      <tr><th>المسؤول عن التواصل<br><small>Contact person</small></th><td><b data-f="kName"></b> · <span dir="ltr" data-f="kPhone"></span> · <span dir="ltr" data-f="kEmail"></span></td></tr>
-      <tr><th>هاتف المسؤول عن الأوتوب أو بطاقة العمل<br><small>Autobook / work card contact phone</small></th><td dir="ltr" data-f="rOtob"></td></tr>
-      <tr><th>نسبة الزيادة لكل الأصناف<br><small>Markup percentage for all items</small></th><td dir="ltr" data-f="rMarkup"></td></tr>
-      <tr><th>ملف الأصناف Excel<br><small>Items Excel file</small></th><td data-f="rExcel"></td></tr>
+      <tr><th>المسؤول عن التواصل<br><small lang="en">Contact person</small></th><td><b data-f="kName"></b> · <span dir="ltr" data-f="kPhone"></span> · <span dir="ltr" data-f="kEmail"></span></td></tr>
+      <tr><th>هاتف المسؤول عن الأوتوب أو بطاقة العمل<br><small lang="en">Autobook / work card contact phone</small></th><td dir="ltr" data-f="rOtob"></td></tr>
+      <tr><th>نسبة الزيادة لكل الأصناف<br><small lang="en">Markup percentage for all items</small></th><td dir="ltr" data-f="rMarkup"></td></tr>
+      <tr><th>ملف الأصناف Excel<br><small lang="en">Items Excel file</small></th><td data-f="rExcel"></td></tr>
     </tbody></table></div>
   </section>
 
   <section class="sigs">
-    <div class="sig"><h4>الطرف الأول · First Party</h4><p><b data-co="ar"></b><br><span dir="ltr" data-co="en"></span></p>
-      <p>الاسم · Name: <b data-co="sign_ar"></b> · <span dir="ltr" data-co="sign_en"></span></p><p>الصفة · Title: <span data-co="title_ar"></span> · <span dir="ltr" data-co="title_en"></span></p>
-      <p class="line">التوقيع · Signature</p><p class="stampbox">الختم · Stamp</p></div>
-    <div class="sig"><h4>الطرف الثاني · Second Party</h4><p><b data-f="cName"></b></p>
-      <p>الاسم · Name: <b data-f="cRep"></b></p><p>الصفة · Title: <span data-f="cRepTitle"></span></p>
+    <div class="sig"><h4>الطرف الأول · <span lang="en">First Party</span></h4><p><b data-co="ar"></b><br><span lang="en" dir="ltr" data-co="en"></span></p>
+      <p>الاسم · <span lang="en">Name</span>: <b data-co="sign_ar"></b> · <span lang="en" dir="ltr" data-co="sign_en"></span></p><p>الصفة · <span lang="en">Title</span>: <span data-co="title_ar"></span> · <span lang="en" dir="ltr" data-co="title_en"></span></p>
+      <p class="line">التوقيع · <span lang="en">Signature</span></p><p class="stampbox">الختم · <span lang="en">Stamp</span></p></div>
+    <div class="sig"><h4>الطرف الثاني · <span lang="en">Second Party</span></h4><p><b data-f="cName"></b></p>
+      <p>الاسم · <span lang="en">Name</span>: <b data-f="cRep"></b></p><p>الصفة · <span lang="en">Title</span>: <span data-f="cRepTitle"></span></p>
       <p class="esign" id="esign" hidden></p>
-      <p class="line">التوقيع · Signature</p><p class="stampbox">الختم · Stamp</p></div>
+      <p class="line">التوقيع · <span lang="en">Signature</span></p><p class="stampbox">الختم · <span lang="en">Stamp</span></p></div>
   </section>
   <div class="cfoot"><span data-co="ar"></span> · <span data-co="addr_ar"></span> · <span dir="ltr" data-co="phone"></span> · <span dir="ltr" data-co="email"></span></div>
 </article>
@@ -321,6 +321,6 @@
 <script src="assets/data.js?v=20261024j"></script>
 <script src="assets/details.js?v=20261024i"></script>
 <script src="assets/catalog.js?v=20261024i"></script>
-<script src="assets/contract.js?v=20261204b"></script>
+<script src="assets/contract.js?v=20270102"></script>
 <script src="assets/sv.js" defer></script>
 </body></html>

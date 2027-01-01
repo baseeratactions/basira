@@ -59,7 +59,7 @@ function render(){const v=vals(),t=total();
   const tb=$('aRows');tb.textContent='';
   rows.filter(r=>r.n||r.c).forEach((r,i)=>{const tr=document.createElement('tr');
     [String(i+1),r.c,r.n,fmt(r.q),fmt(r.p),fmt(r.q*r.p)].forEach((x,j)=>{const td=document.createElement('td');td.textContent=x;if(j===1)td.dir='ltr';if(j>2)td.className='num';tr.appendChild(td)});
-    const en=r.en||(SVC[r.c]&&SVC[r.c].en);if(en){const s=document.createElement('small');s.dir='ltr';s.textContent=en;tr.children[2].append(document.createElement('br'),s)}
+    const en=r.en||(SVC[r.c]&&SVC[r.c].en);if(en){const s=document.createElement('small');s.dir='ltr';s.lang='en';s.textContent=en;tr.children[2].append(document.createElement('br'),s)}
     tb.appendChild(tr)});
   if(!tb.children.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=6;td.className='mute';td.textContent='لم تُضف خدمات بعد · No services added yet';tr.appendChild(td);tb.appendChild(tr)}
   const p1=Math.round(t*0.5*100)/100,p2=Math.round(t*0.25*100)/100;
