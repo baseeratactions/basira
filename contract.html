@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https: data: blob:; connect-src 'self' https://cloudflareinsights.com https://script.google.com https://script.googleusercontent.com https://sijil.baseeratactions.workers.dev; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https: data: blob:; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com https://cloudflareinsights.com https://script.google.com https://script.googleusercontent.com https://sijil.baseeratactions.workers.dev; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>عقد تقديم خدمات | بصيرة للمعاملات</title>
 <meta name="description" content="عقد تقديم خدمات بين بصيرة للمعاملات والعميل، بالعربية والإنجليزية، يُستكمل ويُطبع للتوقيع والختم.">
 <meta name="robots" content="noindex">
@@ -70,7 +70,7 @@
 
     <fieldset><legend data-en="Services and fees (Annex 1)">الخدمات والأتعاب (الملحق رقم 1)</legend>
       <label class="wide"><span data-en="Add a service from the price list">أضف خدمة من قائمة الأسعار</span><select id="pick"><option value="" data-en="Choose a service">اختر خدمة</option></select></label>
-      <div class="wide tblwrap"><table class="rows"><thead><tr><th data-en="Code">الرمز</th><th data-en="Service">الخدمة</th><th data-en="Qty">العدد</th><th data-en="Unit fee">الأتعاب للوحدة</th><th data-en="Total">الإجمالي</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+      <div class="wide tblwrap" tabindex="0" role="region" aria-label="بنود العقد"><table class="rows"><thead><tr><th data-en="Code">الرمز</th><th data-en="Service">الخدمة</th><th data-en="Qty">العدد</th><th data-en="Unit fee">الأتعاب للوحدة</th><th data-en="Total">الإجمالي</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
       <div class="wide"><button type="button" class="btn sm ghost" id="addRow" data-en="Add a blank line">إضافة سطر فارغ</button></div>
       <label class="wide"><span data-en="Special terms (optional)">شروط خاصة (اختياري)</span><textarea name="special" rows="3" maxlength="1500"></textarea></label>
     </fieldset>
@@ -280,11 +280,11 @@
 
   <section class="annex">
     <h3><span lang="ar">الملحق رقم (1): الخدمات والأتعاب وجدول السداد</span> · <span lang="en" dir="ltr">Annex (1): Services, fees and payment schedule</span></h3>
-    <div class="tblwrap"><table class="atbl"><thead><tr><th>#</th><th>الرمز<br><small>Code</small></th><th>الخدمة<br><small>Service</small></th><th>العدد<br><small>Qty</small></th><th>الأتعاب للوحدة (ر.ق)<br><small>Unit fee (QAR)</small></th><th>الإجمالي (ر.ق)<br><small>Total (QAR)</small></th></tr></thead>
+    <div class="tblwrap" tabindex="0" role="region" aria-label="ملحق الخدمات"><table class="atbl"><thead><tr><th>#</th><th>الرمز<br><small>Code</small></th><th>الخدمة<br><small>Service</small></th><th>العدد<br><small>Qty</small></th><th>الأتعاب للوحدة (ر.ق)<br><small>Unit fee (QAR)</small></th><th>الإجمالي (ر.ق)<br><small>Total (QAR)</small></th></tr></thead>
       <tbody id="aRows"></tbody>
       <tfoot><tr><th colspan="5">إجمالي الأتعاب · Total fees</th><th id="aTotal" class="num"></th></tr></tfoot></table></div>
     <p class="sm"><b>الرسوم الحكومية غير مشمولة</b> وتُدفع منفصلة بإيصالها الرسمي. · <b>Government fees are not included</b> and are paid separately against the official receipt.</p>
-    <div class="tblwrap"><table class="atbl pay"><thead><tr><th>الدفعة<br><small>Payment</small></th><th>الاستحقاق<br><small>Due</small></th><th>النسبة<br><small>Share</small></th><th>المبلغ (ر.ق)<br><small>Amount (QAR)</small></th></tr></thead>
+    <div class="tblwrap" tabindex="0" role="region" aria-label="جدول الدفعات"><table class="atbl pay"><thead><tr><th>الدفعة<br><small>Payment</small></th><th>الاستحقاق<br><small>Due</small></th><th>النسبة<br><small>Share</small></th><th>المبلغ (ر.ق)<br><small>Amount (QAR)</small></th></tr></thead>
       <tbody>
         <tr><td>مقدمة · Advance</td><td>عند التوقيع · On signing</td><td class="num">50%</td><td class="num" id="p1"></td></tr>
         <tr><td>ثانية · Second</td><td>عند تقديم الطلبات أو إنجاز نصف الأعمال · On submission or half completion</td><td class="num">25%</td><td class="num" id="p2"></td></tr>
@@ -292,7 +292,7 @@
       </tbody></table></div>
     <p class="sm mute" id="calcNote"></p>
     <h3 class="req-h"><span lang="ar">متطلبات بدء العمل من العميل</span> · <span lang="en" dir="ltr">Client deliverables to start work</span></h3>
-    <div class="tblwrap"><table class="atbl req"><tbody>
+    <div class="tblwrap" tabindex="0" role="region" aria-label="المستندات المطلوبة"><table class="atbl req"><tbody>
       <tr><th>المسؤول عن التواصل<br><small>Contact person</small></th><td><b data-f="kName"></b> · <span dir="ltr" data-f="kPhone"></span> · <span dir="ltr" data-f="kEmail"></span></td></tr>
       <tr><th>هاتف المسؤول عن الأوتوب أو بطاقة العمل<br><small>Autobook / work card contact phone</small></th><td dir="ltr" data-f="rOtob"></td></tr>
       <tr><th>نسبة الزيادة لكل الأصناف<br><small>Markup percentage for all items</small></th><td dir="ltr" data-f="rMarkup"></td></tr>
