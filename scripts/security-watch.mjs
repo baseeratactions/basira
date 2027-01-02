@@ -5,7 +5,7 @@
 // (GitHub emails it at once), send an instant Telegram message through CallMeBot and fail the run;
 // medium ones stay unassigned and reach the owner in the single daily email at 7:00 Doha.
 import { execSync } from 'node:child_process';
-import { readFileSync, appendFileSync, statSync } from 'node:fs';
+import { readFileSync, appendFileSync, statSync, existsSync } from 'node:fs';
 import tls from 'node:tls';
 
 const env = process.env;
@@ -134,13 +134,16 @@ async function checkDomain() {
   const toDomain = t => t.split(OLD_BASE).join(DOMAIN).split('baseeratactions.github.io/basira').join(new URL(DOMAIN).host);
   const headAge = (Date.now() - Number(git('log -1 --format=%ct')) * 1000) / 60000;
   let stale = [];
-  for (const f of files) {
-    const path = f === 'index.html' ? '' : f.replace(/index\.html$/, '');
+  // on the domain the dark home (domain/index.html) is the front page and the full home page is served as classic.html
+  const DARK = existsSync('domain/index.html');
+  const pairs = files.filter(f => !f.startsWith('domain/')).map(f => [f, f === 'index.html' ? (DARK ? 'classic.html' : '') : f.replace(/index\.html$/, '')]);
+  if (DARK) pairs.unshift(['domain/index.html', '']);
+  for (const [f, path] of pairs) {
     let r = await fetchText(DOMAIN + path);
     if (r.status !== 200) { await sleep(30000); r = await fetchText(DOMAIN + path); }
     if (r.status !== 200) {
-      add({ level: f === 'index.html' ? 'high' : 'medium', key: 'down:domain:' + f, recoverable: true,
-        title: (f === 'index.html' ? 'النطاق لا يعمل' : 'صفحة لا تعمل على النطاق') + ': ' + DOMAIN + path,
+      add({ level: path === '' ? 'high' : 'medium', key: 'down:domain:' + f, recoverable: true,
+        title: (path === '' ? 'النطاق لا يعمل' : 'صفحة لا تعمل على النطاق') + ': ' + DOMAIN + path,
         detail: 'الرابط ' + DOMAIN + path + ' أعاد الرمز ' + (r.status || 'لا استجابة') + ' في محاولتين بينهما 30 ثانية.' });
       continue;
     }
@@ -152,7 +155,7 @@ async function checkDomain() {
         '\nقد يعني ذلك تعديلاً غير مصرح به على الموقع المنشور أو على إعدادات Cloudflare.' });
     // a page on the domain that lags behind the repository (stuck deploy): versions of its own files differ
     const vers = t => [...t.matchAll(/(?:src|href)=["']([^"':]+\?v=[^"']+)["']/gi)].map(m => m[1]).sort().join(' ');
-    if (headAge > 120 && vers(repoText) !== vers(r.body)) stale.push('/' + path);
+    if (headAge > 120 && f !== 'domain/index.html' && vers(repoText) !== vers(r.body)) stale.push('/' + path);
   }
   if (stale.length) add({ level: 'medium', key: 'stale:domain', recoverable: true, title: 'النطاق لا يعرض آخر تحديث في ' + stale.length + ' صفحة',
     detail: 'هذه الصفحات على ' + DOMAIN + ' ما زالت بنسخة أقدم من المستودع بعد أكثر من ساعتين من آخر تعديل: ' + stale.slice(0, 10).join('، ') +
